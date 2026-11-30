@@ -25,3 +25,13 @@ tandem du duo, sont servies par le CDN de JJKPPDB d’après leur clé d’image
 Les portraits des fiches de personnages proviennent du [catalogue de JJKPPDB](https://www.jjkppdb.com/characters).
 Le champ `icône_jjkppdb` indique leur nom de fichier sur le CDN ; `url_icône`
 reste utilisé dans le tableau du catalogue et en cas d’échec du portrait sur une fiche.
+
+Pour « Domination de l’espace » Satoru Gojo, l’illustration `RedSSRGojoArt2.webp`
+provient du [site officiel du 3ᵉ anniversaire](https://jujutsuphanpara.jp/3rdanniversary/)
+et l’icône `RedSSRGojoIcon2.png` du [CDN de JJKPPDB](https://cdn.jjkppdb.com/character_icons/RedSSRGojoIcon2.png).
+La [vidéo fournie sur Streamable](https://streamable.com/k4wqeb) a été convertie en
+WebP animé en boucle (`RedSSRGojoArt2-animated.webp`) pour le fond de la carte.
+L’illustration fixe reste utilisée lorsque les animations sont réduites.
+Les compétences et statistiques sont documentées par [GameWith](https://gamewith.jp/jujutsuphanpara/587802)
+et [Game8](https://game8.jp/jujutsuphanpara/843039). Le plafond d’énergie occulte et
+les multiplicateurs de l’ultime au niveau 10 restent à confirmer.

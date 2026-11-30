@@ -1,5 +1,100 @@
 [
   {
+    "titre": "(Dominion of Space) Satoru Gojo",
+    "nom": "Satoru Gojo",
+    "épithète": "Domination de l’espace",
+    "rareté": "SSR",
+    "élément": "Rouge",
+    "rôle": "Attaquant",
+    "spécialité": "Taijutsu",
+    "affiliation": "Cadres du lycée de jujutsu de Tokyo",
+    "date_de_sortie": "30-11-2026",
+    "limité": true,
+    "dans_le_pool": false,
+    "clé_image": "RedSSRGojoArt2",
+    "url_image": "assets/images/RedSSRGojoArt2.webp",
+    "url_image_animée": "assets/images/RedSSRGojoArt2-animated.webp",
+    "url_icône": "assets/images/RedSSRGojoIcon2.png",
+    "icône_jjkppdb": "RedSSRGojoIcon2.png",
+    "source_statistiques": "GameWith et Game8",
+    "statistiques": {
+      "pv": 53724,
+      "atq": 15095,
+      "jujutsu": 14861,
+      "énergie_occulte_initiale": 30,
+      "énergie_occulte_max": null,
+      "jauge_spéciale": 1363,
+      "rayon_noir": "N/D"
+    },
+    "attaque_normale": {
+      "nom": "Convergence et frappe",
+      "clé_image": "RedSSRGojoNormalAttack2",
+      "effet": "Inflige 177,2 % du taijutsu en deux coups au corps à corps à un ennemi.\nRécupère 110 points de jauge d’ultime.",
+      "effet_niv10": "Inflige 300 % du taijutsu en deux coups au corps à corps à un ennemi.\nRécupère 110 points de jauge d’ultime."
+    },
+    "compétences": [
+      {
+        "indice": 1,
+        "nom": "Enchaînement de l’Infini",
+        "clé_image": "RedSSRGojoS12",
+        "coût_énergie": 1,
+        "effet": "Inflige à un ennemi des dégâts hybrides au corps à corps : 78,9 % du taijutsu et 78,9 % du jujutsu. Enchaîne avec deux coups de taijutsu au corps à corps (241,4 % au total).\nAugmente le taijutsu de Gojo de 27,9 % (5 tours).",
+        "effet_niv10": "Inflige à un ennemi des dégâts hybrides au corps à corps : 135 % du taijutsu et 135 % du jujutsu. Enchaîne avec deux coups de taijutsu au corps à corps (400 % au total).\nAugmente le taijutsu de Gojo de 50 % (5 tours)."
+      },
+      {
+        "indice": 2,
+        "nom": "Assaut éclair",
+        "clé_image": "RedSSRGojoS22",
+        "coût_énergie": 1,
+        "effet": "Inflige 443 % du taijutsu en deux coups au corps à corps à un ennemi.\nAugmente les dégâts de BREAK subis de 27,9 % (2 tours) et les dégâts de taijutsu Rouge subis de 23,7 % (4 tours, effet spécial : remplace le précédent et ne peut être renforcé ni affaibli).",
+        "effet_niv10": "Inflige 750 % du taijutsu en deux coups au corps à corps à un ennemi.\nAugmente les dégâts de BREAK subis de 50 % (2 tours) et les dégâts de taijutsu Rouge subis de 35 % (4 tours, effet spécial : remplace le précédent et ne peut être renforcé ni affaibli)."
+      }
+    ],
+    "ultime": {
+      "nom": "Tu me gênes",
+      "clé_image": "RedSSRGojoUlt2",
+      "effet": "Inflige 1 192,1 % du taijutsu en sept coups au corps à corps à un ennemi, puis des dégâts hybrides au corps à corps : 80,7 % du taijutsu et 80,7 % du jujutsu.\nRepousse le Retrait stratégique de Gojo d’un tour.\nÀ partir de l’éveil 2, récupère aussi 220 points de jauge d’ultime.",
+      "effet_niv10": "Inflige sept coups de taijutsu au corps à corps à un ennemi, puis un coup hybride au corps à corps. Les multiplicateurs au niveau 10 restent à confirmer.\nRepousse le Retrait stratégique de Gojo d’un tour.\nÀ partir de l’éveil 2, récupère aussi 220 points de jauge d’ultime."
+    },
+    "compétences_auto": [
+      {
+        "indice": 1,
+        "nom": "Effet inné",
+        "effet": "Dès le début du combat, ignore la réduction des dégâts totaux hybrides."
+      },
+      {
+        "indice": 2,
+        "nom": "Technique de l’Infini",
+        "effet": "Au début du combat, Gojo annule les attaques qui le touchent. Si cet effet est dissipé, il se réactive au début du tour suivant."
+      },
+      {
+        "indice": 3,
+        "nom": "Retrait stratégique",
+        "effet": "Au début du combat, Gojo reçoit Retrait stratégique (10 tours) et devient immunisé aux effets qui attirent les attaques sur lui.\nAu début du tour suivant son départ, les alliés Rouge récupèrent 15 d’énergie occulte (sans limite) et gagnent 12,5 % à 45 % de taijutsu et de jujutsu. Le bonus augmente selon le nombre de tours passés en combat par Gojo et atteint son maximum après 14 tours.\nÀ partir de l’éveil 1, augmente aussi les dégâts Rouge subis par tous les ennemis de 10 % (3 tours, ne peut être renforcé ni affaibli)."
+      },
+      {
+        "indice": 4,
+        "nom": "Renforcement critique",
+        "effet": "Lorsque Gojo réussit un CRIT, augmente le taijutsu et le jujutsu de tous les alliés Rouge de 15 % (4 tours, une fois par tour)."
+      },
+      {
+        "indice": 5,
+        "nom": "Désolé, je suis occupé",
+        "effet": "Au début du tour, augmente de 50 % les dégâts de taijutsu des compétences de Gojo (1 tour, bonus additif qui ne peut être renforcé ni affaibli). Le bonus augmente au fil du combat et atteint 200 % après 12 tours."
+      },
+      {
+        "indice": 6,
+        "nom": "Convergence et frappe (attaque de suivi)",
+        "effet": "Tous les deux tours, après les actions des alliés, Gojo attaque la cible de sa compétence (ou un autre ennemi si cette cible a quitté le combat).\nInflige 150 % du taijutsu au corps à corps et réduit la résistance aux CRIT de 15 % (2 tours)."
+      }
+    ],
+    "ultime_coopérative": {
+      "effet": "Inflige 200 % du taijutsu au corps à corps à un ennemi. Gojo et son partenaire récupèrent 10 d’énergie occulte. Les autres alliés récupèrent 110 points de jauge d’ultime.",
+      "effet_renforcé": "Après déblocage du potentiel, inflige 320 % du jujutsu à distance à tous les ennemis. Gojo et son partenaire récupèrent 10 d’énergie occulte et infligent 30 % de dégâts supplémentaires (3 tours). Les autres alliés récupèrent 110 points de jauge d’ultime."
+    },
+    "page_wiki": null
+  },
+  {
     "titre": "(A Perfectly Matched Onslaught) Yuji Itadori & Megumi Fushiguro",
     "nom": "Yuji Itadori & Megumi Fushiguro",
     "épithète": "Assaut parfaitement synchronisé",
