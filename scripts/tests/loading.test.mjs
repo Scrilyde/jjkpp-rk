@@ -120,11 +120,12 @@ test('les illustrations offrent des variantes adaptées et les icônes restent p
   assert.ok(!icon.includes('w=640'));
 });
 
-test('la première carte anime le fond du duo sans lecteur et conserve une image fixe en secours', async () => {
+test('la carte du duo anime le fond sans lecteur et conserve une image fixe en secours', async () => {
   const b = browser(response);
   await b.api.loadCollection('personnages');
-  const [duo, next] = b.api.visibleOrder();
-  assert.equal(duo.id, 'YellowSSRYujiMegumiArt1');
+  const records = b.api.visibleOrder();
+  const duo = records.find(record => record.id === 'YellowSSRYujiMegumiArt1');
+  const other = records.find(record => !record.d.url_image_animée);
   const animation = duo.d['url_image_animée'];
   for (const asset of [duo.art, duo.icon, animation]) {
     assert.match(asset, /^assets\/images\//);
@@ -134,7 +135,7 @@ test('la première carte anime le fond du duo sans lecteur et conserve une image
   assert.ok(card.includes(`<picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="${animation}">`));
   assert.ok(card.includes(`src="${duo.art}" alt="" loading="eager" fetchpriority="high"`));
   assert.doesNotMatch(card, /<video/);
-  assert.doesNotMatch(b.api.cardHTML(next, 1), /<picture>/);
+  assert.doesNotMatch(b.api.cardHTML(other, 1), /<picture>/);
   const webp = fs.readFileSync(new URL('../../' + animation, import.meta.url));
   const animationChunk = webp.indexOf('ANIM');
   assert.ok(animationChunk >= 0);
@@ -144,8 +145,7 @@ test('la première carte anime le fond du duo sans lecteur et conserve une image
 test('les statistiques du duo reprennent les valeurs JJKPPDB', async () => {
   const b = browser(response);
   await b.api.loadCollection('personnages');
-  const [duo] = b.api.visibleOrder();
-  assert.equal(duo.id, 'YellowSSRYujiMegumiArt1');
+  const duo = b.api.records().find(record => record.id === 'YellowSSRYujiMegumiArt1');
   assert.equal(duo.d.source_statistiques, 'JJKPPDB');
   assert.deepEqual([duo.pv, duo.tai, duo.juj, duo.eoi, duo.eom, duo.js, duo.duoGauge], [40469, 13548, 12993, 50, 100, 1558, 6]);
 });
@@ -153,7 +153,9 @@ test('les statistiques du duo reprennent les valeurs JJKPPDB', async () => {
 test('les deux compétences tandem ont leur section, leurs niveaux et leur entrée au sommaire', async () => {
   const browserContext = browser(response);
   await browserContext.api.loadCollection('personnages');
-  const [duo, other] = browserContext.api.visibleOrder();
+  const records = browserContext.api.records();
+  const duo = records.find(record => record.id === 'YellowSSRYujiMegumiArt1');
+  const other = records.find(record => !record.d.compétences_tandem?.length);
   const { kit, toc } = browserContext.api.ficheKit(duo, '');
   const { kit: maxKit } = browserContext.api.ficheKit(duo, 'niv=10');
   assert.match(kit, /id="tandem-title"[^>]*>Compétences tandem/);
@@ -170,6 +172,30 @@ test('les deux compétences tandem ont leur section, leurs niveaux et leur entr�
     assert.ok(kit.includes(`src="https://cdn.jjkppdb.com/skill_icons/YellowSSRYujiMegumiTandem${number}.png"`));
   }
   assert.doesNotMatch(browserContext.api.ficheKit(other, '').kit, /tandem-title/);
+});
+
+test('Domination de l’espace ouvre la nouvelle fiche Gojo avec ses visuels et ses niveaux', async () => {
+  const b = browser(response);
+  b.location.hash = '#/fiche/RedSSRGojoArt2';
+  await b.api.onRoute();
+  const gojo = b.api.records().find(record => record.id === b.renders[0]);
+  assert.equal(gojo.epi, 'Domination de l’espace');
+  assert.equal(gojo.el, 'Rouge');
+  const card = b.api.cardHTML(gojo, 0);
+  assert.ok(card.includes(b.location.hash));
+  const animation = gojo.d.url_image_animée;
+  assert.equal(animation, 'assets/images/RedSSRGojoArt2-animated.webp');
+  assert.ok(card.includes(`<picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="${animation}">`));
+  assert.ok(card.includes(`src="${gojo.art}"`));
+  const webp = fs.readFileSync(new URL('../../' + animation, import.meta.url));
+  const animationChunk = webp.indexOf('ANIM');
+  assert.ok(animationChunk >= 0);
+  assert.equal(webp.readUInt16LE(animationChunk + 12), 0);
+  for (const asset of [gojo.art, gojo.icon]) {
+    assert.ok(fs.existsSync(new URL('../../' + asset, import.meta.url)));
+  }
+  assert.match(b.api.ficheKit(gojo, '').kit, /443 %/);
+  assert.match(b.api.ficheKit(gojo, 'niv=10').kit, /750 %/);
 });
 
 test('les compétences auto et coopératives partagent le même en-tête sans icône', async () => {
