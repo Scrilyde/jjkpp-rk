@@ -1,5 +1,251 @@
 [
   {
+    "id": "souvenir-Cooling Down While Gazing Up at the Sky",
+    "titre": "Cooling Down While Gazing Up at the Sky",
+    "nom": "Cooling Down While Gazing Up at the Sky",
+    "rareté": "SSR",
+    "date_de_sortie": "30-11-2026",
+    "bonus": {
+      "pv": "18.30%\n(Level 80)",
+      "tai": "54.90%\n(Level 80)",
+      "juj": "0%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "5",
+        "effet_en": "When Ultimate skill is activated,\nIncreases own Taijutsu Stat by 75% (1 Turn/1 Time)\n\nIf the equipped character is a \"幻\" (Red) Character,\nIncreases own Critical Hit Rate by 15% (2 Turns)",
+        "effet": "When Ultimate skill is activated,\nIncreases own Taijutsu Stat by 75% (1 Turn/1 Time)\n\nIf the equipped character is a \"幻\" (Red) Character,\nApplique une augmentation de 15 % du taux de CRIT à soi-même (2 tours)"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "5",
+        "effet_en": "When Ultimate skill is activated,\nIncreases own Taijutsu Stat by 85% (1 Turn/1 Time)\n\nIf the equipped character is a \"幻\" (Red) Character,\nIncreases own Critical Hit Rate by 25% (2 Turns)",
+        "effet": "When Ultimate skill is activated,\nIncreases own Taijutsu Stat by 85% (1 Turn/1 Time)\n\nIf the equipped character is a \"幻\" (Red) Character,\nApplique une augmentation de 25 % du taux de CRIT à soi-même (2 tours)"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "At the start of turn, if own Ultimate Gauge is 900 or more (Twice Per Battle),\nIncreases own \"幻\" (Red) Damage Dealt by 10% (3 Turns)\n\nIf the equipped character is a \"Jujutsu High Officials\",\nIncreases own Taijutsu Stat by 15% (3 turns)\nCD: 4 Turns",
+        "effet": "At the start of turn, if own Ultimate Gauge is 900 or more (Twice Per Battle),\nIncreases own \"幻\" (Red) Damage Dealt by 10% (3 Turns)\n\nIf the equipped character is a \"Jujutsu High Officials\",\nApplique une augmentation de 15 % du taijutsu à soi-même pendant 3 tours\nCD: 4 Turns"
+      }
+    ],
+    "clé_image": "CoolingDownGazingSkyArt",
+    "clé_icône": "CoolingDownGazingSkyIcon.png",
+    "page_wiki": "Cooling Down While Gazing Up at the Sky",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Cooling_Down_While_Gazing_Up_at_the_Sky",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/6/61/CoolingDownGazingSkyIcon.png/revision/latest?cb=20261204081430",
+    "url_image": null
+  },
+  {
+    "id": "souvenir-Illusory Alliance Battle - Shibuya Incident",
+    "titre": "Illusory Alliance Battle - Shibuya Incident",
+    "nom": "Illusory Alliance Battle - Shibuya Incident",
+    "rareté": "SSR",
+    "date_de_sortie": "26-11-2026",
+    "bonus": {
+      "pv": "18.30%\n(Level 80)",
+      "tai": "54,90%\n(Level 80)",
+      "juj": "0%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "5",
+        "effet_en": "When Command Skill or Ultimate skill is activated,\nIncreases own Taijutsu Stat by 30% (1 Turn)",
+        "effet": "When Command Skill or Ultimate skill is activated,\nApplique une augmentation de 30 % du taijutsu à soi-même pendant 1 tour"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "4",
+        "effet_en": "When Command Skill or Ultimate skill is activated,\nIncreases own Taijutsu Stat by 35% (1 Turn)",
+        "effet": "When Command Skill or Ultimate skill is activated,\nApplique une augmentation de 35 % du taijutsu à soi-même pendant 1 tour"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "At the start of battle,\nGrant self Stealth Status (3 Turns)",
+        "effet": "Au début du combat,\nGrant self Stealth Status (3 Turns)"
+      }
+    ],
+    "clé_image": "IABSIArt",
+    "clé_icône": "IABSIIcon.png",
+    "page_wiki": "Illusory Alliance Battle - Shibuya Incident",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Illusory_Alliance_Battle_-_Shibuya_Incident",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/2/24/IABSIIcon.png/revision/latest?cb=20261204082958",
+    "url_image": null
+  },
+  {
+    "id": "souvenir-Intertwining Illusions",
+    "titre": "Intertwining Illusions",
+    "nom": "Intertwining Illusions",
+    "rareté": "SSR",
+    "date_de_sortie": "21-11-2026",
+    "bonus": {
+      "pv": "36.60%\n(Level 80)",
+      "tai": "36.60%\n(Level 80)",
+      "juj": "36.60%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "8",
+        "effet_en": "When Command Skill or Ultimate skill is activated,\nIncreases all allies' Critical Hit Rate by 10% (2 Turns)",
+        "effet": "When Command Skill or Ultimate skill is activated,\nApplique une augmentation de 10 % du taux de CRIT à tous les alliés (2 tours)"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "8",
+        "effet_en": "When Command Skill or Ultimate skill is activated,\nIncreases all allies' Critical Hit Rate by 15% (2 Turns)",
+        "effet": "When Command Skill or Ultimate skill is activated,\nApplique une augmentation de 15 % du taux de CRIT à tous les alliés (2 tours)"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "When performing a Critical Hit,\nIncreases all allies' Damage Dealt by 10% (2 Turns)\nCD: 5 Turns",
+        "effet": "When performing a Critical Hit,\nApplique une augmentation de 10 % des dégâts infligés à tous les alliés (2 tours)\nCD: 5 Turns"
+      }
+    ],
+    "clé_image": "IntertwiningIllusionsArt",
+    "clé_icône": "IntertwiningIllusionsIcon.png",
+    "page_wiki": "Intertwining Illusions",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Intertwining_Illusions",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/7/7a/IntertwiningIllusionsIcon.png/revision/latest?cb=20261204081342",
+    "url_image": null
+  },
+  {
+    "id": "souvenir-Hungry Trio",
+    "titre": "Hungry Trio",
+    "nom": "Hungry Trio",
+    "rareté": "SSR",
+    "date_de_sortie": "21-11-2026",
+    "bonus": {
+      "pv": "18.30%\n(Level 80)",
+      "tai": "54.90%\n(Level 80)",
+      "juj": "0%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "6",
+        "effet_en": "When Ultimate skill is activated,\nIncreases own \"行\" (Yellow) Damage Dealt by 75% (1 Turn)\n\nIf the equipped character is a Tokyo Jujutsu High Year 1,\nIncreases own Critical Hit Rate by 15% (2 Turns)",
+        "effet": "When Ultimate skill is activated,\nIncreases own \"行\" (Yellow) Damage Dealt by 75% (1 Turn)\n\nIf the equipped character is a Tokyo Jujutsu High Year 1,\nApplique une augmentation de 15 % du taux de CRIT à soi-même (2 tours)"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "6",
+        "effet_en": "When Ultimate skill is activated,\nIncreases own \"行\" (Yellow) Damage Dealt by 85% (1 Turn)\n\nIf the equipped character is a Tokyo Jujutsu High Year 1,\nIncreases own Critical Hit Rate by 15% (2 Turns)",
+        "effet": "When Ultimate skill is activated,\nIncreases own \"行\" (Yellow) Damage Dealt by 85% (1 Turn)\n\nIf the equipped character is a Tokyo Jujutsu High Year 1,\nApplique une augmentation de 15 % du taux de CRIT à soi-même (2 tours)"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "If a Black Flash is performed (Once Per Turn),\nIncreases own Black Flash Rate by 10% (4 Turns)\n\nIf the equipped character is a \"行\" (Yellow) character,\nIncreases own Taijutsu Stat by 15% (2 Turns)",
+        "effet": "If a Black Flash is performed (Once Per Turn),\nIncreases own Black Flash Rate by 10% (4 Turns)\n\nIf the equipped character is a \"行\" (Yellow) character,\nApplique une augmentation de 15 % du taijutsu à soi-même pendant 2 tours"
+      }
+    ],
+    "clé_image": "HungryTrioArt",
+    "clé_icône": "HungryTrioIcon.png",
+    "page_wiki": "Hungry Trio",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Hungry_Trio",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/a/a5/HungryTrioIcon.png/revision/latest?cb=20261204081421",
+    "url_image": null
+  },
+  {
+    "id": "souvenir-Twilight Sprint",
+    "titre": "Twilight Sprint",
+    "nom": "Twilight Sprint",
+    "rareté": "SSR",
+    "date_de_sortie": "16-11-2026",
+    "bonus": {
+      "pv": "36.60%\n(Level 80)",
+      "tai": "36.60%\n(Level 80)",
+      "juj": "36.60%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "8",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Ultimate Gauge Charging Rate by 5% (2 Turns)\n\nIf the equipped character is a \"Tokyo Jujutsu High Year 1\",\nIncreases the Ally Behind's Ultimate Gauge Charging Rate by 5% (2 Turns)",
+        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases own Ultimate Gauge Charging Rate by 5% (2 Turns)\n\nIf the equipped character is a \"Tokyo Jujutsu High Year 1\",\nIncreases the Ally Behind's Ultimate Gauge Charging Rate by 5% (2 Turns)"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "8",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Ultimate Gauge Charging Rate by 10% (2 Turns)\n\nIf the equipped character is a \"Tokyo Jujutsu High Year 1\",\nIncreases the Ally Behind's Ultimate Gauge Charging Rate by 10% (2 Turns)",
+        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases own Ultimate Gauge Charging Rate by 10% (2 Turns)\n\nIf the equipped character is a \"Tokyo Jujutsu High Year 1\",\nIncreases the Ally Behind's Ultimate Gauge Charging Rate by 10% (2 Turns)"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "When performing a Combo Ultimate,\nIncrease all allies Damage Dealt by 15% (3 Turns)\n(Once Per Battle)",
+        "effet": "When performing a Combo Ultimate,\nIncrease all allies Damage Dealt by 15% (3 Turns)\n(Once Per Battle)"
+      }
+    ],
+    "clé_image": "TwilightSprintArt",
+    "clé_icône": "TwilightSprintIcon.png",
+    "page_wiki": "Twilight Sprint",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Twilight_Sprint",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/2/26/TwilightSprintIcon.png/revision/latest?cb=20261204073144",
+    "url_image": null
+  },
+  {
+    "id": "souvenir-Those Who Swim Through the Vortex of Chaos",
+    "titre": "Those Who Swim Through the Vortex of Chaos",
+    "nom": "Those Who Swim Through the Vortex of Chaos",
+    "rareté": "SSR",
+    "date_de_sortie": "16-11-2026",
+    "bonus": {
+      "pv": "36.60%\n(Level 80)",
+      "tai": "36.60%\n(Level 80)",
+      "juj": "36.60%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "8",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nRecovers own Cursed Energy by 10",
+        "effet": "When Command Skill or Ultimate Skill is activated,\nRécupère 10 d'énergie occulte pour soi-même"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "8",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nRecovers own Cursed Energy by 20",
+        "effet": "When Command Skill or Ultimate Skill is activated,\nRécupère 20 d'énergie occulte pour soi-même"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "If you defeat an enemy (3 Times Per Battle),\nIncrease all allies' Damage Dealt (Special) (4 Turns)\n*(Activates Once Per Turn)\n*(Doesn't activate when enemy is defeated by DOT)",
+        "effet": "If you defeat an enemy (3 Times Per Battle),\nIncrease all allies' Damage Dealt (Special) (4 Turns)\n*(Activates Once Per Turn)\n*(Doesn't activate when enemy is defeated by DOT)"
+      }
+    ],
+    "clé_image": "JJKExecutionStoryArt",
+    "clé_icône": "JJKExecutionStoryIcon.png",
+    "page_wiki": "Those Who Swim Through the Vortex of Chaos",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Those_Who_Swim_Through_the_Vortex_of_Chaos",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/1/19/JJKExecutionStoryIcon.png/revision/latest?cb=20261204073155",
+    "url_image": null
+  },
+  {
     "id": "souvenir-Friendship That Shines in the Darkness",
     "titre": "Friendship That Shines in the Darkness",
     "nom": "Friendship That Shines in the Darkness",
