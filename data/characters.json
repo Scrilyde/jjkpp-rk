@@ -1,103 +1,5 @@
 [
   {
-    "titre": "(The Golden Age of Jujutsu) Kenjaku",
-    "nom": "Kenjaku",
-    "épithète": "The Golden Age of Jujutsu",
-    "rareté": "SSR",
-    "élément": "Rouge",
-    "rôle": "Attaquant",
-    "spécialité": "Jujutsu",
-    "affiliation": "Utilisateurs de fléaux",
-    "date_de_sortie": "24-04-2026",
-    "limité": false,
-    "statistiques": {
-      "pv": 39687,
-      "atq": 11609,
-      "jujutsu": 14484,
-      "énergie_occulte_initiale": 70,
-      "énergie_occulte_max": 120,
-      "jauge_spéciale": 1558,
-      "rayon_noir": "N/D"
-    },
-    "attaque_normale": {
-      "nom": "Curse Manipulation (1)",
-      "clé_image": "RedSSRKenjakuNormalAttack1",
-      "effet": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 124,5 % du jujutsu (5 coups au total)\n\nIf own Cursed Energy is 40 or more,\nIncreases all enemies’ \"幻\" (Red) Jujutsu Damage Received (Curse Manipulation) by 7.4%\n(3 Turns/Inflicts 2 Stacks of this effect)\n\nOtherwise,\nIncreases all enemies’ \"幻\" (Red) Jujutsu Damage Received (Curse Manipulation) by 3.7%\n(2 Turns/Inflicts 2 Stacks of this effect)",
-      "effet_niv10": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 250 % du jujutsu (5 coups au total)\n\nIf own Cursed Energy is 40 or more,\nIncreases all enemies’ \"幻\" (Red) Jujutsu Damage Received (Curse Manipulation) by 10%\n(3 Turns/Inflicts 2 Stacks of this effect)\n\nOtherwise,\nIncreases all enemies’ \"幻\" (Red) Jujutsu Damage Received (Curse Manipulation) by 5%\n(2 Turns/Inflicts 2 Stacks of this effect)"
-    },
-    "compétences": [
-      {
-        "indice": 1,
-        "nom": "Curse Manipulation (2)",
-        "clé_image": "RedSSRKenjakuS11",
-        "coût_énergie": 15,
-        "effet": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 72,1 % du jujutsu\nStop all enemies’ action (1 Turn/1 Time/Chance: 18.7%)\nDecreases all enemies’ Critical Hit Resistance by 23.7% (2 Turns)\nIncreases own Jujutsu Stat by 30.1% (2 Turns)",
-        "effet_niv10": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 100 % du jujutsu\nStop all enemies’ action (1 Turn/1 Time/Chance: 30%)\nDecreases all enemies’ Critical Hit Resistance by 35% (2 Turns)\nIncreases own Jujutsu Stat by 45% (2 Turns)"
-      },
-      {
-        "indice": 2,
-        "nom": "Curse Manipulation (3)",
-        "clé_image": "RedSSRKenjakuS21",
-        "coût_énergie": 30,
-        "effet": "Applique une augmentation de 100 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n\nInflige des dégâts d'attaque à distance à tous les ennemis équivalant à 528,7 % du jujutsu\nDecreases all enemies’ Damage Dealt by 7.4% (3 Turns)\nExtends the duration of \"幻\" (Red) Jujutsu Damage Received (Curse Manipulation) by 1 Turn\nIncreases enemy’s Break Damage Received by 14.9% if the target is a Formidable Foe (3 Turns)",
-        "effet_niv10": "Applique une augmentation de 100 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n\nInflige des dégâts d'attaque à distance à tous les ennemis équivalant à 700 % du jujutsu\nDecreases all enemies’ Damage Dealt by 10% (3 Turns)\nExtends the duration of \"幻\" (Red) Jujutsu Damage Received (Curse Manipulation) by 1 Turn\nIncreases enemy’s Break Damage Received by 20% if the target is a Formidable Foe (3 Turns)"
-      }
-    ],
-    "ultime": {
-      "nom": "This is the World of the Future",
-      "clé_image": "RedSSRKenjakuUlt1",
-      "effet": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 868,9 % du jujutsu (7 coups au total)\n\nDecreases all enemies’ Taijutsu & Jujutsu Stat by 14.9% (3 Turns)\nDecreases all enemies’ Critical Hit Resistance by 15% (3 Turns)\nIncreases all enemies’ \"幻\" (Red) Jujutsu Damage Received (Curse Manipulation) by 3.7%\n(5 Turns/Inflicts 4 Stacks of this effect)",
-      "effet_niv10": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 1900 % du jujutsu (7 coups au total)\n\nDecreases all enemies’ Taijutsu & Jujutsu Stat by 20% (3 Turns)\nDecreases all enemies’ Critical Hit Resistance by 15% (3 Turns)\nIncreases all enemies’ \"幻\" (Red) Jujutsu Damage Received (Curse Manipulation) by 5%\n(5 Turns/Inflicts 4 Stacks of this effect)"
-    },
-    "compétences_auto": [
-      {
-        "indice": 1,
-        "nom": "Weakening Specialist",
-        "clé_image": "MemoryMovieJujutsuUp",
-        "effet": "Au début du combat,\nIncreases own Jujutsu Stat by 10% (Up to 100% with 25 Abnormal Status or Debuffs)\n5% chance to evades (Up to 20% with 15 Abnormal Status or Debuffs)\n(Effects with no Time or Turn limit are excluded)"
-      },
-      {
-        "indice": 2,
-        "nom": "Boost d'esquive",
-        "clé_image": "MemoryDodge",
-        "effet": "If evaded successfully (1 time per turn),\nRecovers own Cursed Energy by 5 (Bypass Caps)\nIncreases own Jujutsu Stat by 10% (5 Turns)"
-      },
-      {
-        "indice": 3,
-        "nom": "Curse Manipulation (Auto)",
-        "clé_image": "CurseManipulationAutoSkill",
-        "effet": "If receiving melee attack,\nCertain chance to decrease own melee Damage Received by 50%"
-      },
-      {
-        "indice": 4,
-        "nom": "Technique occulte inversée",
-        "clé_image": "HPContinualRecovIcon",
-        "effet": "If own HP is below 80% at the start of turn,\nCertain chance to recovers own HP by 15% (Reverse Cursed Technique)"
-      },
-      {
-        "indice": 5,
-        "nom": "One of Many Names",
-        "clé_image": "OneManyNamesAutoSkill",
-        "effet": "At the start of battle:\nGrants Poison Immunity\nGrants Rot Technique Immunity\nFills own Ultimate Gauge by 330"
-      },
-      {
-        "indice": 6,
-        "nom": "Amélioration des CRIT",
-        "clé_image": "CritUp",
-        "effet": "When a Critical Hit is performed (1 Time per Turn),\nRecovers own Cursed Energy by 5 (Bypass Caps)\nIncreases own Jujutsu Stat by 10% (3 Turns)"
-      }
-    ],
-    "ultime_coopérative": {
-      "effet": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 256 % du jujutsu\nApplique une augmentation de 30 % du jujutsu à soi-même et au partenaire de l'ultime coopérative (3 tours)",
-      "effet_renforcé": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 384 % du jujutsu\nApplique une augmentation de 30 % du jujutsu à soi-même et au partenaire de l'ultime coopérative (4 tours)\nIncreases own and the Combo Ally's Damage Dealt by 30% by (4 Turns)"
-    },
-    "étiquettes": [],
-    "clé_image": "RedSSRKenjakuArt1",
-    "clé_icône": "RedSSRKenjakuIcon1",
-    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/2/26/RedSSRKenjakuIcon1.jpeg/revision/latest?cb=20260424082950",
-    "page_wiki": "(The Golden Age of Jujutsu) Kenjaku"
-  },
-  {
     "titre": "(Dominion of Space) Satoru Gojo",
     "nom": "Satoru Gojo",
     "épithète": "Domination de l’espace",
@@ -232,16 +134,16 @@
         "nom": "Attaque combinée : Chien de jade, Totalité",
         "clé_image": "YellowSSRYujiMegumiS11",
         "coût_énergie": 20,
-        "effet": "Inflige deux coups au corps à corps de 88,6 % du taijutsu chacun (Rayon Noir possible).\nAugmente de 50 % les dégâts de BREAK du duo pour la suite de cette compétence.\nSur la même cible, inflige un coup au corps à corps de 88,6 % du taijutsu (Rayon Noir possible) et un coup à distance de 88,6 % du jujutsu (ignore les Ténèbres).\nAugmente de 12,2 % les dégâts de BREAK subis (2 tours) et ajoute 10 points à la vulnérabilité Jaune déjà appliquée par la Technique des dix ombres.",
-        "effet_niv10": "Inflige deux coups au corps à corps de 150 % du taijutsu chacun (Rayon Noir possible).\nAugmente de 50 % les dégâts de BREAK du duo pour la suite de cette compétence.\nSur la même cible, inflige un coup au corps à corps de 150 % du taijutsu (Rayon Noir possible) et un coup à distance de 150 % du jujutsu (ignore les Ténèbres).\nAugmente de 20 % les dégâts de BREAK subis (2 tours) et ajoute 10 points à la vulnérabilité Jaune déjà appliquée par la Technique des dix ombres."
+        "effet": "Inflige deux coups au corps à corps de 88,6 % du taijutsu chacun (Rayon Noir possible).\nAugmente de 50 % les dégâts de BREAK du duo pour la suite de cette compétence.\nSur la même cible, inflige un coup au corps à corps de 88,6 % du taijutsu (Rayon Noir possible) et un coup à distance de 88,6 % du jujutsu (ignore les Ténèbres).\nAugmente de 12,2 % les dégâts de BREAK subis (2 tours) et augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) ».",
+        "effet_niv10": "Inflige deux coups au corps à corps de 150 % du taijutsu chacun (Rayon Noir possible).\nAugmente de 50 % les dégâts de BREAK du duo pour la suite de cette compétence.\nSur la même cible, inflige un coup au corps à corps de 150 % du taijutsu (Rayon Noir possible) et un coup à distance de 150 % du jujutsu (ignore les Ténèbres).\nAugmente de 20 % les dégâts de BREAK subis (2 tours) et augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) »."
       },
       {
         "indice": 2,
         "nom": "Attaque combinée : Nue",
         "clé_image": "YellowSSRYujiMegumiS21",
         "coût_énergie": 25,
-        "effet": "Inflige 151,7 % du taijutsu au corps à corps (Rayon Noir possible) et 122,7 % du jujutsu à distance (ignore les Ténèbres).\nAugmente de 21 % les dégâts de taijutsu Jaune et de 21 % les dégâts de jujutsu Jaune subis (effets spéciaux, 3 tours, remplacent les effets précédents).\n25 % de chances d'appliquer Arrêt (1 tour).\nAjoute 10 points à la vulnérabilité Jaune déjà appliquée par la Technique des dix ombres.",
-        "effet_niv10": "Inflige 250 % du taijutsu au corps à corps (Rayon Noir possible) et 200 % du jujutsu à distance (ignore les Ténèbres).\nAugmente de 45 % les dégâts de taijutsu Jaune et de 45 % les dégâts de jujutsu Jaune subis (effets spéciaux, 3 tours, remplacent les effets précédents).\n25 % de chances d'appliquer Arrêt (1 tour).\nAjoute 10 points à la vulnérabilité Jaune déjà appliquée par la Technique des dix ombres."
+        "effet": "Inflige 151,7 % du taijutsu au corps à corps (Rayon Noir possible) et 122,7 % du jujutsu à distance (ignore les Ténèbres).\nAugmente de 21 % les dégâts de taijutsu Jaune et de 21 % les dégâts de jujutsu Jaune subis (effets spéciaux, 3 tours, remplacent les effets précédents).\n25 % de chances d'appliquer Arrêt (1 tour).\nAugmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) ».",
+        "effet_niv10": "Inflige 250 % du taijutsu au corps à corps (Rayon Noir possible) et 200 % du jujutsu à distance (ignore les Ténèbres).\nAugmente de 45 % les dégâts de taijutsu Jaune et de 45 % les dégâts de jujutsu Jaune subis (effets spéciaux, 3 tours, remplacent les effets précédents).\n25 % de chances d'appliquer Arrêt (1 tour).\nAugmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) »."
       }
     ],
     "ultime": {

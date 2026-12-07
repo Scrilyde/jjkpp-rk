@@ -174,6 +174,17 @@ test('les deux compétences tandem ont leur section, leurs niveaux et leur entr�
   assert.doesNotMatch(browserContext.api.ficheKit(other, '').kit, /tandem-title/);
 });
 
+test('les deux compétences du duo augmentent l’intensité de l’effet des dix ombres de 10 %', () => {
+  const duo = characters.find(character => character.clé_image === 'YellowSSRYujiMegumiArt1');
+  assert.equal(duo.compétences.length, 2);
+  for (const skill of duo.compétences) {
+    for (const effect of [skill.effet, skill.effet_niv10]) {
+      assert.match(effect, /augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis \(Technique des dix ombres\) »/i);
+      assert.doesNotMatch(effect, /ajoute 10 points/i);
+    }
+  }
+});
+
 test('Domination de l’espace ouvre la nouvelle fiche Gojo avec ses visuels et ses niveaux', async () => {
   const b = browser(response);
   b.location.hash = '#/fiche/RedSSRGojoArt2';
