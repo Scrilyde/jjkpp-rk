@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 export const WIKI = 'https://jjk-phantom-parade.fandom.com';
 export const API = `${WIKI}/api.php`;
 export const USER_AGENT = 'JJKPP-RK-sync/1.0 (+https://github.com/Scrilyde/jjkpp-rk)';
-export const CHARACTER_TEMPLATES = ['Character Page', 'Character Page (Adjustment)'];
+export const CHARACTER_TEMPLATES = ['Character Page', 'Character Page (Adjustment)', 'Character Page (SP Awaken Character)'];
 export const LIST_PAGES = ['SSR Character', 'SR Character', 'R Character'];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));

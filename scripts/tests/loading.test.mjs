@@ -209,6 +209,21 @@ test('Domination de l’espace ouvre la nouvelle fiche Gojo avec ses visuels et 
   assert.match(b.api.ficheKit(gojo, 'niv=10').kit, /750 %/);
 });
 
+test('la fiche du Geto rouge affiche son illustration animée et son ultime SP', async () => {
+  const b = browser(response);
+  b.location.hash = '#/fiche/RedSSRGetoArt1';
+  await b.api.onRoute();
+  const geto = b.api.records().find(record => record.id === b.renders[0]);
+  assert.equal(geto.name, 'Suguru Geto');
+  assert.equal(geto.el, 'Rouge');
+  assert.match(b.api.cardHTML(geto, 0), /RedSSRGetoArt1\.gif/);
+  assert.doesNotMatch(b.api.ficheKit(geto, 'niv=10').kit, /220 points/);
+  const { kit } = b.api.ficheKit(geto, 'niv=10&version=modifiee');
+  assert.match(kit, /Éveil SP/);
+  assert.match(kit, /780 %/);
+  assert.match(kit, /220 points/);
+});
+
 test('les compétences auto et coopératives partagent le même en-tête sans icône', async () => {
   const b = browser(response);
   await b.api.loadCollection('personnages');
