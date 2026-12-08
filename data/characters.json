@@ -119,7 +119,7 @@
     "dans_le_pool": false,
     "clé_image": "RedSSRGojoArt2",
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/1/16/RedSSRGojoArt2.gif/revision/latest?cb=20261205010149",
-    "url_icône": "assets/images/RedSSRGojoIcon2.png",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/2/2f/RedSSRGojoIcon2.jpeg/revision/latest?cb=20261204054124",
     "icône_jjkppdb": "RedSSRGojoIcon2.png",
     "source_statistiques": "GameWith et Game8",
     "statistiques": {
@@ -127,7 +127,7 @@
       "atq": 15095,
       "jujutsu": 14861,
       "énergie_occulte_initiale": 30,
-      "énergie_occulte_max": null,
+      "énergie_occulte_max": 120,
       "jauge_spéciale": 1363,
       "rayon_noir": "N/D"
     },
@@ -197,7 +197,7 @@
       "effet": "Inflige 200 % du taijutsu au corps à corps à un ennemi. Gojo et son partenaire récupèrent 10 d’énergie occulte. Les autres alliés récupèrent 110 points de jauge d’ultime.",
       "effet_renforcé": "Après déblocage du potentiel, inflige 320 % du jujutsu à distance à tous les ennemis. Gojo et son partenaire récupèrent 10 d’énergie occulte et infligent 30 % de dégâts supplémentaires (3 tours). Les autres alliés récupèrent 110 points de jauge d’ultime."
     },
-    "page_wiki": null
+    "page_wiki": "(Dominion of Space) Satoru Gojo"
   },
   {
     "titre": "(A Perfectly Matched Onslaught) Yuji Itadori & Megumi Fushiguro",
@@ -1615,7 +1615,7 @@
     "traduction_officielle": true,
     "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/a/af/YellowSSRGojoIcon2.jpeg/revision/latest?cb=20260525080805",
     "icône_jjkppdb": "YellowSSRGojoIcon2.png",
-    "page_wiki": null
+    "page_wiki": "(Melting Sweet Summer Treats) Satoru Gojo"
   },
   {
     "titre": "(Envoie-la dans le ciel d'été) Yuji Itadori",
@@ -1732,7 +1732,7 @@
     "traduction_officielle": true,
     "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/5/5b/BlueSSRYujiIcon2.jpeg/revision/latest?cb=20260521091206",
     "icône_jjkppdb": "BlueSSRYujiIcon2.jpeg",
-    "page_wiki": null
+    "page_wiki": "(Smash It Into the Summer Sky) Yuji Itadori"
   },
   {
     "titre": "(L'âge d'or du jujutsu) Noritoshi Kamo",
