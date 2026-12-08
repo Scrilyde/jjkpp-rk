@@ -206,6 +206,11 @@ test('la carte du Geto rouge anime son illustration au survol et sa fiche affich
     assert.ok(baseKit.includes(`src="https://cdn.jjkppdb.com/skill_icons/${icon}.png"`), icon);
   }
   assert.doesNotMatch(baseKit, /220 points/);
+  for (const query of ['', 'niv=10', 'version=modifiee', 'niv=10&version=modifiee']) {
+    const { kit: renderedKit } = b.api.ficheKit(geto, query);
+    assert.equal((renderedKit.match(/60 d&#39;énergie occulte/g) || []).length, 3);
+    assert.match(renderedKit, /80 points d’énergie occulte/);
+  }
   const { kit } = b.api.ficheKit(geto, 'niv=10&version=modifiee');
   assert.match(kit, /src="https:\/\/cdn\.jjkppdb\.com\/skill_icons\/RedSSRGetoUlt1SP\.png"/);
   assert.match(kit, /Éveil SP/);
