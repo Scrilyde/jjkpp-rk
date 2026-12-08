@@ -13,11 +13,14 @@ en conservant les dimensions, les délais et la boucle de l’animation.
 recomposées avant redimensionnement ; la durée et la boucle sont conservées.
 La variante de 847 pixels reste disponible pour les écrans plus denses.
 
-L’illustration `YellowSSRYujiMegumiArt1.webp` provient de la fiche
+Le catalogue affiche les GIF du wiki pour [Yuji Itadori & Megumi Fushiguro](https://jjk-phantom-parade.fandom.com/wiki/%28Harmonization_of_Fierce_Onslaught%29_Yuji_Itadori_%26_Megumi_Fushiguro)
+et [Satoru Gojo](https://jjk-phantom-parade.fandom.com/wiki/%28Dominion_of_Space%29_Satoru_Gojo).
+Les cartes chargent un aperçu fixe au repos et n’affichent le GIF d’origine qu’au survol.
+
+L’ancienne illustration `YellowSSRYujiMegumiArt1.webp` provient de la fiche
 [Yuji Itadori & Megumi Fushiguro](https://phantom-parade-database.vercel.app/characters/yuji-itadori-megumi-fushiguro-1-1?lang=en&region=jp)
 de Phantom Parade Database. La vidéo de cette même fiche a été convertie en WebP animé
-(`YellowSSRYujiMegumiArt1-animated.webp`) pour le fond de la carte ; l’illustration fixe
-est utilisée si les animations sont réduites. L’icône `YellowSSRYujiMegumiIcon1.png` a été fournie avec la demande.
+(`YellowSSRYujiMegumiArt1-animated.webp`). L’icône `YellowSSRYujiMegumiIcon1.png` a été fournie avec la demande.
 
 Les icônes affichées pour les compétences et leurs variantes, y compris les compétences
 tandem du duo, sont servies par le CDN de JJKPPDB d’après leur clé d’image.
@@ -26,12 +29,11 @@ Les portraits des fiches de personnages proviennent du [catalogue de JJKPPDB](ht
 Le champ `icône_jjkppdb` indique leur nom de fichier sur le CDN ; `url_icône`
 reste utilisé dans le tableau du catalogue et en cas d’échec du portrait sur une fiche.
 
-Pour « Domination de l’espace » Satoru Gojo, l’illustration `RedSSRGojoArt2.webp`
+Pour « Domination de l’espace » Satoru Gojo, l’ancienne illustration `RedSSRGojoArt2.webp`
 provient du [site officiel du 3ᵉ anniversaire](https://jujutsuphanpara.jp/3rdanniversary/)
 et l’icône `RedSSRGojoIcon2.png` du [CDN de JJKPPDB](https://cdn.jjkppdb.com/character_icons/RedSSRGojoIcon2.png).
 La [vidéo fournie sur Streamable](https://streamable.com/k4wqeb) a été convertie en
-WebP animé en boucle (`RedSSRGojoArt2-animated.webp`) pour le fond de la carte.
-L’illustration fixe reste utilisée lorsque les animations sont réduites.
+WebP animé en boucle (`RedSSRGojoArt2-animated.webp`).
 Les compétences et statistiques sont documentées par [GameWith](https://gamewith.jp/jujutsuphanpara/587802)
 et [Game8](https://game8.jp/jujutsuphanpara/843039). Le plafond d’énergie occulte et
 les multiplicateurs de l’ultime au niveau 10 restent à confirmer.

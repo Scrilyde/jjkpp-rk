@@ -584,8 +584,7 @@ body[data-route="fiche"] .topbar{position:static}
 .view{flex-wrap:wrap;justify-content:flex-end}
 .view .collection-switch{margin-right:12px}
 .sort-hint{color:var(--mu);font-size:12px;line-height:1.5}
-.card.illustrated{position:relative;isolation:isolate;min-height:240px;background:#19202b;color:#f6f2ec;--ink:#f6f2ec;--mu:#c4c7ce;--fa:#a3a7b1;--sf:#19202b;--el-tx:#f3e0b4}
-.card.illustrated:hover{background:#19202b;border-color:var(--ln2)}
+.card.illustrated{position:relative;isolation:isolate;min-height:240px;color:#f6f2ec;--ink:#f6f2ec;--mu:#c4c7ce;--fa:#a3a7b1;--sf:#19202b;--el-tx:#f3e0b4}
 .card-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 30%;pointer-events:none}
 .card-surface::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,16,24,.2),rgba(12,16,24,.65) 35%,rgba(12,16,24,.96));pointer-events:none}
 .card.illustrated .card-body{justify-content:flex-end;gap:14px;padding-top:60px}
@@ -643,36 +642,15 @@ body[data-route="fiche"] .topbar{position:static}
 .search:focus{border-color:var(--acc);outline:2px solid var(--acc-soft);outline-offset:2px}
 .chip{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 35%,var(--ln))}
 .seg::before,.seg.seg-fill::before{box-shadow:none}
-/* Les éléments du jeu restent le principal repère coloré des cartes. */
-/* Le cadre est le fond du lien, jamais une couche rognée sur une autre bordure.
-   Le fond sombre, l’image et le voile sont limités à la surface intérieure. */
-.card.illustrated{
-  --card-edge:color-mix(in srgb,var(--el-fill,var(--acc)) 30%,var(--ln));
-  --card-frame:1px;
-  border:0;padding:var(--card-frame);background:var(--card-edge);
-  transition:transform .2s cubic-bezier(.2,.7,.3,1),background-color .2s;
-}
 .card-surface{
   position:relative;isolation:isolate;display:flex;flex:1;min-width:0;
-  overflow:hidden;border-radius:calc(var(--r-card) - var(--card-frame));background:#19202b;
+  overflow:hidden;
 }
-.card.illustrated:hover{--card-edge:var(--el-fill,var(--acc));background:var(--card-edge)}
-@media(prefers-reduced-motion:reduce){.card.illustrated{transition:none}}
 .card.illustrated:focus-visible{outline-color:var(--el-fill,var(--acc))}
 .memory-card .rar{color:#c8b8ed}
 
-/* La bande et ses coins partagent le même fond coloré : aucune image ni
-   aucun voile sombre ne passent sous leur bord anticrénelé. */
-.card.illustrated[data-el]{
-  --strip-width:24px;
-  background:
-    linear-gradient(90deg,transparent calc(var(--strip-width) + var(--card-frame)),var(--card-edge) calc(var(--strip-width) + var(--card-frame))),
-    linear-gradient(180deg,var(--el-strip),var(--el-strip2));
-}
-.card.illustrated[data-el] .card-surface{
-  background:linear-gradient(180deg,var(--el-strip),var(--el-strip2));
-}
-.card.illustrated[data-el] .strip{width:var(--strip-width);background:transparent}
+.card.illustrated[data-el]{--strip-width:24px}
+.card.illustrated[data-el] .strip{width:var(--strip-width)}
 .card.illustrated[data-el] .card-art{left:var(--strip-width);width:calc(100% - var(--strip-width))}
 .card.illustrated[data-el] .card-surface::after{left:var(--strip-width)}
 @media(min-width:960px){.card.illustrated[data-el]{--strip-width:22px}}
