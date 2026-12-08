@@ -16,6 +16,8 @@ La variante de 847 pixels reste disponible pour les écrans plus denses.
 Le catalogue affiche les GIF du wiki pour [Yuji Itadori & Megumi Fushiguro](https://jjk-phantom-parade.fandom.com/wiki/%28Harmonization_of_Fierce_Onslaught%29_Yuji_Itadori_%26_Megumi_Fushiguro)
 et [Satoru Gojo](https://jjk-phantom-parade.fandom.com/wiki/%28Dominion_of_Space%29_Satoru_Gojo).
 Les cartes chargent un aperçu fixe au repos et n’affichent le GIF d’origine qu’au survol.
+Les aperçus de `stills/` sont des WebP à une seule trame, issus des illustrations du wiki et hébergés avec le site. Ils ne dépendent pas d’une conversion à l’affichage.
+Après une synchronisation du catalogue, `node scripts/generate-still-art.mjs` génère les aperçus manquants avec ImageMagick (`convert`). L’option `--force` régénère aussi les aperçus existants.
 
 L’ancienne illustration `YellowSSRYujiMegumiArt1.webp` provient de la fiche
 [Yuji Itadori & Megumi Fushiguro](https://phantom-parade-database.vercel.app/characters/yuji-itadori-megumi-fushiguro-1-1?lang=en&region=jp)

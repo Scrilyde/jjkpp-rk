@@ -38,39 +38,28 @@
   // Animation réencodée à partir de trames complètes pour éviter les artefacts.
   // La correction reste indépendante des synchronisations du wiki.
   const ART_OVERRIDES = { DazzledByDistantDay: 'assets/images/dazzled-by-the-distant-day.webp' };
-  const ANIMATED_ART = /\.(?:gif|apng)(?:[/?#]|$)/i;
+  const ANIMATED_ART = /\.(?:gif|apng|webp|avif)(?:[/?#]|$)/i;
 
   const rawCollections = { personnages: [], souvenirs: [] };
   const collectionRequests = new Map();
   let categoriesRequest, routeVersion = 0, searchTimer;
 
-  const CARD_SIZES = [
-    ...Array.from({ length: 10 }, (_, index) => {
-      const columns = 10 - index;
-      return `(min-width: ${Math.max(960, 324 + columns * 352)}px) calc((100vw - ${324 + columns * 22}px) / ${columns})`;
-    }),
-    '(min-width: 688px) calc(50vw - 24px)',
-    'calc(100vw - 32px)',
-  ].join(', ');
+  function previewAttrs(record) {
+    const animation = record.d['url_image_animée'] || (ANIMATED_ART.test(record.art) ? record.art : '');
+    return animation ? ` data-card-animation="${esc(animation)}"` : '';
+  }
 
-  function stillCardAttrs(record, sizes) {
-    const source = record.art;
-    const animated = source === ART_OVERRIDES.DazzledByDistantDay || ANIMATED_ART.test(source);
-    if (!animated) return imageAttrs(source, 640, sizes);
-    const path = source.startsWith('assets/') ? '/' + source : source;
-    const url = width => '/.netlify/images?url=' + encodeURIComponent(path) + '&w=' + width + '&fm=jpg&q=72';
-    const variants = [320, 480, 640, 960].map(width => `${esc(url(width))} ${width}w`).join(', ');
-    const fallback = record.icon && record.icon !== source && !ANIMATED_ART.test(record.icon)
-      ? ` data-original-src="${esc(record.icon)}"` : '';
-    return `src="${esc(url(480))}" srcset="${variants}" sizes="${esc(sizes)}"${fallback}`;
+  function stillArtAttrs(record) {
+    const icon = /\.(?:jpe?g|png)(?:[/?#]|$)/i.test(record.icon) ? record.icon : '';
+    const key = (record.d['clé_image'] || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9_-]+/gi, '-');
+    if (!key) return icon ? `src="${esc(icon)}"` : '';
+    const fallback = icon ? ` data-original-src="${esc(icon)}"` : '';
+    return `src="assets/images/stills/${key}.webp"${fallback}`;
   }
 
   // Le navigateur choisit une seule variante selon la place et la densité de l’écran.
   function imageAttrs(source, width, sizes = '') {
     if (!source) return 'src=""';
-    if (source === ART_OVERRIDES.DazzledByDistantDay && sizes) {
-      return `src="assets/images/dazzled-by-the-distant-day-480.webp" srcset="assets/images/dazzled-by-the-distant-day-480.webp 480w, ${esc(source)} 847w" sizes="${esc(sizes)}" data-original-src="${esc(source)}"`;
-    }
     // Les conversions d’animations à trames partielles peuvent produire des bandes
     // sans déclencher d’erreur réseau. Servir ces formats intacts, dès le départ.
     if (/\.(?:gif|webp|avif|apng)(?:[/?#]|$)/i.test(source)) return `src="${esc(source)}"`;
@@ -91,9 +80,11 @@
   }
 
   function cardArtHTML(r, index) {
-    const sizes = index < 3 ? CARD_SIZES : 'auto, ' + CARD_SIZES;
-    const attrs = !r.memory || STILL_CARDS.matches ? stillCardAttrs(r, sizes) : imageAttrs(r.art, 640, sizes);
-    return `<img class="card-art" referrerpolicy="no-referrer" ${attrs} alt="" ${cardLoading(index)} decoding="async">`;
+    return `<img class="card-art" referrerpolicy="no-referrer" ${stillArtAttrs(r)} alt="" ${cardLoading(index)} decoding="async">`;
+  }
+
+  function memoryArtHTML(r) {
+    return `<div class="memory-art-preview"${previewAttrs(r)}><img class="memory-art" referrerpolicy="no-referrer" ${stillArtAttrs(r)} alt="${esc(r.name)}" fetchpriority="high" decoding="async"></div>`;
   }
 
   let cardPreview;
@@ -115,10 +106,10 @@
     cardPreview = preview;
     preview.timer = setTimeout(() => {
       if (cardPreview !== preview || !card.isConnected || REDUCED_MOTION.matches) return;
-      const still = card.querySelector('.card-art');
+      const still = card.querySelector('.card-art, .memory-art');
       const image = document.createElement('img');
       preview.image = image;
-      image.className = 'card-art';
+      image.className = still.className;
       image.alt = '';
       image.hidden = true;
       image.referrerPolicy = 'no-referrer';
@@ -305,7 +296,7 @@
       : `<div class="memory-stat" data-s="${k}"><span class="lab">${v}</span>${bonusHTML(r.d.bonus[k])}</div>`).join('');
   }
   function memoryCardHTML(r, index = 0) {
-    return `<a class="card memory-card illustrated" href="${ficheHref(r)}"><div class="card-surface">${cardArtHTML(r, index)}<div class="card-body"><div class="card-head"><div class="card-id"><div class="meta">${marks(r.rar)}<span class="rar">${esc(r.rar)}</span><span>Souvenir</span></div><div class="name" title="${esc(r.name)}">${esc(r.name)}</div></div></div><div class="stats memory-stats">${memoryStats(r, true)}</div></div></div></a>`;
+    return `<a class="card memory-card illustrated"${previewAttrs(r)} href="${ficheHref(r)}"><div class="card-surface">${cardArtHTML(r, index)}<div class="card-body"><div class="card-head"><div class="card-id"><div class="meta">${marks(r.rar)}<span class="rar">${esc(r.rar)}</span><span>Souvenir</span></div><div class="name" title="${esc(r.name)}">${esc(r.name)}</div></div></div><div class="stats memory-stats">${memoryStats(r, true)}</div></div></div></a>`;
   }
   function memoryTableHTML(list) {
     const th = (k,v) => `<th scope="col"${state.tri === k ? ` aria-sort="${state.ordre === 'asc' ? 'ascending':'descending'}"` : ''}><button type="button" data-sort="${k}">${v}${state.tri === k ? (state.ordre === 'asc' ? ' ↑':' ↓') : ' ↕'}</button></th>`;
@@ -315,18 +306,16 @@
     const {prev,next} = neighbours(r);
     const nav = (x,label) => x ? `<a href="${ficheHref(x)}" data-nav>${label}</a>` : '';
     document.title = r.name + ' · Souvenir · JJKPP [RK]';
-    view.innerHTML = `<nav class="memory-nav"><a class="btn-back" href="${esc(lastListHash)}" data-back>← Souvenirs</a><div class="pn">${nav(prev,'‹ Précédent')}${nav(next,'Suivant ›')}</div></nav><div class="fiche memory-fiche"><div class="fiche-side"><section class="idcard"><div class="idcard-body"><img class="memory-art" referrerpolicy="no-referrer" ${imageAttrs(r.art, 640, '(min-width: 960px) 340px, calc(100vw - 64px)')} alt="${esc(r.name)}" fetchpriority="high" decoding="async"><div class="meta">${marks(r.rar)}<span>${esc(r.rar)} · Souvenir</span></div><h1 tabindex="-1">${esc(r.name)}</h1><dl class="info"><dt>Sortie</dt><dd>${esc(dateFr(r.d.date_de_sortie))}</dd></dl><div class="memory-stats">${memoryStats(r)}</div></div></section></div><section class="kit" aria-label="Effets du souvenir"><div class="kit-head"><h2>Effets du souvenir</h2></div>${r.d.effets.map(e => `<section class="skill"><div class="skill-meta"><div class="skill-type">${esc(e.nom)}</div></div><div class="skill-main"><div class="skill-top"><h3>${esc(e.nom)}</h3></div>${e.déblocage ? `<p class="sort-hint">${esc(e.déblocage)}</p>`:''}${e.recharge ? `<p class="sort-hint">Recharge : ${esc(e.recharge)} tours</p>`:''}<div class="lines">${parseLines(e.effet).map(lineHTML).join('')}</div></div></section>`).join('')}</section></div>`;
+    view.innerHTML = `<nav class="memory-nav"><a class="btn-back" href="${esc(lastListHash)}" data-back>← Souvenirs</a><div class="pn">${nav(prev,'‹ Précédent')}${nav(next,'Suivant ›')}</div></nav><div class="fiche memory-fiche"><div class="fiche-side"><section class="idcard"><div class="idcard-body">${memoryArtHTML(r)}<div class="meta">${marks(r.rar)}<span>${esc(r.rar)} · Souvenir</span></div><h1 tabindex="-1">${esc(r.name)}</h1><dl class="info"><dt>Sortie</dt><dd>${esc(dateFr(r.d.date_de_sortie))}</dd></dl><div class="memory-stats">${memoryStats(r)}</div></div></section></div><section class="kit" aria-label="Effets du souvenir"><div class="kit-head"><h2>Effets du souvenir</h2></div>${r.d.effets.map(e => `<section class="skill"><div class="skill-meta"><div class="skill-type">${esc(e.nom)}</div></div><div class="skill-main"><div class="skill-top"><h3>${esc(e.nom)}</h3></div>${e.déblocage ? `<p class="sort-hint">${esc(e.déblocage)}</p>`:''}${e.recharge ? `<p class="sort-hint">Recharge : ${esc(e.recharge)} tours</p>`:''}<div class="lines">${parseLines(e.effet).map(lineHTML).join('')}</div></div></section>`).join('')}</section></div>`;
     view.dataset.fiche = r.id;
     window.scrollTo(0,0); view.querySelector('h1').focus({preventScroll:true});
   }
 
   function cardHTML(r, index = 0) {
     if (r.memory) return memoryCardHTML(r, index);
-    const animation = r.d['url_image_animée'] || (ANIMATED_ART.test(r.art) ? r.art : '');
-    const previewAttr = animation ? ` data-card-animation="${esc(animation)}"` : '';
     const td = (r.tai || 0) >= (r.juj || 0);
     const stat = (short, long, v, max, strong, k) => `<div class="stat" data-s="${k}"><div class="stat-top"><span class="lab"><span class="lab-short">${short}</span><span class="lab-long">${long}</span></span><span class="v${strong ? '' : ' weak'}">${nf(v)}</span></div><div class="bar"><i${strong ? '' : ' class="weak"'} style="width:${pct(v, max)}"></i></div></div>`;
-    return `<a class="card illustrated"${previewAttr} data-el="${esc(r.el)}" href="${ficheHref(r)}" aria-label="${esc(r.d['titre'] || r.name)} — ${esc(r.rar)}, ${esc(r.el)}">
+    return `<a class="card illustrated"${previewAttrs(r)} data-el="${esc(r.el)}" href="${ficheHref(r)}" aria-label="${esc(r.d['titre'] || r.name)} — ${esc(r.rar)}, ${esc(r.el)}">
 <div class="card-surface">${cardArtHTML(r, index)}<div class="strip" aria-hidden="true"><span class="k">${r.k}</span><span class="el">${esc(r.el)}</span></div>
 <div class="card-body">
 <div class="card-head">
@@ -875,11 +864,7 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
     closeSheet();
     if (current === 'list') updateList();
   });
-  STILL_CARDS.addEventListener('change', () => {
-    for (const [key, panel] of resultPanels) if (key.startsWith('souvenirs/') && panel.classList.contains('cards')) resultPanels.delete(key);
-    stopContentAnimation();
-    if (current === 'list' && view.querySelector('.results-body > .cards > .memory-card')) updateList();
-  });
+  STILL_CARDS.addEventListener('change', stopContentAnimation);
   window.addEventListener('hashchange', onRoute);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   placeAllSegs();

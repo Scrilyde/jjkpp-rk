@@ -20,7 +20,7 @@ function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout 
       getElementById: () => view, querySelectorAll: () => [], querySelector: () => null,
       documentElement: { getAttribute: () => 'dark' }, addEventListener(type, handler) { listeners[type] = handler; },
     },
-    window: { matchMedia: query => ({ matches: stillCards && query.includes('prefers-reduced-motion'), addEventListener() {} }), addEventListener() {} },
+    window: { matchMedia: query => ({ matches: stillCards && query.includes('prefers-reduced-motion'), addEventListener() {} }), addEventListener() {}, scrollTo() {} },
     MutationObserver: class { observe() {} },
     requestAnimationFrame: fn => fn(),
   });
@@ -29,7 +29,7 @@ function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout 
     renderList = () => renders.push(state.collection);
     updateList = () => renders.push(state.collection);
     renderFiche = route => renders.push(route.id);
-    globalThis.api = { loadCollection, onRoute, records: () => DATA, visibleOrder, imageAttrs, cardHTML, ficheKit, ficheIconAttrs, transitionContent, state, commitList, bonusHTML };
+    globalThis.api = { loadCollection, onRoute, records: () => DATA, visibleOrder, imageAttrs, cardHTML, renderMemory, ficheKit, ficheIconAttrs, transitionContent, state, commitList, bonusHTML };
   })();`), context);
   return context;
 }
@@ -128,7 +128,7 @@ test('la carte du duo charge un aperçu fixe du wiki et réserve le GIF au survo
   assert.match(duo.art, /^https:\/\/static\.wikia\.nocookie\.net\/jjk-phantom-parade\/images\/[\w/]+\/YellowSSRYujiMegumiArt1\.gif\//);
   const card = b.api.cardHTML(duo, 0);
   assert.ok(card.includes(`data-card-animation="${duo.art}"`));
-  assert.ok(card.includes(`src="/.netlify/images?url=${encodeURIComponent(duo.art)}&amp;w=480&amp;fm=jpg`));
+  assert.ok(card.includes('src="assets/images/stills/YellowSSRYujiMegumiArt1.webp"'));
   assert.ok(card.includes('loading="eager" fetchpriority="high"'));
 });
 
@@ -186,13 +186,13 @@ test('Domination de l’espace ouvre la nouvelle fiche Gojo avec ses visuels et 
   assert.ok(card.includes(b.location.hash));
   assert.match(gojo.art, /^https:\/\/static\.wikia\.nocookie\.net\/jjk-phantom-parade\/images\/[\w/]+\/RedSSRGojoArt2\.gif\//);
   assert.ok(card.includes(`data-card-animation="${gojo.art}"`));
-  assert.ok(card.includes(`src="/.netlify/images?url=${encodeURIComponent(gojo.art)}&amp;w=480&amp;fm=jpg`));
+  assert.ok(card.includes('src="assets/images/stills/RedSSRGojoArt2.webp"'));
   assert.ok(fs.existsSync(new URL('../../' + gojo.icon, import.meta.url)));
   assert.match(b.api.ficheKit(gojo, '').kit, /443 %/);
   assert.match(b.api.ficheKit(gojo, 'niv=10').kit, /750 %/);
 });
 
-test('la fiche du Geto rouge affiche son illustration animée et son ultime SP', async () => {
+test('la carte du Geto rouge anime son illustration au survol et sa fiche affiche son ultime SP', async () => {
   const b = browser(response);
   b.location.hash = '#/fiche/RedSSRGetoArt1';
   await b.api.onRoute();
@@ -200,7 +200,7 @@ test('la fiche du Geto rouge affiche son illustration animée et son ultime SP',
   assert.equal(geto.name, 'Suguru Geto');
   assert.equal(geto.el, 'Rouge');
   assert.match(b.api.cardHTML(geto, 0), /data-card-animation="[^"]*RedSSRGetoArt1\.gif/);
-  assert.match(b.api.cardHTML(geto, 0), /src="\/\.netlify\/images\?[^"]*fm=jpg/);
+  assert.ok(b.api.cardHTML(geto, 0).includes('src="assets/images/stills/RedSSRGetoArt1.webp"'));
   const baseKit = b.api.ficheKit(geto, 'niv=10').kit;
   for (const icon of ['RedSSRGetoNormalAttack1', 'RedSSRGetoS1', 'RedSSRGetoS2', 'RedSSRGetoUlt1']) {
     assert.ok(baseKit.includes(`src="https://cdn.jjkppdb.com/skill_icons/${icon}.png"`), icon);
@@ -259,27 +259,53 @@ test('la première illustration est prioritaire et les cartes éloignées resten
   const records = b.api.records();
   assert.ok(b.api.cardHTML(records[0], 0).includes('loading="eager" fetchpriority="high"'));
   assert.ok(b.api.cardHTML(records[5], 5).includes('loading="lazy"'));
-  const corrected = records.find(r => r.id === 'souvenir-Dazzled By The Distant Day');
-  assert.ok(b.api.cardHTML(corrected, 1).includes('dazzled-by-the-distant-day-480.webp 480w'));
 });
 
-test('le mode léger charge des aperçus fixes pour les deux catalogues sans modifier les fiches', async () => {
-  const b = browser(response, true);
+test('chaque carte charge un fichier WebP statique local et réserve l’animation au survol', async () => {
+  const b = browser(response);
   await Promise.all([b.api.loadCollection('personnages'), b.api.loadCollection('souvenirs')]);
   const records = b.api.records();
-  const character = records.find(record => !record.memory && record.art.includes('.gif'));
-  const memory = records.find(record => record.memory && record.art.includes('.gif'));
-  for (const record of [character, memory]) {
+  assert.equal(records.length, characters.length + memories.length);
+  const paths = new Set();
+  for (const record of records) {
     const card = b.api.cardHTML(record, 5);
-    assert.match(card, /fm=jpg/);
-    assert.match(card, /loading="lazy"/);
-    assert.match(card, /sizes="auto, /);
-    assert.ok(card.includes(encodeURIComponent(record.art)));
-    assert.ok(card.includes(`data-original-src="${record.icon.replaceAll('&', '&amp;')}"`));
-    assert.equal(b.api.imageAttrs(record.art, 640), `src="${record.art.replaceAll('&', '&amp;')}"`);
+    const art = record.art.replaceAll('&', '&amp;');
+    assert.ok(card.includes(`data-card-animation="${art}"`), record.id);
+    const sources = Array.from(card.matchAll(/\ssrc="([^"]+)"/g), match => match[1]);
+    assert.equal(sources.length, 1, record.id);
+    const [path] = sources;
+    assert.match(path, /^assets\/images\/stills\/[a-z0-9_-]+\.webp$/i, record.id);
+    assert.ok(!paths.has(path.toLowerCase()), record.id);
+    paths.add(path.toLowerCase());
+    const bytes = fs.readFileSync(new URL(`../../${path}`, import.meta.url));
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', record.id);
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', record.id);
+    for (let offset = 12; offset < bytes.length; ) {
+      const chunk = bytes.toString('ascii', offset, offset + 4);
+      const size = bytes.readUInt32LE(offset + 4);
+      assert.notEqual(chunk, 'ANIM', record.id);
+      assert.notEqual(chunk, 'ANMF', record.id);
+      if (chunk === 'VP8X') assert.equal(bytes[offset + 8] & 2, 0, record.id);
+      offset += 8 + size + (size % 2);
+    }
   }
+});
+
+test('les fiches des souvenirs réservent le GIF et le WebP animé au survol de l’illustration', async () => {
+  const b = browser(response);
+  await b.api.loadCollection('souvenirs');
+  const records = b.api.records();
+  const memory = records.find(record => record.art.includes('.gif'));
   const corrected = records.find(record => record.id === 'souvenir-Dazzled By The Distant Day');
-  assert.match(b.api.cardHTML(corrected, 0), /url=%2Fassets%2Fimages%2Fdazzled-by-the-distant-day.webp.*fm=jpg/);
+  const view = b.document.getElementById('view');
+  view.querySelector = () => ({ focus() {} });
+  for (const record of [memory, corrected]) {
+    b.api.renderMemory(record);
+    assert.ok(view.innerHTML.includes(`class="memory-art-preview" data-card-animation="${record.art.replaceAll('&', '&amp;')}"`));
+    const [, path] = /\ssrc="([^"]+)"/.exec(b.api.cardHTML(record, 0));
+    assert.deepEqual(Array.from(view.innerHTML.matchAll(/\ssrc="([^"]+)"/g), match => match[1]), [path]);
+    assert.ok(view.innerHTML.includes(`data-original-src="${record.icon.replaceAll('&', '&amp;')}"`));
+  }
 });
 
 test('le GIF ne charge qu’au survol souris et est retiré en quittant la carte', async () => {
@@ -301,12 +327,13 @@ test('le GIF ne charge qu’au survol souris et est retiré en quittant la carte
     };
   };
   const child = {};
+  const still = { className: 'card-art', after: image => images.push(image) };
   const card = {
     isConnected: true,
     dataset: { cardAnimation: 'animation.gif' },
     closest: () => card,
     contains: node => node === card || node === child,
-    querySelector: () => ({ after: image => images.push(image) }),
+    querySelector: () => still,
   };
   const mouse = { pointerType: 'mouse', target: card, relatedTarget: null };
   const reduced = browser(response, true, timers);
@@ -321,6 +348,7 @@ test('le GIF ne charge qu’au survol souris et est retiré en quittant la carte
   b.listeners.pointerover(mouse);
   flush();
   const [image] = images;
+  assert.equal(image.className, 'card-art');
   assert.equal(image.src, 'animation.gif');
   assert.equal(image.hidden, true);
   image.handlers.load();
@@ -334,8 +362,10 @@ test('le GIF ne charge qu’au survol souris et est retiré en quittant la carte
   flush();
   images[0].handlers.error();
   assert.equal(images.length, 0);
+  still.className = 'memory-art';
   b.listeners.pointerover(mouse);
   flush();
+  assert.equal(images[0].className, 'memory-art');
   await b.api.onRoute();
   assert.equal(images.length, 0);
 });

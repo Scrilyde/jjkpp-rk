@@ -601,6 +601,9 @@ body[data-route="fiche"] .topbar{position:static}
 .memory-table .tname a{white-space:normal}
 /* Réserver le format de l'illustration avant son chargement évite le flash de la fiche sans image. */
 .memory-art{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:360px;object-fit:cover;border-radius:10px}
+.memory-art-preview{position:relative}
+.memory-art+.memory-art{position:absolute;inset:0;height:100%;pointer-events:none}
+.memory-art[hidden]{display:none}
 .memory-nav{display:flex;justify-content:space-between;gap:12px;padding:18px 16px}
 .memory-fiche .idcard{display:block}
 .memory-fiche .skill-top h3{font-size:18px}
