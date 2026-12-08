@@ -15,6 +15,13 @@
   // Ligne restée en anglais (même repérage que l'ancienne page).
   const EN = /\b(the|to|of|and|when|with|enemy|enemies|applies|deals|increases|decreases|recovers|damage|turns?|while|after|self|state|status)\b/i;
   const DESKTOP = window.matchMedia('(min-width: 960px)');
+  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const STILL_CARDS = window.matchMedia([
+    '(prefers-reduced-motion: reduce)',
+    '(min-width: 2560px)',
+    '(min-width: 1700px) and (min-resolution: 1.5dppx)',
+    '(min-width: 1280px) and (min-height: 700px) and (min-resolution: 2dppx)',
+  ].join(', '));
   const LIST_TITLE = document.title;
 
   const view = document.getElementById('view');
@@ -31,12 +38,32 @@
   // Animation réencodée à partir de trames complètes pour éviter les artefacts.
   // La correction reste indépendante des synchronisations du wiki.
   const ART_OVERRIDES = { DazzledByDistantDay: 'assets/images/dazzled-by-the-distant-day.webp' };
+  const ANIMATED_ART = /\.(?:gif|apng)(?:[/?#]|$)/i;
 
   const rawCollections = { personnages: [], souvenirs: [] };
   const collectionRequests = new Map();
   let categoriesRequest, routeVersion = 0, searchTimer;
 
-  const CARD_SIZES = '(max-width: 679px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 24px), (max-width: 1069px) calc(100vw - 352px), (max-width: 1437px) calc(50vw - 185px), (max-width: 1805px) calc(33.333vw - 129.334px), calc(25vw - 101.5px)';
+  const CARD_SIZES = [
+    ...Array.from({ length: 10 }, (_, index) => {
+      const columns = 10 - index;
+      return `(min-width: ${Math.max(960, 324 + columns * 352)}px) calc((100vw - ${324 + columns * 22}px) / ${columns})`;
+    }),
+    '(min-width: 688px) calc(50vw - 24px)',
+    'calc(100vw - 32px)',
+  ].join(', ');
+
+  function stillCardAttrs(record, sizes) {
+    const source = record.art;
+    const animated = source === ART_OVERRIDES.DazzledByDistantDay || ANIMATED_ART.test(source);
+    if (!animated) return imageAttrs(source, 640, sizes);
+    const path = source.startsWith('assets/') ? '/' + source : source;
+    const url = width => '/.netlify/images?url=' + encodeURIComponent(path) + '&w=' + width + '&fm=jpg&q=72';
+    const variants = [320, 480, 640, 960].map(width => `${esc(url(width))} ${width}w`).join(', ');
+    const fallback = record.icon && record.icon !== source && !ANIMATED_ART.test(record.icon)
+      ? ` data-original-src="${esc(record.icon)}"` : '';
+    return `src="${esc(url(480))}" srcset="${variants}" sizes="${esc(sizes)}"${fallback}`;
+  }
 
   // Le navigateur choisit une seule variante selon la place et la densité de l’écran.
   function imageAttrs(source, width, sizes = '') {
@@ -63,11 +90,44 @@
     return `src="https://cdn.jjkppdb.com/character_icons/${encodeURIComponent(file)}"${fallback}`;
   }
 
-  function characterArtHTML(r, index) {
-    const image = `<img class="card-art" referrerpolicy="no-referrer" ${imageAttrs(r.art, 640, CARD_SIZES)} alt="" ${cardLoading(index)} decoding="async">`;
-    const animation = r.d['url_image_animée'];
-    if (!animation) return image;
-    return `<picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="${esc(animation)}">${image}</picture>`;
+  function cardArtHTML(r, index) {
+    const sizes = index < 3 ? CARD_SIZES : 'auto, ' + CARD_SIZES;
+    const attrs = !r.memory || STILL_CARDS.matches ? stillCardAttrs(r, sizes) : imageAttrs(r.art, 640, sizes);
+    return `<img class="card-art" referrerpolicy="no-referrer" ${attrs} alt="" ${cardLoading(index)} decoding="async">`;
+  }
+
+  let cardPreview;
+  function stopCardPreview() {
+    if (!cardPreview) return;
+    const { timer, image } = cardPreview;
+    cardPreview = null;
+    clearTimeout(timer);
+    if (image) {
+      image.remove();
+      image.removeAttribute('src');
+    }
+  }
+
+  function startCardPreview(card) {
+    if (cardPreview?.card === card || REDUCED_MOTION.matches) return;
+    stopCardPreview();
+    const preview = { card };
+    cardPreview = preview;
+    preview.timer = setTimeout(() => {
+      if (cardPreview !== preview || !card.isConnected || REDUCED_MOTION.matches) return;
+      const still = card.querySelector('.card-art');
+      const image = document.createElement('img');
+      preview.image = image;
+      image.className = 'card-art';
+      image.alt = '';
+      image.hidden = true;
+      image.referrerPolicy = 'no-referrer';
+      image.decoding = 'async';
+      image.addEventListener('load', () => { image.hidden = false; }, { once: true });
+      image.addEventListener('error', () => { if (cardPreview === preview) stopCardPreview(); }, { once: true });
+      still.after(image);
+      image.src = card.dataset.cardAnimation;
+    }, 150);
   }
 
   let DATA = [], BY_ID = new Map(), CATEGORIES = [], maxPV = 1, maxST = 1;
@@ -182,7 +242,7 @@
   function transitionContent(update, valid = () => true, animate = true) {
     stopContentAnimation();
     if (!valid()) return;
-    const motion = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !!view.animate;
+    const motion = animate && !STILL_CARDS.matches && !!view.animate;
     const before = motion ? view.querySelector('.results-body') : null;
     const previous = before ? [...before.childNodes] : [];
     update(); // L’état est appliqué sans attendre une animation.
@@ -245,7 +305,7 @@
       : `<div class="memory-stat" data-s="${k}"><span class="lab">${v}</span>${bonusHTML(r.d.bonus[k])}</div>`).join('');
   }
   function memoryCardHTML(r, index = 0) {
-    return `<a class="card memory-card illustrated" href="${ficheHref(r)}"><div class="card-surface"><img class="card-art" referrerpolicy="no-referrer" ${imageAttrs(r.art, 640, CARD_SIZES)} alt="" ${cardLoading(index)} decoding="async"><div class="card-body"><div class="card-head"><div class="card-id"><div class="meta">${marks(r.rar)}<span class="rar">${esc(r.rar)}</span><span>Souvenir</span></div><div class="name" title="${esc(r.name)}">${esc(r.name)}</div></div></div><div class="stats memory-stats">${memoryStats(r, true)}</div></div></div></a>`;
+    return `<a class="card memory-card illustrated" href="${ficheHref(r)}"><div class="card-surface">${cardArtHTML(r, index)}<div class="card-body"><div class="card-head"><div class="card-id"><div class="meta">${marks(r.rar)}<span class="rar">${esc(r.rar)}</span><span>Souvenir</span></div><div class="name" title="${esc(r.name)}">${esc(r.name)}</div></div></div><div class="stats memory-stats">${memoryStats(r, true)}</div></div></div></a>`;
   }
   function memoryTableHTML(list) {
     const th = (k,v) => `<th scope="col"${state.tri === k ? ` aria-sort="${state.ordre === 'asc' ? 'ascending':'descending'}"` : ''}><button type="button" data-sort="${k}">${v}${state.tri === k ? (state.ordre === 'asc' ? ' ↑':' ↓') : ' ↕'}</button></th>`;
@@ -262,10 +322,12 @@
 
   function cardHTML(r, index = 0) {
     if (r.memory) return memoryCardHTML(r, index);
+    const animation = r.d['url_image_animée'] || (ANIMATED_ART.test(r.art) ? r.art : '');
+    const previewAttr = animation ? ` data-card-animation="${esc(animation)}"` : '';
     const td = (r.tai || 0) >= (r.juj || 0);
     const stat = (short, long, v, max, strong, k) => `<div class="stat" data-s="${k}"><div class="stat-top"><span class="lab"><span class="lab-short">${short}</span><span class="lab-long">${long}</span></span><span class="v${strong ? '' : ' weak'}">${nf(v)}</span></div><div class="bar"><i${strong ? '' : ' class="weak"'} style="width:${pct(v, max)}"></i></div></div>`;
-    return `<a class="card illustrated" data-el="${esc(r.el)}" href="${ficheHref(r)}" aria-label="${esc(r.d['titre'] || r.name)} — ${esc(r.rar)}, ${esc(r.el)}">
-<div class="card-surface">${characterArtHTML(r, index)}<div class="strip" aria-hidden="true"><span class="k">${r.k}</span><span class="el">${esc(r.el)}</span></div>
+    return `<a class="card illustrated"${previewAttr} data-el="${esc(r.el)}" href="${ficheHref(r)}" aria-label="${esc(r.d['titre'] || r.name)} — ${esc(r.rar)}, ${esc(r.el)}">
+<div class="card-surface">${cardArtHTML(r, index)}<div class="strip" aria-hidden="true"><span class="k">${r.k}</span><span class="el">${esc(r.el)}</span></div>
 <div class="card-body">
 <div class="card-head">
 <div class="card-id"><div class="meta">${marks(r.rar)}<span class="rar">${esc(r.rar)}</span><span class="role">${esc(r.role || '—')}<span class="m-only"> · ${esc(r.spe || '—')}</span></span></div>
@@ -393,7 +455,10 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
     const body = view.querySelector('.results-body');
     const panelKey = !state.q.trim() && !act.length && !state.tri ? state.collection + '/' + state.vue : null;
     const cached = panelKey && resultPanels.get(panelKey);
-    if (cached) body.replaceChildren(cached);
+    if (!cached || body.firstElementChild !== cached) stopCardPreview();
+    if (cached) {
+      if (body.firstElementChild !== cached) body.replaceChildren(cached);
+    }
     else {
       body.innerHTML = !n ? emptyHTML() : tableMode() ? tableHTML(res) : `<div class="cards">${res.map(cardHTML).join('')}</div>`;
       if (panelKey && n) resultPanels.set(panelKey, body.firstElementChild);
@@ -656,6 +721,7 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
   /* ---------------- Routage ---------------- */
 
   async function onRoute() {
+    stopCardPreview();
     clearTimeout(searchTimer);
     const version = ++routeVersion;
     const r = parseRoute();
@@ -691,6 +757,21 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
   }
 
   /* ---------------- Événements ---------------- */
+
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const card = e.target.closest('[data-card-animation]');
+    if (card && !card.contains(e.relatedTarget)) startCardPreview(card);
+  });
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse') return;
+    const card = cardPreview?.card;
+    if (card?.contains(e.target) && !card.contains(e.relatedTarget)) stopCardPreview();
+  });
+  document.addEventListener('pointercancel', stopCardPreview);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCardPreview(); });
+  window.addEventListener('blur', stopCardPreview);
+  REDUCED_MOTION.addEventListener('change', stopCardPreview);
 
   document.addEventListener('error', e => {
     const img = e.target;
@@ -793,6 +874,11 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
   DESKTOP.addEventListener('change', () => {
     closeSheet();
     if (current === 'list') updateList();
+  });
+  STILL_CARDS.addEventListener('change', () => {
+    for (const [key, panel] of resultPanels) if (key.startsWith('souvenirs/') && panel.classList.contains('cards')) resultPanels.delete(key);
+    stopContentAnimation();
+    if (current === 'list' && view.querySelector('.results-body > .cards > .memory-card')) updateList();
   });
   window.addEventListener('hashchange', onRoute);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

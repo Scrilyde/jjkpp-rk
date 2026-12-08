@@ -7,20 +7,20 @@ const source = fs.readFileSync(new URL('../../assets/app.js', import.meta.url), 
 const characters = JSON.parse(fs.readFileSync(new URL('../../data/characters.json', import.meta.url)));
 const memories = JSON.parse(fs.readFileSync(new URL('../../data/souvenirs.json', import.meta.url)));
 
-function browser(fetch) {
+function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout }) {
   const view = { setAttribute() {}, removeAttribute() {}, innerHTML: '', dataset: { collection: 'personnages' }, querySelectorAll: () => [] };
   const location = { hash: '#/' };
   const listeners = {};
   const context = vm.createContext({
     listeners, HTMLImageElement: class {},
-    fetch, URLSearchParams, setTimeout, clearTimeout,
+    fetch, URLSearchParams, ...timers,
     location, history: { replaceState(_state, _title, hash) { location.hash = hash; } },
     document: {
       title: 'Test', body: {}, fonts: null,
       getElementById: () => view, querySelectorAll: () => [], querySelector: () => null,
       documentElement: { getAttribute: () => 'dark' }, addEventListener(type, handler) { listeners[type] = handler; },
     },
-    window: { matchMedia: () => ({ addEventListener() {} }), addEventListener() {} },
+    window: { matchMedia: query => ({ matches: stillCards && query.includes('prefers-reduced-motion'), addEventListener() {} }), addEventListener() {} },
     MutationObserver: class { observe() {} },
     requestAnimationFrame: fn => fn(),
   });
@@ -120,26 +120,16 @@ test('les illustrations offrent des variantes adaptées et les icônes restent p
   assert.ok(!icon.includes('w=640'));
 });
 
-test('la carte du duo anime le fond sans lecteur et conserve une image fixe en secours', async () => {
+test('la carte du duo charge un aperçu fixe du wiki et réserve le GIF au survol', async () => {
   const b = browser(response);
   await b.api.loadCollection('personnages');
   const records = b.api.visibleOrder();
   const duo = records.find(record => record.id === 'YellowSSRYujiMegumiArt1');
-  const other = records.find(record => !record.d.url_image_animée);
-  const animation = duo.d['url_image_animée'];
-  for (const asset of [duo.art, duo.icon, animation]) {
-    assert.match(asset, /^assets\/images\//);
-    assert.ok(fs.existsSync(new URL('../../' + asset, import.meta.url)));
-  }
+  assert.match(duo.art, /^https:\/\/static\.wikia\.nocookie\.net\/jjk-phantom-parade\/images\/[\w/]+\/YellowSSRYujiMegumiArt1\.gif\//);
   const card = b.api.cardHTML(duo, 0);
-  assert.ok(card.includes(`<picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="${animation}">`));
-  assert.ok(card.includes(`src="${duo.art}" alt="" loading="eager" fetchpriority="high"`));
-  assert.doesNotMatch(card, /<video/);
-  assert.doesNotMatch(b.api.cardHTML(other, 1), /<picture>/);
-  const webp = fs.readFileSync(new URL('../../' + animation, import.meta.url));
-  const animationChunk = webp.indexOf('ANIM');
-  assert.ok(animationChunk >= 0);
-  assert.equal(webp.readUInt16LE(animationChunk + 12), 0);
+  assert.ok(card.includes(`data-card-animation="${duo.art}"`));
+  assert.ok(card.includes(`src="/.netlify/images?url=${encodeURIComponent(duo.art)}&amp;w=480&amp;fm=jpg`));
+  assert.ok(card.includes('loading="eager" fetchpriority="high"'));
 });
 
 test('les statistiques du duo reprennent les valeurs JJKPPDB', async () => {
@@ -194,17 +184,10 @@ test('Domination de l’espace ouvre la nouvelle fiche Gojo avec ses visuels et 
   assert.equal(gojo.el, 'Rouge');
   const card = b.api.cardHTML(gojo, 0);
   assert.ok(card.includes(b.location.hash));
-  const animation = gojo.d.url_image_animée;
-  assert.equal(animation, 'assets/images/RedSSRGojoArt2-animated.webp');
-  assert.ok(card.includes(`<picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="${animation}">`));
-  assert.ok(card.includes(`src="${gojo.art}"`));
-  const webp = fs.readFileSync(new URL('../../' + animation, import.meta.url));
-  const animationChunk = webp.indexOf('ANIM');
-  assert.ok(animationChunk >= 0);
-  assert.equal(webp.readUInt16LE(animationChunk + 12), 0);
-  for (const asset of [gojo.art, gojo.icon]) {
-    assert.ok(fs.existsSync(new URL('../../' + asset, import.meta.url)));
-  }
+  assert.match(gojo.art, /^https:\/\/static\.wikia\.nocookie\.net\/jjk-phantom-parade\/images\/[\w/]+\/RedSSRGojoArt2\.gif\//);
+  assert.ok(card.includes(`data-card-animation="${gojo.art}"`));
+  assert.ok(card.includes(`src="/.netlify/images?url=${encodeURIComponent(gojo.art)}&amp;w=480&amp;fm=jpg`));
+  assert.ok(fs.existsSync(new URL('../../' + gojo.icon, import.meta.url)));
   assert.match(b.api.ficheKit(gojo, '').kit, /443 %/);
   assert.match(b.api.ficheKit(gojo, 'niv=10').kit, /750 %/);
 });
@@ -216,7 +199,8 @@ test('la fiche du Geto rouge affiche son illustration animée et son ultime SP',
   const geto = b.api.records().find(record => record.id === b.renders[0]);
   assert.equal(geto.name, 'Suguru Geto');
   assert.equal(geto.el, 'Rouge');
-  assert.match(b.api.cardHTML(geto, 0), /RedSSRGetoArt1\.gif/);
+  assert.match(b.api.cardHTML(geto, 0), /data-card-animation="[^"]*RedSSRGetoArt1\.gif/);
+  assert.match(b.api.cardHTML(geto, 0), /src="\/\.netlify\/images\?[^"]*fm=jpg/);
   const baseKit = b.api.ficheKit(geto, 'niv=10').kit;
   for (const icon of ['RedSSRGetoNormalAttack1', 'RedSSRGetoS1', 'RedSSRGetoS2', 'RedSSRGetoUlt1']) {
     assert.ok(baseKit.includes(`src="https://cdn.jjkppdb.com/skill_icons/${icon}.png"`), icon);
@@ -279,6 +263,83 @@ test('la première illustration est prioritaire et les cartes éloignées resten
   assert.ok(b.api.cardHTML(corrected, 1).includes('dazzled-by-the-distant-day-480.webp 480w'));
 });
 
+test('le mode léger charge des aperçus fixes pour les deux catalogues sans modifier les fiches', async () => {
+  const b = browser(response, true);
+  await Promise.all([b.api.loadCollection('personnages'), b.api.loadCollection('souvenirs')]);
+  const records = b.api.records();
+  const character = records.find(record => !record.memory && record.art.includes('.gif'));
+  const memory = records.find(record => record.memory && record.art.includes('.gif'));
+  for (const record of [character, memory]) {
+    const card = b.api.cardHTML(record, 5);
+    assert.match(card, /fm=jpg/);
+    assert.match(card, /loading="lazy"/);
+    assert.match(card, /sizes="auto, /);
+    assert.ok(card.includes(encodeURIComponent(record.art)));
+    assert.ok(card.includes(`data-original-src="${record.icon.replaceAll('&', '&amp;')}"`));
+    assert.equal(b.api.imageAttrs(record.art, 640), `src="${record.art.replaceAll('&', '&amp;')}"`);
+  }
+  const corrected = records.find(record => record.id === 'souvenir-Dazzled By The Distant Day');
+  assert.match(b.api.cardHTML(corrected, 0), /url=%2Fassets%2Fimages%2Fdazzled-by-the-distant-day.webp.*fm=jpg/);
+});
+
+test('le GIF ne charge qu’au survol souris et est retiré en quittant la carte', async () => {
+  const pending = new Set();
+  const timers = {
+    setTimeout(callback) { pending.add(callback); return callback; },
+    clearTimeout(callback) { pending.delete(callback); },
+  };
+  const flush = () => { for (const callback of pending) { pending.delete(callback); callback(); } };
+  const b = browser(response, false, timers);
+  const images = [];
+  b.document.createElement = () => {
+    const handlers = {};
+    return {
+      handlers,
+      addEventListener(type, handler) { handlers[type] = handler; },
+      remove() { images.splice(images.indexOf(this), 1); },
+      removeAttribute(name) { delete this[name]; },
+    };
+  };
+  const child = {};
+  const card = {
+    isConnected: true,
+    dataset: { cardAnimation: 'animation.gif' },
+    closest: () => card,
+    contains: node => node === card || node === child,
+    querySelector: () => ({ after: image => images.push(image) }),
+  };
+  const mouse = { pointerType: 'mouse', target: card, relatedTarget: null };
+  const reduced = browser(response, true, timers);
+  reduced.listeners.pointerover(mouse);
+  b.listeners.pointerover({ ...mouse, pointerType: 'touch' });
+  assert.equal(pending.size, 0);
+  b.listeners.pointerover(mouse);
+  assert.equal(pending.size, 1);
+  b.listeners.pointerout(mouse);
+  flush();
+  assert.equal(images.length, 0);
+  b.listeners.pointerover(mouse);
+  flush();
+  const [image] = images;
+  assert.equal(image.src, 'animation.gif');
+  assert.equal(image.hidden, true);
+  image.handlers.load();
+  assert.equal(image.hidden, false);
+  b.listeners.pointerout({ ...mouse, relatedTarget: child });
+  assert.equal(images.length, 1);
+  b.listeners.pointerout(mouse);
+  assert.equal(images.length, 0);
+  assert.equal(image.src, undefined);
+  b.listeners.pointerover(mouse);
+  flush();
+  images[0].handlers.error();
+  assert.equal(images.length, 0);
+  b.listeners.pointerover(mouse);
+  flush();
+  await b.api.onRoute();
+  assert.equal(images.length, 0);
+});
+
 test('le secours retire les variantes défaillantes avant de charger l’original', () => {
   const b = browser(response);
   const image = new b.HTMLImageElement();
@@ -331,9 +392,8 @@ test('un rendu périmé est ignoré et le dernier état est appliqué sans déla
 });
 
 test('la réduction des animations applique le contenu immédiatement', () => {
-  const b = browser(response), renders = [];
-  b.window.matchMedia = () => ({ matches: true });
-  b.document.startViewTransition = () => { throw new Error('aucune transition attendue'); };
+  const b = browser(response, true), renders = [];
+  b.document.getElementById('view').animate = () => { throw new Error('aucune transition attendue'); };
   b.api.transitionContent(() => renders.push('contenu'));
   assert.deepEqual(renders, ['contenu']);
 });

@@ -58,29 +58,40 @@ body{
 .opt-grid button{height:42px}
 .count .n{color:var(--acc);font-family:var(--sans);font-weight:700;letter-spacing:-.055em}
 .chip{border-radius:11px}
+@property --card-highlight{
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:0%;
+}
 .card{box-shadow:0 5px 15px #080b1040}
-/* Un seul cadre réel, commun aux personnages et souvenirs : le survol
-   ne remplace plus le fond multicouche sous la bande d'élément. */
-.card.illustrated,.card.illustrated[data-el]{
-  --card-frame:0px;--card-edge:color-mix(in srgb,var(--el-fill,var(--acc)) 45%,var(--ln));
-  height:240px;min-height:240px;padding:0;border:1px solid var(--card-edge);
-  background:var(--sf);contain-intrinsic-block-size:auto 240px;
-  transition:border-color .2s,box-shadow .2s;
+.card.illustrated{
+  --card-edge:color-mix(in srgb,var(--acc) 45%,var(--ln));
+  --card-fill:linear-gradient(var(--sf),var(--sf));
+  --card-outline:linear-gradient(180deg in oklch,color-mix(in srgb,var(--acc) 60%,var(--ln)),color-mix(in srgb,var(--acc) 30%,var(--ln)));
+  --card-glint:color-mix(in oklch,var(--card-edge) 70%,var(--ink));
+  --card-highlight:0%;
+  height:240px;min-height:240px;border:2px solid transparent;
+  background:
+    var(--card-fill) border-box padding-box,
+    linear-gradient(135deg,color-mix(in srgb,var(--card-glint) var(--card-highlight),transparent),transparent 72%) border-box,
+    var(--card-outline) border-box;
+  contain-intrinsic-block-size:auto 240px;
+  transition:none;
 }
-.card.illustrated:hover,.card.illustrated[data-el]:hover{
-  background:var(--sf);border-color:var(--el-fill,var(--acc));
-  box-shadow:0 5px 18px #080b1060;transform:none;
+.card.illustrated:hover{transform:none}
+.card.illustrated[data-el]{
+  --card-accent:var(--el-fill,var(--acc));
+  --card-strip:var(--el-strip,var(--card-accent));
+  --card-fill:linear-gradient(180deg in oklch,var(--card-strip),var(--el-strip2,var(--card-strip)));
+  --card-outline:var(--card-fill);
+  --card-glint:color-mix(in oklch,var(--card-strip) 70%,var(--ink));
 }
-/* Le cadre extérieur assure seul la découpe arrondie : deux découpes
-   superposées produisaient un liseré irrégulier autour des illustrations. */
-.card.illustrated .card-surface,.card.illustrated[data-el] .card-surface{border-radius:0;background:var(--sf)}
-/* La couleur d'élément remplit aussi le dessous des coins arrondis,
-   au repos et au survol, sans interstice sombre entre les couches. */
-.card.illustrated[data-el],.card.illustrated[data-el]:hover{background:var(--el-strip)}
+.card.illustrated:not([data-el]):hover{box-shadow:0 5px 18px #080b1060}
+.card-surface{background:var(--sf)}
 .card.illustrated[data-el] .card-surface{
-  background:linear-gradient(180deg,color-mix(in srgb,var(--el-fill) 65%,var(--sf)),var(--sf));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--card-accent) 65%,var(--sf)),var(--sf)) right / calc(100% - var(--strip-width)) 100% no-repeat;
 }
-.card.illustrated[data-el] .strip{background:linear-gradient(180deg,var(--el-strip),var(--el-strip2))}
+.card.illustrated[data-el] .strip{background:none}
 .card .name{font-weight:600;letter-spacing:-.025em}
 .card .icon,.idcard .icon{border-radius:12px;box-shadow:0 4px 12px #10111440}
 .card.illustrated .card-body{gap:12px;padding-top:20px;padding-bottom:16px}
@@ -124,7 +135,7 @@ body{
   .d-results-head{min-height:100px;padding:0 0 24px;border:0;align-items:center;gap:18px}
   .d-results-head .count .n{font-size:48px;font-weight:700}
   .cards{padding:0 0 26px;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
-  .card.illustrated,.card.illustrated[data-el]{height:260px;min-height:260px;contain-intrinsic-block-size:auto 260px}
+  .card.illustrated{height:260px;min-height:260px;contain-intrinsic-block-size:auto 260px}
   .table-wrap{padding:0 0 24px}
   .site-footer.in-results{padding:20px 0}
   .view{gap:12px;row-gap:12px}
@@ -143,10 +154,20 @@ body{
   .brand-rk{transition:color .2s}
   .brand-rk::before{transition:opacity .2s}
   .brand-rk:hover::before{animation:rk-colors 5s linear infinite}
-  .card.illustrated,.card.illustrated[data-el]{transition:transform .2s cubic-bezier(.2,.7,.3,1),border-color .2s,box-shadow .2s}
-  .card.illustrated:hover,.card.illustrated[data-el]:hover{transform:translateY(-3px)}
+  .card.illustrated{
+    --card-hover-timing:.2s cubic-bezier(.2,.7,.3,1);
+    transition:transform var(--card-hover-timing),--card-highlight var(--card-hover-timing);
+  }
+  .card.illustrated:not([data-el]){transition:transform var(--card-hover-timing),--card-highlight var(--card-hover-timing),box-shadow .2s}
+  .card.illustrated:not([data-el]):hover{transform:translateY(-3px)}
   .opt-grid button,.el-grid button,.el-quick button,.btn-filters{transition:transform .18s,background-color .18s,border-color .18s}
   .opt-grid button:active,.el-grid button:active,.el-quick button:active,.btn-filters:active{transform:translateY(2px)}
+}
+@media(prefers-reduced-motion:no-preference) and (any-hover:hover){
+  .card.illustrated[data-el]:hover{transform:translateY(-3px)}
+}
+@media(any-hover:hover){
+  .card.illustrated:hover{--card-highlight:45%}
 }
 @keyframes rk-colors{
   0%,100%{background-color:#285bb4}
