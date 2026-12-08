@@ -32,7 +32,7 @@
       {
         "indice": 1,
         "nom": "Attaque aléatoire",
-        "clé_image": "RedSSRGetoS11",
+        "clé_image": "RedSSRGetoS1",
         "coût_énergie": 30,
         "effet": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 75 % du taijutsu et 75 % du jujutsu (3 coups). L’effet augmente avec l’énergie occulte, jusqu’à +60 % à 60 points.\nInflige à la même cible des dégâts hybrides supplémentaires au corps à corps, équivalant à 50 % du taijutsu et 50 % du jujutsu (3 coups).\nAugmente de 20 % l’efficacité de la faiblesse à l’attribut Rouge (A) sur cette cible (3 tours, ni cumulable ni modifiable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu Rouge subis par la cible (Manipulation de fléaux, 3 tours).",
         "effet_niv10": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu (3 coups). L’effet augmente avec l’énergie occulte, jusqu’à +60 % à 60 points.\nInflige à la même cible des dégâts hybrides supplémentaires au corps à corps, équivalant à 50 % du taijutsu et 50 % du jujutsu (3 coups).\nAugmente de 20 % l’efficacité de la faiblesse à l’attribut Rouge (A) sur cette cible (3 tours, ni cumulable ni modifiable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu Rouge subis par la cible (Manipulation de fléaux, 3 tours)."
@@ -40,7 +40,7 @@
       {
         "indice": 2,
         "nom": "Écrasement",
-        "clé_image": "RedSSRGetoS21",
+        "clé_image": "RedSSRGetoS2",
         "coût_énergie": 20,
         "effet": "Inflige à tous les ennemis des dégâts hybrides au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu (4 coups), puis des dégâts hybrides supplémentaires équivalant à 30 % du taijutsu et 30 % du jujutsu.\nAugmente de 20 % les dégâts Rouge subis par tous les ennemis (3 tours, non cumulable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu Rouge subis par tous les ennemis (Manipulation de fléaux, 3 tours).",
         "effet_niv10": "Inflige à tous les ennemis des dégâts hybrides au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu (4 coups), puis des dégâts hybrides supplémentaires équivalant à 30 % du taijutsu et 30 % du jujutsu.\nAugmente de 20 % les dégâts Rouge subis par tous les ennemis (3 tours, non cumulable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu Rouge subis par tous les ennemis (Manipulation de fléaux, 3 tours)."

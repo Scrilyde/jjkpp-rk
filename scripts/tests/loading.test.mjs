@@ -217,8 +217,13 @@ test('la fiche du Geto rouge affiche son illustration animée et son ultime SP',
   assert.equal(geto.name, 'Suguru Geto');
   assert.equal(geto.el, 'Rouge');
   assert.match(b.api.cardHTML(geto, 0), /RedSSRGetoArt1\.gif/);
-  assert.doesNotMatch(b.api.ficheKit(geto, 'niv=10').kit, /220 points/);
+  const baseKit = b.api.ficheKit(geto, 'niv=10').kit;
+  for (const icon of ['RedSSRGetoNormalAttack1', 'RedSSRGetoS1', 'RedSSRGetoS2', 'RedSSRGetoUlt1']) {
+    assert.ok(baseKit.includes(`src="https://cdn.jjkppdb.com/skill_icons/${icon}.png"`), icon);
+  }
+  assert.doesNotMatch(baseKit, /220 points/);
   const { kit } = b.api.ficheKit(geto, 'niv=10&version=modifiee');
+  assert.match(kit, /src="https:\/\/cdn\.jjkppdb\.com\/skill_icons\/RedSSRGetoUlt1SP\.png"/);
   assert.match(kit, /Éveil SP/);
   assert.match(kit, /780 %/);
   assert.match(kit, /220 points/);
