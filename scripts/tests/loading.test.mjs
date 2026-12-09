@@ -35,6 +35,17 @@ function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout 
 }
 const response = url => Promise.resolve({ ok: true, json: async () => url.includes('categories') ? { catégories: {} } : url.includes('souvenirs') ? memories : characters });
 
+test('les personnages affichent leur épithète anglaise dans le catalogue', async () => {
+  const browserContext = browser(response);
+  await browserContext.api.loadCollection('personnages');
+  const records = browserContext.api.records();
+  const gakuganji = records.find(record => record.id === 'RedSSRGakuganjiArt1');
+  assert.equal(gakuganji.epi, 'Crafty Rock');
+  assert.equal(gakuganji.d.titre, '(Crafty Rock) Yoshinobu Gakuganji');
+  assert.match(browserContext.api.cardHTML(gakuganji), /\(Crafty Rock\)/);
+  assert.equal(records.find(record => record.id === 'GreenSSRMiwaArt1').epi, 'Sprinting');
+});
+
 test('les portraits des fiches utilisent JJKPPDB sans remplacer les icônes d’origine', async () => {
   const b = browser(response);
   await b.api.loadCollection('personnages');
@@ -175,12 +186,12 @@ test('les deux compétences du duo augmentent l’intensité de l’effet des di
   }
 });
 
-test('Domination de l’espace ouvre la nouvelle fiche Gojo avec ses visuels et ses niveaux', async () => {
+test('Dominion of Space ouvre la nouvelle fiche Gojo avec ses visuels et ses niveaux', async () => {
   const b = browser(response);
   b.location.hash = '#/fiche/RedSSRGojoArt2';
   await b.api.onRoute();
   const gojo = b.api.records().find(record => record.id === b.renders[0]);
-  assert.equal(gojo.epi, 'Domination de l’espace');
+  assert.equal(gojo.epi, 'Dominion of Space');
   assert.equal(gojo.el, 'Rouge');
   const card = b.api.cardHTML(gojo, 0);
   assert.ok(card.includes(b.location.hash));

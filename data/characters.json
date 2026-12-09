@@ -1,8 +1,8 @@
 [
   {
-    "titre": "(Le pire des maîtres des fléaux) Suguru Geto",
+    "titre": "(The Worst Curse User) Suguru Geto",
     "nom": "Suguru Geto",
-    "épithète": "Le pire des maîtres des fléaux",
+    "épithète": "The Worst Curse User",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Affaiblisseur",
@@ -108,7 +108,7 @@
   {
     "titre": "(Dominion of Space) Satoru Gojo",
     "nom": "Satoru Gojo",
-    "épithète": "Domination de l’espace",
+    "épithète": "Dominion of Space",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -202,7 +202,7 @@
   {
     "titre": "(A Perfectly Matched Onslaught) Yuji Itadori & Megumi Fushiguro",
     "nom": "Yuji Itadori & Megumi Fushiguro",
-    "épithète": "Assaut parfaitement synchronisé",
+    "épithète": "A Perfectly Matched Onslaught",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -317,7 +317,7 @@
   {
     "titre": "(Mastery of 24 Frames Per Second) Naoya Zen'in",
     "nom": "Naoya Zen'in",
-    "épithète": "Maîtrise des 24 images par seconde",
+    "épithète": "Mastery of 24 Frames Per Second",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Affaiblisseur",
@@ -507,9 +507,9 @@
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/1/1b/BlueSSRNaoyaArt1.gif/revision/latest?cb=20261030121109"
   },
   {
-    "titre": "(Lumière froide du crépuscule) Atsuya Kusakabe",
+    "titre": "(Cold Light of Dusk) Atsuya Kusakabe",
     "nom": "Atsuya Kusakabe",
-    "épithète": "Lumière froide du crépuscule",
+    "épithète": "Cold Light of Dusk",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Soutien",
@@ -615,9 +615,9 @@
     "page_wiki": "(Cold Light of Dusk) Atsuya Kusakabe"
   },
   {
-    "titre": "(Rondo de la belle lame) Mei Mei",
+    "titre": "(Dance of the Beautiful Blades) Mei Mei",
     "nom": "Mei Mei",
-    "épithète": "Rondo de la belle lame",
+    "épithète": "Dance of the Beautiful Blades",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -704,9 +704,9 @@
     "page_wiki": "(Dance of the Beautiful Blades) Mei Mei"
   },
   {
-    "titre": "(Ce qui se trouve au bout du chemin) Suguru Geto",
+    "titre": "(What Lies at the End) Suguru Geto",
     "nom": "Suguru Geto",
-    "épithète": "Ce qui se trouve au bout du chemin",
+    "épithète": "What Lies at the End",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -798,9 +798,9 @@
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/2/2b/YellowSSRGetoArt1.gif/revision/latest?cb=20260911125158"
   },
   {
-    "titre": "(Sentiments brûlants) Yu Haibara",
+    "titre": "(Burning Passion) Yu Haibara",
     "nom": "Yu Haibara",
-    "épithète": "Sentiments brûlants",
+    "épithète": "Burning Passion",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -894,9 +894,9 @@
     "page_wiki": "(Burning Passion) Yu Haibara"
   },
   {
-    "titre": "(Bête sacrée inflexible) Takuma Ino",
+    "titre": "(Indomitable Auspicious Beasts) Takuma Ino",
     "nom": "Takuma Ino",
-    "épithète": "Bête sacrée inflexible",
+    "épithète": "Indomitable Auspicious Beasts",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Affaiblisseur",
@@ -1000,9 +1000,9 @@
     "page_wiki": "(Indomitable Auspicious Beasts) Takuma Ino"
   },
   {
-    "titre": "(Portée efficace) Mai Zen'in",
+    "titre": "(Effective Range) Mai Zen'in",
     "nom": "Mai Zen'in",
-    "épithète": "Portée efficace",
+    "épithète": "Effective Range",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Affaiblisseur",
@@ -1106,9 +1106,9 @@
     "page_wiki": "(Effective Range) Mai Zen'in"
   },
   {
-    "titre": "(Rocher rusé) Yoshinobu Gakuganji",
+    "titre": "(Crafty Rock) Yoshinobu Gakuganji",
     "nom": "Yoshinobu Gakuganji",
-    "épithète": "Rocher rusé",
+    "épithète": "Crafty Rock",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Affaiblisseur",
@@ -1206,9 +1206,9 @@
     "page_wiki": "(Crafty Rock) Yoshinobu Gakuganji"
   },
   {
-    "titre": "(Adieux reconnaissants) Kiyotaka Ijichi",
+    "titre": "(Pick Up After Hard Work) Kiyotaka Ijichi",
     "nom": "Kiyotaka Ijichi",
-    "épithète": "Adieux reconnaissants",
+    "épithète": "Pick Up After Hard Work",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Soutien",
@@ -1301,9 +1301,9 @@
     "page_wiki": "(Pick Up After Hard Work) Kiyotaka Ijichi"
   },
   {
-    "titre": "(Été éternel) Nobara Kugisaki",
+    "titre": "(Striking Eternal Summer) Nobara Kugisaki",
     "nom": "Nobara Kugisaki",
-    "épithète": "Été éternel",
+    "épithète": "Striking Eternal Summer",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -1405,9 +1405,9 @@
     "page_wiki": "(Striking Eternal Summer) Nobara Kugisaki"
   },
   {
-    "titre": "(Brise marine rafraîchissante) Megumi Fushiguro",
+    "titre": "(Enjoying The Cool Summer Breeze) Megumi Fushiguro",
     "nom": "Megumi Fushiguro",
-    "épithète": "Brise marine rafraîchissante",
+    "épithète": "Enjoying The Cool Summer Breeze",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Affaiblisseur",
@@ -1503,9 +1503,9 @@
     "page_wiki": "(Enjoying The Cool Summer Breeze) Megumi Fushiguro"
   },
   {
-    "titre": "(Glace pilée qui fond) Satoru Gojo",
+    "titre": "(Melting Sweet Summer Treats) Satoru Gojo",
     "nom": "Satoru Gojo",
-    "épithète": "Glace pilée qui fond",
+    "épithète": "Melting Sweet Summer Treats",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Soutien",
@@ -1618,9 +1618,9 @@
     "page_wiki": "(Melting Sweet Summer Treats) Satoru Gojo"
   },
   {
-    "titre": "(Envoie-la dans le ciel d'été) Yuji Itadori",
+    "titre": "(Smash It Into the Summer Sky) Yuji Itadori",
     "nom": "Yuji Itadori",
-    "épithète": "Envoie-la dans le ciel d'été",
+    "épithète": "Smash It Into the Summer Sky",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -1735,9 +1735,9 @@
     "page_wiki": "(Smash It Into the Summer Sky) Yuji Itadori"
   },
   {
-    "titre": "(L'âge d'or du jujutsu) Noritoshi Kamo",
+    "titre": "(The Golden Age of Jujutsu) Noritoshi Kamo",
     "nom": "Noritoshi Kamo",
-    "épithète": "L'âge d'or du jujutsu",
+    "épithète": "The Golden Age of Jujutsu",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -1877,9 +1877,9 @@
     "page_wiki": "(The Golden Age of Jujutsu) Noritoshi Kamo"
   },
   {
-    "titre": "(Marque de chaîne : pleine puissance) Eiji Urushi",
+    "titre": "(Chain Mark: Full Throttle) Eiji Urushi",
     "nom": "Eiji Urushi",
-    "épithète": "Marque de chaîne : pleine puissance",
+    "épithète": "Chain Mark: Full Throttle",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -2017,9 +2017,9 @@
     "page_wiki": "(Chain Mark: Full Throttle) Eiji Urushi"
   },
   {
-    "titre": "(Bourreau) Yuta Okkotsu",
+    "titre": "(Executioner) Yuta Okkotsu",
     "nom": "Yuta Okkotsu",
-    "épithète": "Bourreau",
+    "épithète": "Executioner",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -2131,9 +2131,9 @@
     "page_wiki": "(Executioner) Yuta Okkotsu"
   },
   {
-    "titre": "(Gardien pivot) Masamichi Yaga",
+    "titre": "(Pivotal Guardian) Masamichi Yaga",
     "nom": "Masamichi Yaga",
-    "épithète": "Gardien du nexus",
+    "épithète": "Pivotal Guardian",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Soutien",
@@ -2233,9 +2233,9 @@
     "page_wiki": "(Pivotal Guardian) Masamichi Yaga"
   },
   {
-    "titre": "(Répression silencieuse) Kento Nanami",
+    "titre": "(Silent Suppression) Kento Nanami",
     "nom": "Kento Nanami",
-    "épithète": "Domination silencieuse",
+    "épithète": "Silent Suppression",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -2378,9 +2378,9 @@
     "page_wiki": "(Silent Suppression) Kento Nanami"
   },
   {
-    "titre": "(Manipulation d'outil) Momo Nishimiya",
+    "titre": "(Tool Manipulation) Momo Nishimiya",
     "nom": "Momo Nishimiya",
-    "épithète": "Manipulation d'outil",
+    "épithète": "Tool Manipulation",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Soutien",
@@ -2496,9 +2496,9 @@
     "page_wiki": "(Tool Manipulation) Momo Nishimiya"
   },
   {
-    "titre": "(Recule, minable) Uraume",
+    "titre": "(Step back, third-rate) Uraume",
     "nom": "Uraume",
-    "épithète": "Recule, minable",
+    "épithète": "Step back, third-rate",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Affaiblisseur",
@@ -2622,9 +2622,9 @@
     "page_wiki": "(Step back, third-rate) Uraume"
   },
   {
-    "titre": "(Une vie qui m'a été confiée) Yuji Itadori",
+    "titre": "(A Life Entrusted to Me) Yuji Itadori",
     "nom": "Yuji Itadori",
-    "épithète": "Une vie confiée",
+    "épithète": "A Life Entrusted to Me",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Renforceur",
@@ -2761,9 +2761,9 @@
     "page_wiki": "(A Life Entrusted to Me) Yuji Itadori"
   },
   {
-    "titre": "(Extension du Territoire en 0,2 seconde) Satoru Gojo",
+    "titre": "(0.2-Second Domain Expansion) Satoru Gojo",
     "nom": "Satoru Gojo",
-    "épithète": "Extension du Territoire de 0,2 seconde",
+    "épithète": "0.2-Second Domain Expansion",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -2889,9 +2889,9 @@
     "page_wiki": "(0.2-Second Domain Expansion) Satoru Gojo"
   },
   {
-    "titre": "(Âme déchaînée) Mahito",
+    "titre": "(Unbridled Soul) Mahito",
     "nom": "Mahito",
-    "épithète": "Âme déchaînée",
+    "épithète": "Unbridled Soul",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Affaiblisseur",
@@ -3041,9 +3041,9 @@
     "page_wiki": "(Unbridled Soul) Mahito"
   },
   {
-    "titre": "(Bataille de puissance de feu) Ryomen Sukuna",
+    "titre": "(Battle of firepower) Ryomen Sukuna",
     "nom": "Ryomen Sukuna",
-    "épithète": "Bataille de puissance de feu",
+    "épithète": "Battle of firepower",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -3161,9 +3161,9 @@
     "page_wiki": "(Battle of firepower) Ryomen Sukuna"
   },
   {
-    "titre": "(Tu t'en contentes ?) Aoi Todo",
+    "titre": "(Are you satisfied with that?) Aoi Todo",
     "nom": "Aoi Todo",
-    "épithète": "Tu es vraiment d'accord avec ça ?",
+    "épithète": "Are you satisfied with that?",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -3306,9 +3306,9 @@
     "page_wiki": "(Are you satisfied with that?) Aoi Todo"
   },
   {
-    "titre": "(Puissance maximale d'énergie occulte) Yuji Itadori",
+    "titre": "(Maximum Cursed Energy Output) Yuji Itadori",
     "nom": "Yuji Itadori",
-    "épithète": "Puissance maximale d'énergie occulte",
+    "épithète": "Maximum Cursed Energy Output",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -3457,9 +3457,9 @@
     "page_wiki": "(Maximum Cursed Energy Output) Yuji Itadori"
   },
   {
-    "titre": "(Reine des fléaux) Yuta Okkotsu",
+    "titre": "(Queen of Curses) Yuta Okkotsu",
     "nom": "Yuta Okkotsu",
-    "épithète": "Reine des fléaux",
+    "épithète": "Queen of Curses",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -3583,9 +3583,9 @@
     "page_wiki": "(Queen of Curses) Yuta Okkotsu"
   },
   {
-    "titre": "(Repousser d'une lame aiguisée) Atsuya Kusakabe",
+    "titre": "(Ward off with Sharp Blade) Atsuya Kusakabe",
     "nom": "Atsuya Kusakabe",
-    "épithète": "Repousser d'une lame aiguisée",
+    "épithète": "Ward off with Sharp Blade",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Défenseur",
@@ -3709,9 +3709,9 @@
     "page_wiki": "(Ward off with Sharp Blade) Atsuya Kusakabe"
   },
   {
-    "titre": "(Météore de férocité) Jogo",
+    "titre": "(Meteor of Fierceness) Jogo",
     "nom": "Jogo",
-    "épithète": "Météore de férocité",
+    "épithète": "Meteor of Fierceness",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -3832,9 +3832,9 @@
     "page_wiki": "(Meteor of Fierceness) Jogo"
   },
   {
-    "titre": "(Perturbation du lapin) Megumi Fushiguro",
+    "titre": "(Rabbit's Disruption) Megumi Fushiguro",
     "nom": "Megumi Fushiguro",
-    "épithète": "Perturbation du lapin",
+    "épithète": "Rabbit's Disruption",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Affaiblisseur",
@@ -3951,9 +3951,9 @@
     "page_wiki": "(Rabbit's Disruption) Megumi Fushiguro"
   },
   {
-    "titre": "(Écrasé par la vitesse) Naobito Zen'in",
+    "titre": "(Crushed With Speed) Naobito Zen'in",
     "nom": "Naobito Zen'in",
-    "épithète": "Écrasé par la vitesse",
+    "épithète": "Crushed With Speed",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -4073,9 +4073,9 @@
     "page_wiki": "(Crushed With Speed) Naobito Zen'in"
   },
   {
-    "titre": "(Séance de spiritisme) Toji Fushiguro",
+    "titre": "(Seance) Toji Fushiguro",
     "nom": "Toji Fushiguro",
-    "épithète": "Séance de spiritisme",
+    "épithète": "Seance",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -4182,9 +4182,9 @@
     "page_wiki": "(Seance) Toji Fushiguro"
   },
   {
-    "titre": "(Remplir son devoir de grand frère) Choso",
+    "titre": "(Fulfilling His Duty as the Older Brother) Choso",
     "nom": "Choso",
-    "épithète": "Remplir son devoir de grand frère",
+    "épithète": "Fulfilling His Duty as the Older Brother",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -4309,9 +4309,9 @@
     "page_wiki": "(Fulfilling His Duty as the Older Brother) Choso"
   },
   {
-    "titre": "(Shikigami illimités) Dagon",
+    "titre": "(Unlimited Shikigami) Dagon",
     "nom": "Dagon",
-    "épithète": "Shikigami illimités",
+    "épithète": "Unlimited Shikigami",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -4441,9 +4441,9 @@
     "page_wiki": "(Unlimited Shikigami) Dagon"
   },
   {
-    "titre": "(Nouvel élève prometteur) Kento Nanami (adolescent)",
+    "titre": "(Promising New Student) Kento Nanami (adolescent)",
     "nom": "Kento Nanami",
-    "épithète": "Nouvel élève prometteur",
+    "épithète": "Promising New Student",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Soutien",
@@ -4556,9 +4556,9 @@
     "page_wiki": "(Promising New Student) Kento Nanami (Teen)"
   },
   {
-    "titre": "(« Fwoo Hyoi ») Shoko Ieiri (adolescent)",
+    "titre": "(\"Fwoo Hyoi\") Shoko Ieiri (adolescent)",
     "nom": "Shoko Ieiri",
-    "épithète": "« Fwoo Hyoi »",
+    "épithète": "\"Fwoo Hyoi\"",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Soigneur",
@@ -4651,9 +4651,9 @@
     "page_wiki": "(\"Fwoo Hyoi\") Shoko Ieiri (Teen)"
   },
   {
-    "titre": "(Éveil) Satoru Gojo (adolescent)",
+    "titre": "(Awakening) Satoru Gojo (adolescent)",
     "nom": "Satoru Gojo",
-    "épithète": "Éveil",
+    "épithète": "Awakening",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -4785,9 +4785,9 @@
     "page_wiki": "(Awakening) Satoru Gojo (Teen)"
   },
   {
-    "titre": "(Sans vanité) Takuma Ino",
+    "titre": "(No Conceit) Takuma Ino",
     "nom": "Takuma Ino",
-    "épithète": "Sans vanité",
+    "épithète": "No Conceit",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -4893,9 +4893,9 @@
     "page_wiki": "(No Conceit) Takuma Ino"
   },
   {
-    "titre": "(Nuit des corbeaux dansants) Mei Mei",
+    "titre": "(Night Of Dancing Crows) Mei Mei",
     "nom": "Mei Mei",
-    "épithète": "Nuit des corbeaux dansants",
+    "épithète": "Night Of Dancing Crows",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -4995,9 +4995,9 @@
     "page_wiki": "(Night Of Dancing Crows) Mei Mei"
   },
   {
-    "titre": "(Départ à l'aube) Maki Zen'in",
+    "titre": "(Early Morning Departure) Maki Zen'in",
     "nom": "Maki Zen'in",
-    "épithète": "Départ à l'aube",
+    "épithète": "Early Morning Departure",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -5106,9 +5106,9 @@
     "page_wiki": "(Early Morning Departure) Maki Zen'in"
   },
   {
-    "titre": "(Sauveur de vie) Shoko Ieiri",
+    "titre": "(Life Saver) Shoko Ieiri",
     "nom": "Shoko Ieiri",
-    "épithète": "Sauveur de vie",
+    "épithète": "Life Saver",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Soigneur",
@@ -5208,9 +5208,9 @@
     "page_wiki": "(Life Saver) Shoko Ieiri"
   },
   {
-    "titre": "(Exorciste tapi dans la nuit) Toge Inumaki",
+    "titre": "(Night-Lurking Sorcerer) Toge Inumaki",
     "nom": "Toge Inumaki",
-    "épithète": "Exorciste tapi dans la nuit",
+    "épithète": "Night-Lurking Sorcerer",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -5312,9 +5312,9 @@
     "page_wiki": "(Night-Lurking Sorcerer) Toge Inumaki"
   },
   {
-    "titre": "(J'ai tout vu) Kokichi Muta",
+    "titre": "(I've Seen It All) Kokichi Muta",
     "nom": "Kokichi Muta",
-    "épithète": "J'ai tout vu",
+    "épithète": "I've Seen It All",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -5424,9 +5424,9 @@
     "page_wiki": "(I've Seen It All) Kokichi Muta"
   },
   {
-    "titre": "(En plein sprint) Kasumi Miwa",
+    "titre": "(Sprinting) Kasumi Miwa",
     "nom": "Kasumi Miwa",
-    "épithète": "En plein sprint",
+    "épithète": "Sprinting",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -5570,9 +5570,9 @@
     "page_wiki": null
   },
   {
-    "titre": "(Jujutsu authentique) Ryomen Sukuna",
+    "titre": "(Genuine Jujutsu) Ryomen Sukuna",
     "nom": "Ryomen Sukuna",
-    "épithète": "Jujutsu authentique",
+    "épithète": "Genuine Jujutsu",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -5696,9 +5696,9 @@
     "page_wiki": "(Genuine Jujutsu) Ryomen Sukuna"
   },
   {
-    "titre": "(Quota en retard) Miguel",
+    "titre": "(Delayed Quota) Miguel",
     "nom": "Miguel",
-    "épithète": "Quota en retard",
+    "épithète": "Delayed Quota",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Entravant",
@@ -5815,9 +5815,9 @@
     "page_wiki": "(Delayed Quota) Miguel"
   },
   {
-    "titre": "(Au sein de l'infini) Satoru Gojo",
+    "titre": "(Within Infinity) Satoru Gojo",
     "nom": "Satoru Gojo",
-    "épithète": "Au sein de l'infini",
+    "épithète": "Within Infinity",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Affaiblisseur",
@@ -6064,9 +6064,9 @@
     "page_wiki": "(Zone) Yuji Itadori"
   },
   {
-    "titre": "(Avec cette volonté en tête) Kaito Yuki",
+    "titre": "(With That Will In Mind) Kaito Yuki",
     "nom": "Kaito Yuki",
-    "épithète": "Avec cette volonté en tête",
+    "épithète": "With That Will In Mind",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -6176,9 +6176,9 @@
     "page_wiki": "(With That Will In Mind) Kaito Yuki"
   },
   {
-    "titre": "(Lien d'amitié) Megumi Fushiguro",
+    "titre": "(Bond of Friendship) Megumi Fushiguro",
     "nom": "Megumi Fushiguro",
-    "épithète": "Lien d'amitié",
+    "épithète": "Bond of Friendship",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Affaiblisseur",
@@ -6297,9 +6297,9 @@
     "page_wiki": "(Bond of Friendship) Megumi Fushiguro"
   },
   {
-    "titre": "(Continue de les marteler) Nobara Kugisaki",
+    "titre": "(Keep Hammering At Them) Nobara Kugisaki",
     "nom": "Nobara Kugisaki",
-    "épithète": "Continue de les marteler",
+    "épithète": "Keep Hammering At Them",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -6410,9 +6410,9 @@
     "page_wiki": "(Keep Hammering At Them) Nobara Kugisaki"
   },
   {
-    "titre": "(Réduire en miettes) Toge Inumaki",
+    "titre": "(Shatter To Pieces) Toge Inumaki",
     "nom": "Toge Inumaki",
-    "épithète": "Réduire en miettes",
+    "épithète": "Shatter To Pieces",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Soutien",
@@ -6513,9 +6513,9 @@
     "page_wiki": "(Shatter To Pieces) Toge Inumaki"
   },
   {
-    "titre": "(La dernière balle) Mai Zen'in",
+    "titre": "(The Final Bullet) Mai Zen'in",
     "nom": "Mai Zen'in",
-    "épithète": "La dernière balle",
+    "épithète": "The Final Bullet",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Affaiblisseur",
@@ -6625,9 +6625,9 @@
     "page_wiki": "(The Final Bullet) Mai Zen'in"
   },
   {
-    "titre": "(Combat à l'épée longue) Maki Zen'in",
+    "titre": "(Longsword Battle) Maki Zen'in",
     "nom": "Maki Zen'in",
-    "épithète": "Combat à l'épée longue",
+    "épithète": "Longsword Battle",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -6738,9 +6738,9 @@
     "page_wiki": "(Longsword Battle) Maki Zen'in"
   },
   {
-    "titre": "(Compétence d'un exorciste de premier grade) Kento Nanami",
+    "titre": "(First-Grade Sorcerer's Skill) Kento Nanami",
     "nom": "Kento Nanami",
-    "épithète": "Compétence d'un exorciste de premier grade",
+    "épithète": "First-Grade Sorcerer's Skill",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -6869,9 +6869,9 @@
     "page_wiki": null
   },
   {
-    "titre": "(Mélodie d'énergie occulte) Yoshinobu Gakuganji",
+    "titre": "(Cursed Energy Melody) Yoshinobu Gakuganji",
     "nom": "Yoshinobu Gakuganji",
-    "épithète": "Mélodie d'énergie occulte",
+    "épithète": "Cursed Energy Melody",
     "rareté": "SR",
     "élément": "Vert",
     "rôle": "Affaiblisseur",
@@ -6964,9 +6964,9 @@
     "page_wiki": "(Cursed Energy Melody) Yoshinobu Gakuganji"
   },
   {
-    "titre": "(Combat de cadavres maudits) Masamichi Yaga",
+    "titre": "(Cursed Corpse Battle) Masamichi Yaga",
     "nom": "Masamichi Yaga",
-    "épithète": "Combat de cadavres maudits",
+    "épithète": "Cursed Corpse Battle",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Affaiblisseur",
@@ -7075,9 +7075,9 @@
     "page_wiki": "(Cursed Corpse Battle) Masamichi Yaga"
   },
   {
-    "titre": "(Détermination du cœur) Saki Rindo",
+    "titre": "(Heart's Resolve) Saki Rindo",
     "nom": "Saki Rindo",
-    "épithète": "Détermination du cœur",
+    "épithète": "Heart's Resolve",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -7315,9 +7315,9 @@
     "page_wiki": null
   },
   {
-    "titre": "(Le tueur d'exorcistes) Toji Fushiguro",
+    "titre": "(The Sorcerer Killer) Toji Fushiguro",
     "nom": "Toji Fushiguro",
-    "épithète": "Le tueur d'exorcistes",
+    "épithète": "The Sorcerer Killer",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -7427,9 +7427,9 @@
     "page_wiki": "(The Sorcerer Killer) Toji Fushiguro"
   },
   {
-    "titre": "(Protéger les non-exorcistes) Suguru Geto (adolescent)",
+    "titre": "(To Protect Non-Sorcerers) Suguru Geto (adolescent)",
     "nom": "Suguru Geto",
-    "épithète": "Protéger les non-exorcistes",
+    "épithète": "To Protect Non-Sorcerers",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Affaiblisseur",
@@ -7539,9 +7539,9 @@
     "page_wiki": "(To Protect Non-Sorcerers) Suguru Geto (Teen)"
   },
   {
-    "titre": "(Le Bleu le plus fort) Satoru Gojo (adolescent)",
+    "titre": "(The Strongest Blue) Satoru Gojo (adolescent)",
     "nom": "Satoru Gojo",
-    "épithète": "Le Bleu le plus fort",
+    "épithète": "The Strongest Blue",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -7652,9 +7652,9 @@
     "page_wiki": "(The Strongest Blue) Satoru Gojo (Teen)"
   },
   {
-    "titre": "(Travail supplémentaire) Kento Nanami",
+    "titre": "(Working Overtime) Kento Nanami",
     "nom": "Kento Nanami",
-    "épithète": "Travail supplémentaire",
+    "épithète": "Working Overtime",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -7766,9 +7766,9 @@
     "page_wiki": "(Working Overtime) Kento Nanami"
   },
   {
-    "titre": "(Besoin d'un coup de main ?) Panda",
+    "titre": "(Need Some Help?) Panda",
     "nom": "Panda",
-    "épithète": "Besoin d'un coup de main ?",
+    "épithète": "Need Some Help?",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Défenseur",
@@ -7888,9 +7888,9 @@
     "page_wiki": "(Need Some Help?) Panda"
   },
   {
-    "titre": "(Concentration d'énergie occulte) Yuji Itadori",
+    "titre": "(Infuse Your Cursed Energy) Yuji Itadori",
     "nom": "Yuji Itadori",
-    "épithète": "Concentration d'énergie occulte",
+    "épithète": "Infuse Your Cursed Energy",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -8025,9 +8025,9 @@
     "page_wiki": "(Infuse Your Cursed Energy) Yuji Itadori"
   },
   {
-    "titre": "(Inspiration de la mort) Mahito",
+    "titre": "(Inspiration From “Death”) Mahito",
     "nom": "Mahito",
-    "épithète": "Inspiration de la mort",
+    "épithète": "Inspiration From “Death”",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -8152,9 +8152,9 @@
     "page_wiki": "(Inspiration From “Death”) Mahito"
   },
   {
-    "titre": "(Avec Takada-chan) Aoi Todo",
+    "titre": "(With Takada-Chan) Aoi Todo",
     "nom": "Aoi Todo",
-    "épithète": "Avec Takada-chan",
+    "épithète": "With Takada-Chan",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -8270,9 +8270,9 @@
     "page_wiki": "(With Takada-Chan) Aoi Todo"
   },
   {
-    "titre": "(Option épée) Ultimate Mechamaru",
+    "titre": "(Sword Option) Ultimate Mechamaru",
     "nom": "Ultimate Mechamaru",
-    "épithète": "Option épée",
+    "épithète": "Sword Option",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -8395,9 +8395,9 @@
     "page_wiki": "(Sword Option) Ultimate Mechamaru"
   },
   {
-    "titre": "(Un mauvais adversaire) Nobara Kugisaki",
+    "titre": "(A Bad Match) Nobara Kugisaki",
     "nom": "Nobara Kugisaki",
-    "épithète": "Un mauvais adversaire",
+    "épithète": "A Bad Match",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -8513,9 +8513,9 @@
     "page_wiki": "(A Bad Match) Nobara Kugisaki"
   },
   {
-    "titre": "(Détermination portée par le sang) Noritoshi Kamo",
+    "titre": "(Blood Borne Resolve) Noritoshi Kamo",
     "nom": "Noritoshi Kamo",
-    "épithète": "Détermination portée par le sang",
+    "épithète": "Blood Borne Resolve",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -8625,9 +8625,9 @@
     "page_wiki": "(Blood Borne Resolve) Noritoshi Kamo"
   },
   {
-    "titre": "(Ne me prends pas de haut) Momo Nishimiya",
+    "titre": "(Don't Look Down On Me) Momo Nishimiya",
     "nom": "Momo Nishimiya",
-    "épithète": "Ne me prends pas de haut",
+    "épithète": "Don't Look Down On Me",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Entravant",
@@ -8729,9 +8729,9 @@
     "page_wiki": "(Don't Look Down On Me) Momo Nishimiya"
   },
   {
-    "titre": "(Technique du vide : Violet) Satoru Gojo",
+    "titre": "(Hollow Purple) Satoru Gojo",
     "nom": "Satoru Gojo",
-    "épithète": "Technique du vide : Violet",
+    "épithète": "Hollow Purple",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Affaiblisseur",
@@ -8848,9 +8848,9 @@
     "page_wiki": "(Hollow Purple) Satoru Gojo"
   },
   {
-    "titre": "(Corps agile) Yuji Itadori",
+    "titre": "(Nimble Body) Yuji Itadori",
     "nom": "Yuji Itadori",
-    "épithète": "Corps agile",
+    "épithète": "Nimble Body",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -8964,9 +8964,9 @@
     "page_wiki": "(Nimble Body) Yuji Itadori"
   },
   {
-    "titre": "(Territoire incomplet) Megumi Fushiguro",
+    "titre": "(Incomplete Domain) Megumi Fushiguro",
     "nom": "Megumi Fushiguro",
-    "épithète": "Territoire incomplet",
+    "épithète": "Incomplete Domain",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Affaiblisseur",
@@ -9081,9 +9081,9 @@
     "page_wiki": "(Incomplete Domain) Megumi Fushiguro"
   },
   {
-    "titre": "(Voilà la justice) Suguru Geto",
+    "titre": "(This Is Justice) Suguru Geto",
     "nom": "Suguru Geto",
-    "épithète": "Voilà la justice",
+    "épithète": "This Is Justice",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -9198,9 +9198,9 @@
     "page_wiki": "(This Is Justice) Suguru Geto"
   },
   {
-    "titre": "(Prête-moi ta puissance) Yuta Okkotsu",
+    "titre": "(Lend Me Your Power) Yuta Okkotsu",
     "nom": "Yuta Okkotsu",
-    "épithète": "Prête-moi ta puissance",
+    "épithète": "Lend Me Your Power",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -9346,9 +9346,9 @@
     "page_wiki": "(Lend Me Your Power) Yuta Okkotsu"
   },
   {
-    "titre": "(Témoin de la contre-attaque) Toge Inumaki",
+    "titre": "(The Baton Of Counterattack) Toge Inumaki",
     "nom": "Toge Inumaki",
-    "épithète": "Témoin de la contre-attaque",
+    "épithète": "The Baton Of Counterattack",
     "rareté": "SR",
     "élément": "Bleu",
     "rôle": "Défenseur",
@@ -9446,9 +9446,9 @@
     "page_wiki": "(The Baton Of Counterattack) Toge Inumaki"
   },
   {
-    "titre": "(Les fléaux s'allient quand ils sont faibles) Maki Zen'in",
+    "titre": "(Team Up If They Are Weak) Maki Zen'in",
     "nom": "Maki Zen'in",
-    "épithète": "Les fléaux s'allient quand ils sont faibles",
+    "épithète": "Team Up If They Are Weak",
     "rareté": "SR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -9535,9 +9535,9 @@
     "page_wiki": "(Team Up If They Are Weak) Maki Zen'in"
   },
   {
-    "titre": "(Le chemin le plus court) Panda",
+    "titre": "(Take The Shortest Way) Panda",
     "nom": "Panda",
-    "épithète": "Le chemin le plus court",
+    "épithète": "Take The Shortest Way",
     "rareté": "SR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -9639,9 +9639,9 @@
     "page_wiki": "(Take The Shortest Way) Panda"
   },
   {
-    "titre": "(Menu fretin et rétribution inversée) Junpei Yoshino",
+    "titre": "(Young Fish And Reverse Punishment) Junpei Yoshino",
     "nom": "Junpei Yoshino",
-    "épithète": "Menu fretin et rétribution inversée",
+    "épithète": "Young Fish And Reverse Punishment",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Entravant",
@@ -9757,9 +9757,9 @@
     "page_wiki": "(Young Fish And Reverse Punishment) Junpei Yoshino"
   },
   {
-    "titre": "(Sang des trois grandes familles) Noritoshi Kamo",
+    "titre": "(Blood of the Big Three Families) Noritoshi Kamo",
     "nom": "Noritoshi Kamo",
-    "épithète": "Sang des trois grandes familles",
+    "épithète": "Blood of the Big Three Families",
     "rareté": "SR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -9850,9 +9850,9 @@
     "page_wiki": "(Blood of the Big Three Families) Noritoshi Kamo"
   },
   {
-    "titre": "(Technique occulte héritée) Megumi Fushiguro",
+    "titre": "(Inherited Cursed Technique) Megumi Fushiguro",
     "nom": "Megumi Fushiguro",
-    "épithète": "Technique occulte héritée",
+    "épithète": "Inherited Cursed Technique",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Agitateur",
@@ -9972,9 +9972,9 @@
     "page_wiki": null
   },
   {
-    "titre": "(Fierté d'un fléau) Jogo",
+    "titre": "(Pride Of A Cursed Spirit) Jogo",
     "nom": "Jogo",
-    "épithète": "Fierté d'un fléau",
+    "épithète": "Pride Of A Cursed Spirit",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -10093,9 +10093,9 @@
     "page_wiki": null
   },
   {
-    "titre": "(Technique occulte inversée) Shoko Ieiri",
+    "titre": "(Reverse Cursed Technique) Shoko Ieiri",
     "nom": "Shoko Ieiri",
-    "épithète": "Technique occulte inversée",
+    "épithète": "Reverse Cursed Technique",
     "rareté": "SR",
     "élément": "Bleu",
     "rôle": "Soigneur",
@@ -10184,9 +10184,9 @@
     "page_wiki": "(Reverse Cursed Technique) Shoko Ieiri"
   },
   {
-    "titre": "(Le réceptacle de Sukuna) Yuji Itadori",
+    "titre": "(Sukuna’s Vessel) Yuji Itadori",
     "nom": "Yuji Itadori",
-    "épithète": "Le réceptacle de Sukuna",
+    "épithète": "Sukuna’s Vessel",
     "rareté": "R",
     "élément": "Bleu",
     "rôle": "Défenseur",
@@ -10277,9 +10277,9 @@
     "page_wiki": "(Sukuna’s Vessel) Yuji Itadori"
   },
   {
-    "titre": "(Le plus fort) Satoru Gojo",
+    "titre": "(The Strongest) Satoru Gojo",
     "nom": "Satoru Gojo",
-    "épithète": "Le plus fort",
+    "épithète": "The Strongest",
     "rareté": "SSR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -10391,9 +10391,9 @@
     "page_wiki": "(The Strongest) Satoru Gojo"
   },
   {
-    "titre": "(Rester fidèle à moi-même) Nobara Kugisaki",
+    "titre": "(To Stay True To Myself) Nobara Kugisaki",
     "nom": "Nobara Kugisaki",
-    "épithète": "Rester fidèle à moi-même",
+    "épithète": "To Stay True To Myself",
     "rareté": "R",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -10479,9 +10479,9 @@
     "page_wiki": "(To Stay True To Myself) Nobara Kugisaki"
   },
   {
-    "titre": "(La valeur de la vie) Junpei Yoshino",
+    "titre": "(Value Of Life) Junpei Yoshino",
     "nom": "Junpei Yoshino",
-    "épithète": "La valeur de la vie",
+    "épithète": "Value Of Life",
     "rareté": "SR",
     "élément": "Bleu",
     "rôle": "Attaquant",
@@ -10568,9 +10568,9 @@
     "page_wiki": "(Value Of Life) Junpei Yoshino"
   },
   {
-    "titre": "(Reconnaissance aérienne) Momo Nishimiya",
+    "titre": "(Aerial Reconnaissance) Momo Nishimiya",
     "nom": "Momo Nishimiya",
-    "épithète": "Reconnaissance aérienne",
+    "épithète": "Aerial Reconnaissance",
     "rareté": "SR",
     "élément": "Vert",
     "rôle": "Entravant",
@@ -10658,9 +10658,9 @@
     "page_wiki": "(Aerial Reconnaissance) Momo Nishimiya"
   },
   {
-    "titre": "(Soutien en coulisses) Kiyotaka Ijichi",
+    "titre": "(Background Support) Kiyotaka Ijichi",
     "nom": "Kiyotaka Ijichi",
-    "épithète": "Soutien en coulisses",
+    "épithète": "Background Support",
     "rareté": "R",
     "élément": "Vert",
     "rôle": "Soutien",
@@ -10738,9 +10738,9 @@
     "page_wiki": "(Background Support) Kiyotaka Ijichi"
   },
   {
-    "titre": "(Catastrophe d'énergie occulte) Saki Rindo",
+    "titre": "(Cursed Energy Catastrophe) Saki Rindo",
     "nom": "Saki Rindo",
-    "épithète": "Catastrophe d'énergie occulte",
+    "épithète": "Cursed Energy Catastrophe",
     "rareté": "R",
     "élément": "Vert",
     "rôle": "Défenseur",
@@ -10820,9 +10820,9 @@
     "page_wiki": "(Cursed Energy Catastrophe) Saki Rindo"
   },
   {
-    "titre": "(L'énergie occulte vire au noir) Yuji Itadori",
+    "titre": "(Cursed Energy Flashes Black) Yuji Itadori",
     "nom": "Yuuji Itadori",
-    "épithète": "L'énergie occulte vire au noir",
+    "épithète": "Cursed Energy Flashes Black",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -10941,9 +10941,9 @@
     "page_wiki": "(Cursed Energy Flashes Black) Yuji Itadori"
   },
   {
-    "titre": "(Ne sous-estimez pas une marionnette) Panda",
+    "titre": "(Don't Underestimate A Puppet) Panda",
     "nom": "Panda",
-    "épithète": "Ne sous-estimez pas une marionnette",
+    "épithète": "Don't Underestimate A Puppet",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Tank",
@@ -11071,9 +11071,9 @@
     "page_wiki": null
   },
   {
-    "titre": "(Mode : Albatros) Ultimate Mechamaru",
+    "titre": "(Mode: Albatross) Ultimate Mechamaru",
     "nom": "Ultimate Mechamaru",
-    "épithète": "Mode : Albatros",
+    "épithète": "Mode: Albatross",
     "rareté": "SR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -11166,9 +11166,9 @@
     "page_wiki": "(Mode: Albatross) Ultimate Mechamaru"
   },
   {
-    "titre": "(Technique du Ratio) Kento Nanami",
+    "titre": "(Ratio Technique) Kento Nanami",
     "nom": "Kento Nanami",
-    "épithète": "Technique du Ratio",
+    "épithète": "Ratio Technique",
     "rareté": "SSR",
     "élément": "Vert",
     "rôle": "Attaquant",
@@ -11292,9 +11292,9 @@
     "page_wiki": null
   },
   {
-    "titre": "(La détermination d'être exorciste) Kaito Yuki",
+    "titre": "(The Resolve Of Being A Sorcerer) Kaito Yuki",
     "nom": "Kaito Yuuki",
-    "épithète": "La détermination d'être exorciste",
+    "épithète": "The Resolve Of Being A Sorcerer",
     "rareté": "SR",
     "élément": "Vert",
     "rôle": "Soutien",
@@ -11374,9 +11374,9 @@
     "page_wiki": "(The Resolve Of Being A Sorcerer) Kaito Yuki"
   },
   {
-    "titre": "(Salut injuste) Megumi Fushiguro",
+    "titre": "(Unfair Salvation) Megumi Fushiguro",
     "nom": "Megumi Fushiguro",
-    "épithète": "Salut injuste",
+    "épithète": "Unfair Salvation",
     "rareté": "R",
     "élément": "Vert",
     "rôle": "Entravant",
@@ -11464,9 +11464,9 @@
     "page_wiki": "(Unfair Salvation) Megumi Fushiguro"
   },
   {
-    "titre": "(Éducatrice du fil d'Ariane) Masamichi Yaga",
+    "titre": "(Ariadne's Thread Educator) Masamichi Yaga",
     "nom": "Masamichi Yaga",
-    "épithète": "Éducatrice du fil d'Ariane",
+    "épithète": "Ariadne's Thread Educator",
     "rareté": "SR",
     "élément": "Rouge",
     "rôle": "Soutien",
@@ -11559,9 +11559,9 @@
     "page_wiki": "(Ariadne's Thread Educator) Masamichi Yaga"
   },
   {
-    "titre": "(Souffle du passé) Aoi Todo",
+    "titre": "(Blast From The Past) Aoi Todo",
     "nom": "Aoi Todo",
-    "épithète": "Souffle du passé",
+    "épithète": "Blast From The Past",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -11673,9 +11673,9 @@
     "page_wiki": "(Blast From The Past) Aoi Todo"
   },
   {
-    "titre": "(Pouvoir maudit des mots) Toge Inumaki",
+    "titre": "(Cursed Power of Words) Toge Inumaki",
     "nom": "Toge Inumaki",
-    "épithète": "Pouvoir maudit des mots",
+    "épithète": "Cursed Power of Words",
     "rareté": "R",
     "élément": "Rouge",
     "rôle": "Soutien",
@@ -11765,9 +11765,9 @@
     "page_wiki": "(Cursed Power of Words) Toge Inumaki"
   },
   {
-    "titre": "(Contre résolu) Kasumi Miwa",
+    "titre": "(Determined Counter) Kasumi Miwa",
     "nom": "Kasumi Miwa",
-    "épithète": "Contre résolu",
+    "épithète": "Determined Counter",
     "rareté": "SR",
     "élément": "Rouge",
     "rôle": "Défenseur",
@@ -11861,9 +11861,9 @@
     "page_wiki": "(Determined Counter) Kasumi Miwa"
   },
   {
-    "titre": "(Ancien employé de bureau devenu exorciste) Kento Nanami",
+    "titre": "(Ex-Office Worker Turned Jujutsu Sorcerer) Kento Nanami",
     "nom": "Kento Nanami",
-    "épithète": "Ancien employé de bureau devenu exorciste",
+    "épithète": "Ex-Office Worker Turned Jujutsu Sorcerer",
     "rareté": "SR",
     "élément": "Rouge",
     "rôle": "Soutien",
@@ -11963,9 +11963,9 @@
     "page_wiki": "(Ex-Office Worker Turned Jujutsu Sorcerer) Kento Nanami"
   },
   {
-    "titre": "(Talent inné) Maki Zenin",
+    "titre": "(Innate Talent) Maki Zenin",
     "nom": "Maki Zen'in",
-    "épithète": "Talent inné",
+    "épithète": "Innate Talent",
     "rareté": "R",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -12053,9 +12053,9 @@
     "page_wiki": "(Innate Talent) Maki Ze’nin"
   },
   {
-    "titre": "(Paria non conformiste) Maki Zen'in",
+    "titre": "(Maverick Outcast) Maki Zen'in",
     "nom": "Maki Zen'in",
-    "épithète": "Paria non conformiste",
+    "épithète": "Maverick Outcast",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Attaquant",
@@ -12176,9 +12176,9 @@
     "page_wiki": null
   },
   {
-    "titre": "(Le frisson du combat) Hanami",
+    "titre": "(The Thrill Of The Fight) Hanami",
     "nom": "Hanami",
-    "épithète": "Le frisson du combat",
+    "épithète": "The Thrill Of The Fight",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Affaiblisseur",
@@ -12286,9 +12286,9 @@
     "page_wiki": "(The Thrill Of The Fight) Hanami"
   },
   {
-    "titre": "(Une balle astucieuse) Mai Zen'in",
+    "titre": "(A Clever Bullet) Mai Zen'in",
     "nom": "Mai Zen'in",
-    "épithète": "Une balle astucieuse",
+    "épithète": "A Clever Bullet",
     "rareté": "SR",
     "élément": "Jaune",
     "rôle": "Entravant",
@@ -12379,9 +12379,9 @@
     "page_wiki": "(A Clever Bullet) Mai Zen'in"
   },
   {
-    "titre": "(Technique d'invocation) Kaito Yuki",
+    "titre": "(Cursed Technique Boost) Kaito Yuki",
     "nom": "Kaito Yuki",
-    "épithète": "Technique d'invocation",
+    "épithète": "Cursed Technique Boost",
     "rareté": "R",
     "élément": "Jaune",
     "rôle": "Soutien",
@@ -12466,9 +12466,9 @@
     "page_wiki": "(Cursed Technique Boost) Kaito Yuki"
   },
   {
-    "titre": "(Fille d'acier) Nobara Kugisaki",
+    "titre": "(Girl Of Steel) Nobara Kugisaki",
     "nom": "Nobara Kugisaki",
-    "épithète": "Fille d'acier",
+    "épithète": "Girl Of Steel",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Attaquant",
@@ -12586,9 +12586,9 @@
     "page_wiki": "(Girl Of Steel) Nobara Kugisaki"
   },
   {
-    "titre": "(Montre ce que tu as) Saki Rindo",
+    "titre": "(Just Bring It) Saki Rindo",
     "nom": "Saki Rindo",
-    "épithète": "Montre ce que tu as",
+    "épithète": "Just Bring It",
     "rareté": "SR",
     "élément": "Jaune",
     "rôle": "Défenseur",
@@ -12679,9 +12679,9 @@
     "page_wiki": "(Just Bring It) Saki Rindo"
   },
   {
-    "titre": "(Panda n'est pas un panda) Panda",
+    "titre": "(Panda Is Not A Panda) Panda",
     "nom": "Panda",
-    "épithète": "Panda n'est pas un panda",
+    "épithète": "Panda Is Not A Panda",
     "rareté": "R",
     "élément": "Jaune",
     "rôle": "Défenseur",
@@ -12761,9 +12761,9 @@
     "page_wiki": "(Panda Is Not A Panda) Panda"
   },
   {
-    "titre": "(Grade 1 téméraire) Aoi Todo",
+    "titre": "(Reckless Grade 1) Aoi Todo",
     "nom": "Aoi Todo",
-    "épithète": "Grade 1 téméraire",
+    "épithète": "Reckless Grade 1",
     "rareté": "SR",
     "élément": "Jaune",
     "rôle": "Soutien",
@@ -12858,9 +12858,9 @@
     "page_wiki": "(Reckless Grade 1) Aoi Todo"
   },
   {
-    "titre": "(Parole maudite résolue) Toge Inumaki",
+    "titre": "(Resolved Cursed Speech) Toge Inumaki",
     "nom": "Toge Inumaki",
-    "épithète": "Parole maudite résolue",
+    "épithète": "Resolved Cursed Speech",
     "rareté": "SSR",
     "élément": "Jaune",
     "rôle": "Soutien",
