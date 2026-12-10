@@ -1,5 +1,46 @@
 [
   {
+    "id": "souvenir-Family Gathering",
+    "titre": "Family Gathering",
+    "nom": "Family Gathering",
+    "rareté": "SSR",
+    "date_de_sortie": "08-12-2026",
+    "bonus": {
+      "pv": "30.22%\n(Level 80)",
+      "tai": "41.20%\n(Level 80)",
+      "juj": "41.20%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "5",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 15% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 15% (1 Turn)",
+        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 15% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 15% (1 Turn)"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "5",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 25% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 25% (1 Turn)",
+        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 25% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 25% (1 Turn)"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "At the start of turn, if Cursed Energy is 60 or more\nDecrease all enemies' Critical Hit Resistance by 10% (3 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncrease all enemies' \"幻\" (Red) Damage Received by 10% (3 Turns)\nCooldown: 5 Turns",
+        "effet": "At the start of turn, if Cursed Energy is 60 or more\nDecrease all enemies' Critical Hit Resistance by 10% (3 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncrease all enemies' \"幻\" (Red) Damage Received by 10% (3 Turns)\nCooldown: 5 Turns"
+      }
+    ],
+    "clé_image": "FamilyGathering",
+    "clé_icône": "FamilyGatheringIcon.png",
+    "page_wiki": "Family Gathering",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Family_Gathering",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/b/b9/FamilyGatheringIcon.png/revision/latest?cb=20261209101014",
+    "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/9/90/FamilyGathering.gif/revision/latest?cb=20261209100326"
+  },
+  {
     "id": "souvenir-Cooling Down While Gazing Up at the Sky",
     "titre": "Cooling Down While Gazing Up at the Sky",
     "nom": "Cooling Down While Gazing Up at the Sky",
