@@ -34,7 +34,7 @@ export function buildMemory({ title, content, icon, images = {}, previous }, tr)
     const en = cleanWikitext(w[key]);
     if (isBlank(en) || /^unchanged\.?$/i.test(en)) return [];
     const old = previous?.effets?.find(e => e.nom === nom);
-    return [{ nom, déblocage, recharge: isBlank(w[cd]) ? null : cleanWikitext(w[cd]),
+    return [{ nom, déblocage: old?.déblocage || déblocage, recharge: isBlank(w[cd]) ? null : cleanWikitext(w[cd]),
       effet_en: en, effet: old?.effet_en === en && old.effet ? old.effet : tr.translate(en).text }];
   });
   return {
