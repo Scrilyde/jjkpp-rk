@@ -1613,6 +1613,17 @@
       "Bonus de statistiques",
       "Énergie occulte"
     ],
+    "éveil_sp": {
+      "ult": {
+        "effet_niv10": "Augmente de 50 % le taijutsu et le jujutsu de tous les alliés de type jaune pendant 4 tours.\nAugmente de 30 % leurs dégâts infligés pendant 5 tours (non cumulable).\nLeur fait récupérer 5 d’énergie occulte par tour pendant 4 tours (non cumulable).\nRemplit la jauge d’ultime de Gojo de 220 et prolonge son état « Affaire urgente » de 3 tours.",
+        "déblocage": "Éveil 1"
+      },
+      "auto3": {
+        "effet": "Au début du combat, augmente de 30 % le taijutsu, le jujutsu et les dégâts infligés de tous les alliés de type jaune (effet « Cours extrascolaire »).\nCes effets disparaissent lorsque Gojo quitte le combat.",
+        "déblocage": "Éveil 3",
+        "exclusif": true
+      }
+    },
     "clé_image": "YellowSSRGojoArt2",
     "clé_image_alt": "YellowSSRGojoArt2Alt",
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/1/11/YellowGojoSSRArt2.gif/revision/latest?cb=20260525144223",
@@ -1730,6 +1741,17 @@
       "Rayon Noir",
       "Malus : dégâts reçus accrus"
     ],
+    "éveil_sp": {
+      "ult": {
+        "effet_niv10": "Confère Touche garantie à Yuji pour une attaque.\nInflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps de 1 900 % au total sur 7 coups. Le dernier coup déclenche toujours un Rayon Noir et la compétence ignore les contre-attaques.\nAugmente de 20 % les dégâts de type bleu subis par la cible pendant 3 tours.\nRemplit la jauge d’ultime de Yuji de 220 et lui rend 15 d’énergie occulte, même au-delà du maximum.",
+        "déblocage": "Éveil 1"
+      },
+      "auto4": {
+        "effet": "Lorsque Yuji réussit un coup critique ou un Rayon Noir (une fois par tour), augmente pendant 4 tours ses chances de coup critique de 20 %, ses chances de Rayon Noir de 10 % et son taijutsu de 50 % (bonus spécial, non cumulable et non modifiable).\nAugmente aussi de 10 % la vitesse de charge de sa jauge d’ultime et de celle de l’allié devant lui pendant 4 tours (non cumulable et non modifiable).",
+        "déblocage": "Éveil 3",
+        "exclusif": true
+      }
+    },
     "clé_image": "BlueSSRYujiArt2",
     "clé_image_alt": "BlueSSRYujiArt2Alt",
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/a/a5/BlueSSRYujiArt2.gif/revision/latest?cb=20260525144728",
@@ -5561,6 +5583,14 @@
       "Provocation",
       "Bonus de CRIT"
     ],
+    "éveil_sp": {
+      "ult": {
+        "effet_niv10": "Inflige à l’ennemi ciblé 1 500 % de dégâts de taijutsu au corps à corps en 3 coups et attire ses attaques pendant 1 tour.\nAugmente de 20 % le taijutsu de Miwa pendant 3 tours et de 30 % ses chances de coup critique pendant 5 tours.\nActive la contre-attaque pour 2 tours (peut être remplacée) et le Territoire simple, puis ajoute 5 au compteur de Batto."
+      },
+      "auto3": {
+        "effet": "Au début de chaque tour, les bonus suivants durent 1 tour : dès 1 au compteur de Batto, Miwa gagne 11 % de taijutsu et 14 % de vitesse de charge de la jauge d’ultime. Chaque unité supplémentaire ajoute 1 % à ces bonus, jusqu’au plafond de 50 % indiqué à 40 au compteur.\nDès 10 au compteur, ses dégâts critiques augmentent de 50 % et ses compétences coûtent 5 d’énergie occulte de moins.\nLorsque Miwa réussit un coup critique, tous les alliés de type vert gagnent 40 % de taijutsu et de jujutsu et 15 % de chances de coup critique pendant 3 tours."
+      }
+    },
     "clé_image": "GreenSSRMiwaArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé équivalant à 192 % du taijutsu\nApplique une augmentation de 30 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (3 tours)",
@@ -5687,6 +5717,19 @@
       "Malus : dégâts reçus accrus",
       "Territoire"
     ],
+    "éveil_sp": {
+      "ult": {
+        "effet_niv10": "Déploie le Territoire. Confère Touche garantie à Sukuna et lui permet d’ignorer l’annulation d’attaque pendant 1 tour.\nInflige 1 800 % de dégâts de jujutsu à distance à tous les ennemis en 8 coups et applique 5 cumuls de Lacération (50 % de dégâts continus de jujutsu chacun, pendant 4 tours). Chaque cumul majore de 20 % les dégâts de Lacération supplémentaires.\nBloque l’utilisation de certaines compétences et de l’ultime pendant 2 tours, mais n’empêche plus la charge de la jauge d’ultime.\nAugmente son énergie occulte maximale de 100 pendant 6 tours et lui rend 200 d’énergie occulte."
+      },
+      "auto2": {
+        "effet": "Au début du combat, Sukuna est immunisé contre le poison, l’obscurité, les effets visant l’âme, l’étourdissement, la confusion et la mort instantanée due aux dégâts à l’âme. Il gagne 30 % de résistance aux flammes.\nLorsqu’il réussit un coup critique (deux fois par tour au maximum), il gagne 50 % de dégâts infligés (non cumulable) et 10 % de jujutsu pendant 4 tours. Il récupère également 20 d’énergie occulte (une fois par tour).\nLorsqu’il subit une attaque lui coûtant au moins 3 000 PV, il a 50 % de chances de gagner 30 % de taijutsu et de jujutsu pendant 4 tours (non cumulable). Une attaque à plusieurs coups ne compte qu’une fois."
+      },
+      "auto3": {
+        "effet": "Si un allié utilise une compétence ou un ultime au corps à corps, Sukuna a 40 % de chances d’effectuer une attaque de suivi sur la même cible (un ennemi au hasard si l’attaque vise plusieurs ennemis).\nUne fois que tous les alliés ont agi, Sukuna a 60 % de chances d’effectuer une attaque de suivi sur l’ennemi ciblé.\nChaque attaque de suivi inflige 100 % de dégâts de jujutsu à distance et applique un cumul de Lacération (20 % de dégâts continus de jujutsu pendant 3 tours). Chaque cumul majore de 20 % les dégâts de Lacération supplémentaires.\nCes attaques de suivi restent possibles sous « Restriction de compétences ».",
+        "exclusif": true,
+        "nom": "Entaille (attaque de suivi)"
+      }
+    },
     "clé_image": "BlueSSRSukunaArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 256 % du jujutsu\nApplique une augmentation de 20 % des dégâts de BREAK à soi-même et au partenaire de l'ultime coopérative (2 tours)",
@@ -5694,7 +5737,7 @@
     },
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/b/bb/BlueSSRSukunaArt1.gif/revision/latest?cb=20241229135909",
     "url_gif_illustration": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/b/bb/BlueSSRSukunaArt1.gif/revision/latest?cb=20241229135909",
-    "sp": false,
+    "sp": true,
     "clé_icône": "BlueSSRSukunaIcon1",
     "priorité_compétences": [
       3,
@@ -5810,6 +5853,15 @@
       "Provocation",
       "Malus : dégâts de statistique accrus"
     ],
+    "éveil_sp": {
+      "c1": {
+        "effet_niv10": "Inflige 300 % de dégâts de taijutsu au corps à corps à l’ennemi ciblé en 2 coups, avec de fortes chances de coup critique.\nSi le bonus spécial de chances de coup critique est actif et que Miguel dispose d’au moins 20 d’énergie occulte, la compétence coûte 20 d’énergie occulte et augmente aussi de 40 % les dégâts de taijutsu de type bleu subis par la cible pendant 4 tours."
+      },
+      "auto2": {
+        "effet": "Lorsque Miguel réussit un coup critique, tous les alliés de type bleu gagnent 15 % de taijutsu pendant 3 tours.\nMiguel gagne 15 % de taijutsu et 20 % de chances de coup critique pendant 3 tours, réduit de 10 % les dégâts qu’il subit pendant 2 tours et a 10 % de chances d’esquiver pendant 3 tours (non cumulable).",
+        "exclusif": true
+      }
+    },
     "clé_image": "BlueSSRMiguelArt1",
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/9/91/BlueSSRMiguelArt1.gif/revision/latest?cb=20241213194837",
     "url_gif_illustration": null,
@@ -6861,6 +6913,24 @@
       "Bonus de dégâts infligés",
       "Malus : résistance CRIT réduite"
     ],
+    "éveil_sp": {
+      "c2": {
+        "effet_niv10": "Augmente de 42 % les dégâts infligés de Nanami et de 10 % ses chances de coup critique pendant 3 tours.\nRenforce de 10 % les bonus temporaires de taijutsu et de jujutsu qui lui sont appliqués. Renforce de 10 % les bonus de taijutsu, de jujutsu et de dégâts infligés liés aux « Heures supplémentaires » et prolonge leur durée de 1 tour.\nSi le bonus de taijutsu et de jujutsu « Heures supplémentaires » est absent, le confère à hauteur de 15 % pendant 6 tours. Le cumul de ce bonus est plafonné à 100 %.\nRenforce « Passage aux heures supplémentaires ».",
+        "coût_énergie": 20
+      },
+      "c3": {
+        "effet_niv10": "Inflige à la cible des dégâts mixtes au corps à corps de 240 % du taijutsu et de 240 % du jujutsu au total, en 2 coups.\nAugmente de 41,2 % les chances de coup critique de Nanami et de 10 % ses chances de Rayon Noir pendant 3 tours.\nAugmente de 15 % les dégâts infligés des alliés de type bleu pendant 4 tours (« Heures supplémentaires », cumul plafonné à 135 %).\nRenforce « Zone, explosion ».",
+        "coût_énergie": 25
+      },
+      "auto1": {
+        "effet": "Au début du combat, Nanami récupère 30 d’énergie occulte, puis 5 par tour. Il remplit sa jauge d’ultime de 220 et gagne 30 % de taijutsu et de jujutsu.\nLorsqu’il réussit un Rayon Noir ou un coup critique, il gagne 15 % de taijutsu et de jujutsu pendant 6 tours et augmente de 10 % les dégâts infligés des alliés de type bleu pendant 4 tours (« Heures supplémentaires »).",
+        "déblocage": "Compétence 2 SP"
+      },
+      "auto2": {
+        "effet": "Lorsque Nanami réussit un Rayon Noir, il gagne 200 % de chances de Rayon Noir et 5 % de taijutsu et de jujutsu pendant 4 tours. Il récupère 10 d’énergie occulte, même au-delà du maximum.",
+        "déblocage": "Compétence 3 SP"
+      }
+    },
     "clé_image": "BlueSSRNanamiArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque hybrides à distance à tous les ennemis équivalant à 96 % du taijutsu et 96 % du jujutsu\nApplique une augmentation de 20 % du taux de CRIT à soi-même et au partenaire de l'ultime coopérative (2 tours)\nApplique une augmentation de 20 % du taux de Rayon Noir à soi-même et au partenaire de l'ultime coopérative (2 tours)",
@@ -7182,6 +7252,15 @@
       "Provocation",
       "Résurrection"
     ],
+    "éveil_sp": {
+      "c2": {
+        "effet_niv10": "Inflige à la cible des dégâts mixtes au corps à corps de 280 % du taijutsu et de 200 % du jujutsu.\nAttire ses attaques pendant 2 tours, augmente de 20 % le taijutsu de Saki pendant 4 tours et réduit de 10 % les dégâts qu’elle subit pendant 2 tours.\nSi Saki a au moins 35 % de ses PV, elle sacrifie 10 % de ses PV sans pouvoir en mourir.",
+        "coût_énergie": 15
+      },
+      "auto1": {
+        "effet": "Au début du combat, Saki obtient une résurrection.\nAu début de chaque tour, ses dégâts de taijutsu et de jujutsu augmentent de 17 % par attaque reçue, jusqu’à 150 %. Une attaque reçue alors qu’elle a 35 % de ses PV ou moins compte double.\nSi elle a 60 % de ses PV ou moins, elle subit 10 % de dégâts en moins pendant 1 tour, jusqu’à 40 % selon ses PV restants. À 35 % de ses PV ou moins, elle subit aussi 50 % de dégâts en moins pendant 3 tours.\nLorsqu’elle consomme sa dernière résurrection, elle annule les attaques pendant 1 tour."
+      }
+    },
     "clé_image": "GreenSSRSakiArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé équivalant à 109 % du taijutsu et 109 % du jujutsu\nApplique une augmentation de 20 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (2 tours)",
@@ -7307,6 +7386,23 @@
       "Bonus de statistiques",
       "Malus : dégâts de statistique accrus"
     ],
+    "éveil_sp": {
+      "c3": {
+        "effet_niv10": "Augmente de 50 % le taijutsu et le jujutsu de Miwa et de ses alliés de type bleu pendant 3 tours. Ajoute 3 à son compteur de rengainage.",
+        "coût_énergie": 20
+      },
+      "ult": {
+        "effet_niv10": "Avec au moins 1 au compteur de rengainage, Miwa augmente de 35 % les dégâts de sa prochaine attaque, jusqu’à 245 % avec 15 au compteur.\nInflige à tous les ennemis des dégâts mixtes au corps à corps de 1 000 % du taijutsu et de 500 % du jujutsu. Augmente de 25 % les dégâts de taijutsu et les dégâts de jujutsu de type bleu qu’ils subissent pendant 3 tours.\nAvec au moins 7 au compteur, Miwa subit 15 % de dégâts de taijutsu en moins pendant 3 tours.\nAugmente de 50 % le taijutsu et le jujutsu de tous les alliés de type bleu pendant 3 tours. Renforce les deux compétences auto."
+      },
+      "auto1": {
+        "effet": "Au début du combat, ajoute 5 au compteur de rengainage. Ajoute 2 à chaque coup critique et 1 au début d’un tour si la contre-attaque est active (maximum : 15).\nAu début du tour, selon le compteur, Miwa obtient des bonus pendant 1 tour : à partir de 1, elle subit 25 % de dégâts de taijutsu en moins ; à partir de 4, elle inflige 80 % de dégâts de rupture supplémentaires ; à partir de 7, elle inflige 80 % de dégâts critiques supplémentaires.",
+        "déblocage": "Ultime SP"
+      },
+      "auto2": {
+        "effet": "En état de contre-attaque, lorsque Miwa est ciblée par une attaque monocible au corps à corps avec au moins 1 au compteur de rengainage, augmente de 20 % les dégâts de sa prochaine attaque, jusqu’à 140 % avec 15 au compteur.\nInflige des dégâts mixtes au corps à corps de 300 % du taijutsu et de 100 % du jujutsu, remplit la jauge d’ultime de 110 et retire 1 au compteur.\nMiwa gagne 10 % de taijutsu pendant 3 tours et tous les alliés de type bleu gagnent 65 % de taijutsu et de jujutsu pendant 4 tours (les deux bonus sont non cumulables).",
+        "déblocage": "Ultime SP"
+      }
+    },
     "clé_image": "BlueMiwaSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé équivalant à 96 % du taijutsu et 96 % du jujutsu (tous les ennemis avec l'ultime SP)\nApplique une augmentation de 30 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (3 tours)",
@@ -7879,6 +7975,15 @@
       "Réduction des dégâts",
       "Résurrection"
     ],
+    "éveil_sp": {
+      "c2": {
+        "effet_niv10": "Réduit de 15 % les dégâts subis par Panda pendant 2 tours. Cette réduction augmente de 40 % au maximum selon l’énergie occulte au lancement, avec un plafond à 50 d’énergie occulte.\nAttire les attaques de tous les ennemis pendant 1 tour et celles de l’ennemi ciblé pendant 2 tours. Réduit de 30 % la résistance aux coups critiques de cette cible pendant 2 tours.\nRéduit de 10 % les dégâts subis par les autres alliés pendant 2 tours.",
+        "coût_énergie": 10
+      },
+      "auto3": {
+        "effet": "Augmente les dégâts de l’ultime de Panda de 10 % sans attaque reçue, jusqu’à 130 % après 12 attaques reçues.\nPanda a 30 % de chances de réduire de 5 % les dégâts qu’il subit pendant 3 tours."
+      }
+    },
     "clé_image": "RedSSRPandaArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque au corps à corps à tous les ennemis équivalant à 192 % du taijutsu\nApplique une augmentation de 20 % du taijutsu à soi-même et au partenaire de l'ultime coopérative (3 tours)",
@@ -8016,6 +8121,14 @@
       "Charge d'ultime accélérée",
       "Étourdissement"
     ],
+    "éveil_sp": {
+      "auto2": {
+        "effet": "Au début de chaque tour, Yuji gagne 20 % de taijutsu pendant 1 tour. Le bonus augmente de 8 % par unité du compteur de combos, jusqu’à 150 % à 15.\nTant que le compteur est inférieur à 14, il augmente de 1 lorsque Yuji attaque et de 2 lorsqu’il subit des dégâts.\nLorsque Yuji utilise sa compétence 3 ou son ultime contre le même ennemi, il réduit de 15 % les dégâts infligés par cet ennemi pendant 2 tours.\nÀ partir du 8ᵉ tour, Yuji gagne 30 % de taijutsu et récupère 10 d’énergie occulte, même au-delà du maximum."
+      },
+      "auto3": {
+        "effet": "Au début du combat, Yuji obtient une résurrection et l’état « Protection des alliés ».\nAu début du tour, si un allié a 60 % de ses PV ou moins et que « Protection des alliés » est actif, Yuji attire toutes les attaques et subit 60 % de dégâts en moins pendant 1 tour. Il récupère 10 d’énergie occulte, même au-delà du maximum.\nL’état est alors consommé et peut être réappliqué après 3 tours."
+      }
+    },
     "clé_image": "BlueSSRItadoriArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé équivalant à 210 % du taijutsu\nApplique l'état d'esquive à soi-même et au partenaire de l'ultime coopérative (3 tours / 1 fois)",
@@ -8261,6 +8374,15 @@
       "Rayon Noir",
       "Résurrection"
     ],
+    "éveil_sp": {
+      "c2": {
+        "effet_niv10": "Todo subit 12,7 % de dégâts en moins pendant 2 tours et récupère 7,7 % de ses PV. Si « Guidance de Takada-chan » est déjà actif, la réduction passe à 14,7 %, le soin à 10,6 % et le coût à 25 d’énergie occulte.\nDans les deux cas, applique 6 cumuls de « Guidance de Takada-chan » en remplacement des cumuls précédents, confère 25 % de chances d’esquiver une attaque pendant 2 tours et augmente de 40 % le taijutsu de Todo pendant 2 tours.",
+        "coût_énergie": 20
+      },
+      "auto2": {
+        "effet": "Au début du combat, Todo reçoit 3 cumuls de « Guidance de Takada-chan » et une résurrection.\nAu début du tour, lorsque « Guidance de Takada-chan » s’applique, le taijutsu et les dégâts critiques de Todo augmentent pour une action selon ses cumuls : 30 % à 1, 40 % à 2, 50 % à 3 et 60 % à partir de 4."
+      }
+    },
     "clé_image": "BlueTodoSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé équivalant à 192 % du taijutsu\nApplique une augmentation de 20 % du taijutsu à soi-même et au partenaire de l'ultime coopérative (3 tours)",
@@ -8386,6 +8508,15 @@
       "Provocation",
       "Malus : dégâts reçus accrus"
     ],
+    "éveil_sp": {
+      "c2": {
+        "effet_niv10": "Confère la contre-attaque à Mechamaru pendant 2 tours. Augmente de 50 % ses dégâts de rupture, ses dégâts de taijutsu et ses chances de coup critique pendant 2 tours. Attire une attaque de l’ennemi ciblé pendant 2 tours.\nLorsqu’il est visé par une attaque monocible au corps à corps (une fois par tour), Mechamaru riposte en infligeant deux fois 140 % de dégâts de taijutsu au corps à corps et augmente de 50 % les dégâts subis par cet ennemi pendant 2 tours.",
+        "coût_énergie": 15
+      },
+      "ult": {
+        "effet_niv10": "Augmente de 300 % les dégâts de rupture de la prochaine attaque de Mechamaru.\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps de 900 % du taijutsu et de 600 % du jujutsu au total, en 6 coups."
+      }
+    },
     "clé_image": "YellowMechamaruSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé équivalant à 96 % du taijutsu et 96 % du jujutsu\nApplique une augmentation de 40 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (3 tours)",
@@ -8503,6 +8634,15 @@
       "Réduction des dégâts de statistique",
       "Rayon Noir"
     ],
+    "éveil_sp": {
+      "c3": {
+        "effet_niv10": "La compétence nécessite au moins un clou. Elle coûte 25 d’énergie occulte avec 1 à 4 clous sur l’ensemble des ennemis, 40 avec 5 à 9, et 50 à partir de 10.\nAugmente de 217,5 % les dégâts de la prochaine attaque de Nobara, jusqu’à 942,5 % avec 11 clous. Augmente de 15 % la vitesse de charge de sa jauge d’ultime pendant 3 tours.\nInflige 400 % de dégâts de jujutsu à distance aux ennemis portant des clous. Augmente de 12,5 % les dégâts de jujutsu de type rouge qu’ils subissent pendant 3 tours, jusqu’à 25 % avec 6 clous.\nRetire tous les clous.",
+        "coût_énergie": 25
+      },
+      "auto1": {
+        "effet": "Lorsque Nobara réussit un Rayon Noir, son jujutsu augmente de 45 % et ses dégâts infligés de 25 % pendant 8 tours (non cumulable). Elle récupère 15 d’énergie occulte."
+      }
+    },
     "clé_image": "RedNobaraSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé équivalant à 128 % du taijutsu et 128 % du jujutsu\nApplique une augmentation de 15 % du jujutsu à soi-même et au partenaire de l'ultime coopérative (6 tours)",
@@ -8615,6 +8755,20 @@
     "étiquettes": [
       "Malus : dégâts de statistique accrus"
     ],
+    "éveil_sp": {
+      "c2": {
+        "effet_niv10": "Active « Écaille rouge ruisselante » pendant 6 tours (recharge : 5 tours, non cumulable).\nKamo gagne 40 % de dégâts infligés, 80 % de taijutsu et de jujutsu, et subit 25 % de dégâts en moins. Ces bonus augmentent avec son énergie occulte, jusqu’à 50 %, 100 % et 35 % respectivement à 60 d’énergie occulte.\nIl récupère 5 d’énergie occulte par tour et sa jauge d’ultime se charge 15 % plus vite.\nRenforce la compétence auto « Écaille rouge ruisselante ».",
+        "coût_énergie": 15
+      },
+      "c3": {
+        "effet_niv10": "Inflige 280 % de dégâts de jujutsu à distance à tous les ennemis. Augmente de 20 % les dégâts de taijutsu et de jujutsu de type bleu qu’ils subissent pendant 4 tours. Le bonus atteint 30 % sous « Écaille rouge ruisselante ».",
+        "coût_énergie": 15
+      },
+      "auto1": {
+        "effet": "Au début du combat, Kamo active « Écaille rouge ruisselante » pendant 6 tours et ne peut pas la réactiver pendant 5 tours.",
+        "déblocage": "Compétence 2 SP"
+      }
+    },
     "clé_image": "BlueNoritoshiSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque à distance à l'ennemi ciblé équivalant à 192 % du jujutsu\nApplique une augmentation de 20 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (2 tours)",
@@ -9188,6 +9342,15 @@
       "Malus : dégâts de statistique accrus",
       "Malus : dégâts reçus accrus"
     ],
+    "éveil_sp": {
+      "c3": {
+        "effet_niv10": "Augmente les dégâts de la prochaine attaque de Geto de 100 % face à 4 ennemis, jusqu’à 130 % face à un seul.\nInflige 200,2 % de dégâts de jujutsu à distance à tous les ennemis.\nAugmente pendant 3 tours tous les dégâts qu’ils subissent de 30 % face à 4 ennemis (39 % face à un seul) et les dégâts de type bleu qu’ils subissent de 20 % face à 4 ennemis (26 % face à un seul).",
+        "coût_énergie": 20
+      },
+      "ult": {
+        "effet_niv10": "Augmente de 200 % les dégâts de la prochaine attaque de Geto. Inflige 1 000 % de dégâts de jujutsu à distance à tous les ennemis et augmente de 40 % son jujutsu (non cumulable).\nGeto perd 40 d’énergie occulte à l’utilisation, même si sa jauge d’énergie occulte n’est pas pleine."
+      }
+    },
     "clé_image": "BlueGetoSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à 256 % du jujutsu\nApplique une augmentation de 20 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (2 tours)",
@@ -9337,6 +9500,28 @@
       "Contre-attaque",
       "Rayon Noir"
     ],
+    "éveil_sp": {
+      "c3": {
+        "effet_niv10": "Inflige à l’ennemi ciblé quatre coups au corps à corps dans cet ordre : 160 % du taijutsu, 220 % du jujutsu, 220 % du taijutsu et 300 % du jujutsu. Ignore l’obscurité.\nAugmente de 15 % le taijutsu et le jujutsu de Yuta pendant 4 tours.\nAprès l’ultime « C’est de l’amour pur », cette compétence coûte 10 d’énergie occulte de moins pendant 4 tours (non cumulable).\nRenforce « Ne t’en prends pas à Yuta ! ».",
+        "coût_énergie": 30
+      },
+      "auto1": {
+        "effet": "Au début du tour, si un allié a 60 % de ses PV ou moins et que Yuta dispose d’au moins 10 d’énergie occulte, il soigne tous les autres alliés de 25 % de leurs PV (les fléaux subissent à la place de faibles dégâts).\nIl dépense 10 d’énergie occulte, gagne 10 % de taijutsu et de jujutsu et remplit sa jauge d’ultime de 200. L’effet se déclenche jusqu’à 4 fois par combat.",
+        "déblocage": "Compétence auto 4 SP"
+      },
+      "auto2": {
+        "effet": "Lorsque Yuta est ciblé par une attaque ennemie au corps à corps, il a une chance de riposter en infligeant 300 % de dégâts de jujutsu au corps à corps.",
+        "déblocage": "Compétence 3 SP"
+      },
+      "auto3": {
+        "effet": "Lorsque Yuta réussit un Rayon Noir, son jujutsu augmente de 60 % pendant 5 tours (non cumulable), il récupère 5 d’énergie occulte et remplit sa jauge d’ultime de 110.",
+        "déblocage": "Compétence auto 4 SP"
+      },
+      "auto4": {
+        "effet": "Lorsque Yuta réussit un Rayon Noir ou un coup critique, son taijutsu et son jujutsu augmentent de 15 % pendant 4 tours. Renforce « Entrer dans la zone » et « Je ne te laisserai pas mourir ! ».",
+        "exclusif": true
+      }
+    },
     "clé_image": "RedYutaSSRArt1",
     "ultime_coopérative": {
       "effet": "Applique une augmentation de 20 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (2 tours)\nInflige des dégâts d'attaque à distance à tous les ennemis équivalant à 256 % du jujutsu",
@@ -9748,6 +9933,16 @@
       "Bonus : dégâts reçus réduits",
       "Bonus de statistiques"
     ],
+    "éveil_sp": {
+      "c2": {
+        "effet_niv10": "Annule une attaque contre Junpei et attire une attaque de tous les ennemis pendant 1 tour. Augmente de 30 % son jujutsu et réduit de 35 % les dégâts qu’il subit pendant 2 tours.\nRéduit de 20 % les dégâts subis par les autres alliés pendant 2 tours et augmente de 15 % leur taijutsu et leur jujutsu pour les attaques de type jaune pendant 3 tours.\nProtège l’allié placé derrière Junpei d’un étourdissement pendant 1 tour.",
+        "coût_énergie": 15
+      },
+      "c3": {
+        "effet_niv10": "Inflige à la cible 450 % de dégâts de jujutsu et lui applique un poison infligeant 240 % de dégâts continus de jujutsu pendant 4 tours.\nAugmente de 25 % les dégâts subis par la cible pendant 4 tours. Le nombre de tours de poison ajoute jusqu’à 35 % à ce bonus.",
+        "coût_énergie": 20
+      }
+    },
     "clé_image": "YellowJunpeiSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque à distance à l'ennemi ciblé équivalant à 192 % du jujutsu\nApplique une augmentation de 20,0 % du jujutsu à soi-même et au partenaire de l'ultime coopérative (3 tours)",
@@ -9964,6 +10159,14 @@
       "Étourdissement",
       "Malus : dégâts reçus accrus"
     ],
+    "éveil_sp": {
+      "ult": {
+        "effet_niv10": "Invoque le Chien divin (Totalité) s’il n’est pas actif. Il possède 50 % des PV max de Megumi, absorbe 20 % des dégâts qui lui sont destinés et disparaît lorsque ses PV tombent à 0.\nQue le Chien divin soit déjà actif ou non, augmente de 100 % les dégâts de rupture de la prochaine attaque et inflige 1 200 % de dégâts de jujutsu à l’ennemi ciblé, sans subir les effets de l’obscurité."
+      },
+      "auto2": {
+        "effet": "Au début du combat, augmente de 150 % les dégâts infligés par Megumi contre les ennemis en état de rupture et augmente de 10 % son jujutsu.\nSa jauge d’ultime se charge 40 % plus vite lorsque le Chien divin (Totalité) est absent et 20 % plus vite lorsqu’il est actif.\nLorsque Megumi élimine un ennemi, ses dégâts de jujutsu augmentent de 15 % pendant 3 tours (une fois par tour)."
+      }
+    },
     "clé_image": "BlueMegumiSSRArt1",
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/1/19/BlueMegumiSSRArt1.gif/revision/latest?cb=20231123002325",
     "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/(Inherited_Cursed_Technique)_Megumi_Fushiguro",
@@ -10084,6 +10287,14 @@
       "Dégâts sur la durée",
       "Territoire"
     ],
+    "éveil_sp": {
+      "ult": {
+        "effet_niv10": "Inflige 800 % de dégâts de jujutsu à distance à tous les ennemis puis déploie le Territoire pendant 5 tours.\nDans le Territoire, Jogo obtient Touche garantie et ignore l’immunité aux attaques. Tous les ennemis subissent 150 % de dégâts continus de jujutsu (Flammes). Jogo gagne 200 % de chances de coup critique, inflige 60 % de dégâts supplémentaires, subit 30 % de dégâts en moins et récupère 80 d’énergie occulte. Sa jauge d’ultime ne peut pas se charger.\nDans le Territoire, « Feux follets » augmente aussi de 15 % le jujutsu de Jogo pendant 3 tours et lui rend 10 d’énergie occulte.\nLorsque le Territoire prend fin, Jogo perd toute son énergie occulte."
+      },
+      "auto2": {
+        "effet": "Au début du combat, Jogo obtient 15 % de chances d’esquiver.\nAu début de chaque tour, ses dégâts infligés augmentent de 10 % pendant 1 tour, jusqu’à 30 % à 60 d’énergie occulte.\nS’il a 10 d’énergie occulte ou moins, il en récupère 10, jusqu’à 3 fois par combat."
+      }
+    },
     "clé_image": "BlueJogoSSRArt1",
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/5/50/BlueJogoSSRArt1.gif/revision/latest?cb=20231123124645",
     "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/(Pride_Of_A_Cursed_Spirit)_Jogo",
@@ -10933,6 +11144,15 @@
       "Rayon Noir",
       "Malus : résistance CRIT réduite"
     ],
+    "éveil_sp": {
+      "c3": {
+        "effet_niv10": "Inflige 500 % de dégâts de taijutsu à l’ennemi ciblé en 4 coups, réduit de 60 % sa résistance aux coups critiques pendant 2 tours et augmente de 15 % la vitesse de charge de la jauge d’ultime de Yuji pendant 3 tours.\nLe 4ᵉ coup a une chance moyenne de déclencher un Rayon Noir, dont les dégâts sont fortement augmentés.",
+        "coût_énergie": 25
+      },
+      "auto2": {
+        "effet": "Lorsque Yuji réussit un Rayon Noir, il récupère 10 d’énergie occulte et entre dans la « Zone » pendant 3 tours (non cumulable).\nDans la « Zone », ses chances de Rayon Noir et son taijutsu augmentent de 100 %, et ses dégâts de Rayon Noir augmentent de 50 %."
+      }
+    },
     "clé_image": "GreenItadoriSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque à distance à l'ennemi ciblé équivalant à 192 % du taijutsu\nApplique une augmentation de 20 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (2 tours)",
@@ -11283,6 +11503,15 @@
       "Étourdissement",
       "Malus : dégâts reçus accrus"
     ],
+    "éveil_sp": {
+      "ult": {
+        "effet_niv10": "Inflige à tous les ennemis des dégâts mixtes à distance de 800 % du taijutsu et de 800 % du jujutsu au total, en 8 coups.\nA 30 % de chances d’interrompre leur action pendant 1 tour. Augmente de 30 % les dégâts de taijutsu de type vert qu’ils subissent pendant 3 tours.",
+        "déblocage": "Ultime au niveau 10"
+      },
+      "auto3": {
+        "effet": "Lorsque Nanami réussit un Rayon Noir ou un coup critique, il a 80 % de chances de gagner 30 % de taijutsu et de jujutsu et 20 % de chances de coup critique pendant 5 tours."
+      }
+    },
     "clé_image": "GreenNanamiSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque hybrides à distance à tous les ennemis équivalant à 96 % du taijutsu et 96 % du jujutsu\nApplique une augmentation de 20 % du taux de CRIT à soi-même et au partenaire de l'ultime coopérative (2 tours)\nApplique une augmentation de 20 % du taux de Rayon Noir à soi-même et au partenaire de l'ultime coopérative (2 tours)",
@@ -12167,6 +12396,14 @@
     "étiquettes": [
       "Réduction des dégâts de statistique"
     ],
+    "éveil_sp": {
+      "c1": {
+        "effet_niv10": "Inflige 200 % de dégâts de taijutsu à l’ennemi ciblé. Augmente de 20 % la vitesse de charge de la jauge d’ultime de Maki pendant 3 tours et de 30 % son taijutsu pendant 2 tours."
+      },
+      "ult": {
+        "effet_niv10": "Inflige 1 300 % de dégâts de taijutsu au corps à corps à l’ennemi ciblé en 2 coups. Les dégâts augmentent avec les PV de Maki au lancement et atteignent 1 560 % à 70 % de ses PV ou plus."
+      }
+    },
     "clé_image": "RedMakiSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé équivalant à 192 % du taijutsu\nApplique une augmentation de 20 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (2 tours)",
@@ -12276,6 +12513,15 @@
       "Territoire",
       "Réduction des dégâts"
     ],
+    "éveil_sp": {
+      "c2": {
+        "effet_niv10": "Inflige 500 % de dégâts de jujutsu à distance à tous les ennemis et réduit de 20 % leur résistance aux coups critiques pendant 3 tours.\nAugmente de 35 % le jujutsu des alliés utilisateurs de fléaux, fléaux ou incarnations, et de 3,75 % les dégâts de type rouge infligés pendant 4 tours.",
+        "coût_énergie": 20
+      },
+      "auto2": {
+        "effet": "Au début du tour, si Hanami dispose de 10 d’énergie occulte ou moins, il en récupère 20 (jusqu’à 2 fois par combat).\nAu début du combat, Hanami subit 20 % de dégâts en moins.\nAu début de chaque tour, augmente de 12 % le jujutsu des alliés utilisateurs de fléaux, fléaux ou incarnations, jusqu’à 30 % en présence de 3 alliés fléaux dans la vague. Augmente aussi de 15 % les dégâts de type rouge infligés. Ces deux bonus durent 1 tour et ne peuvent être renforcés ni affaiblis."
+      }
+    },
     "clé_image": "RedHanamiSSRArt1",
     "ultime_coopérative": {
       "effet": "Applique une augmentation de 20 % des dégâts de BREAK à soi-même et au partenaire de l'ultime coopérative (2 tours)\nInflige des dégâts d'attaque à distance à tous les ennemis équivalant à 192 % du jujutsu",
@@ -12284,7 +12530,7 @@
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/b/bf/RedHanamiSSRArt1.gif/revision/latest?cb=20231123124657",
     "url_gif_illustration": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/b/bf/RedHanamiSSRArt1.gif/revision/latest?cb=20231123124657",
     "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/(The_Thrill_Of_The_Fight)_Hanami",
-    "sp": false,
+    "sp": true,
     "clé_icône": "RedHanamiSSRIcon1",
     "priorité_compétences": [
       3,
@@ -12577,6 +12823,15 @@
       "Malus : résistance CRIT réduite",
       "Malus : dégâts de statistique accrus"
     ],
+    "éveil_sp": {
+      "c3": {
+        "effet_niv10": "Augmente les dégâts de la prochaine attaque de Nobara de 75 %, jusqu’à 150 % si elle a 50 % de ses PV ou moins.\nInflige à l’ennemi ciblé 500 % de dégâts de jujutsu à distance en touchant son âme. Ignore l’obscurité.\nA 30 % de chances d’interrompre l’action de la cible pendant 1 tour et réduit de 25 % sa résistance aux coups critiques pendant 2 tours.",
+        "coût_énergie": 40
+      },
+      "ult": {
+        "effet_niv10": "Ajoute 3 clous à l’ennemi ciblé pendant 3 tours. Augmente les dégâts de la prochaine attaque de Nobara de 150 %, jusqu’à 550 % avec 9 clous sur la cible. Ignore l’obscurité.\nInflige 550 % de dégâts de jujutsu à distance à tous les ennemis portant des clous. Augmente de 40 % les dégâts de jujutsu de type jaune qu’ils subissent pendant 3 tours et retire tous les clous."
+      }
+    },
     "clé_image": "YellowNobaraSSRArt1",
     "ultime_coopérative": {
       "effet": "Inflige des dégâts d'attaque à distance aux ennemis ciblés par sa propre compétence ultime équivalant à 192 % du jujutsu\nRemplit de 240 la jauge d'ultime de soi-même et du partenaire de l'ultime coopérative",

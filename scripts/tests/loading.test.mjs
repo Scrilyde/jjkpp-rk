@@ -300,6 +300,45 @@ test('les compétences auto et coopératives partagent le même en-tête sans ic
   }
 });
 
+test('les 26 fiches éligibles et elles seules proposent un éveil SP', async () => {
+  const b = browser(response);
+  await b.api.loadCollection('personnages');
+  const records = b.api.records();
+  assert.equal(records.length, 115);
+  assert.equal(records.filter(record => record.d.sp).length, 26);
+  for (const record of records) {
+    const { kit } = b.api.ficheKit(record, 'version=sp&niv=10');
+    if (record.d.sp) {
+      assert.match(kit, /data-ver="(?:sp|v1)" aria-pressed="true"><span class="lab" data-t="Éveil SP"/, record.id);
+      assert.match(kit, /class="modbadge on">Version Éveil SP/, record.id);
+    } else {
+      assert.doesNotMatch(kit, /data-t="Éveil SP"/, record.id);
+    }
+  }
+});
+
+test('les compétences SP distinguent le niveau, le coût et les conditions de déblocage', async () => {
+  const b = browser(response);
+  await b.api.loadCollection('personnages');
+  const byId = id => b.api.records().find(record => record.id === id);
+  const gojo = byId('YellowSSRGojoArt2');
+  const base = b.api.ficheKit(gojo, 'niv=10');
+  assert.doesNotMatch(base.toc, /Cours extrascolaire/);
+  const firstLevel = b.api.ficheKit(gojo, 'version=sp');
+  assert.match(firstLevel.kit, /Donnée niv\. 1 absente de la source/);
+  const maxLevel = b.api.ficheKit(gojo, 'version=sp&niv=10');
+  assert.match(maxLevel.kit, /Déblocage : Éveil 1/);
+  assert.match(maxLevel.kit, /Déblocage : Éveil 3/);
+  assert.match(maxLevel.kit, /Leur fait récupérer 5 d’énergie occulte/);
+  assert.match(maxLevel.toc, /Cours extrascolaire/);
+  const hanami = b.api.ficheKit(byId('RedHanamiSSRArt1'), 'version=sp&niv=10');
+  assert.match(hanami.toc, /Racines perforantes<\/span><span class="tc">20 EO/);
+  assert.match(hanami.kit, /3,75 %<\/b> les dégâts de type rouge/);
+  const miwa = b.api.ficheKit(byId('GreenSSRMiwaArt1'), 'version=sp&niv=10');
+  assert.match(miwa.kit, /data-ver="v1" aria-pressed="false"/);
+  assert.match(miwa.kit, /data-ver="sp" aria-pressed="true"/);
+});
+
 test('les variantes modifiées affichent leur propre icône', async () => {
   const b = browser(response);
   await b.api.loadCollection('personnages');
