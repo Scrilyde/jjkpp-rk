@@ -2,7 +2,7 @@
   {
     "id": "souvenir-Family Gathering",
     "titre": "Family Gathering",
-    "nom": "Family Gathering",
+    "nom": "Réunion de famille",
     "rareté": "SSR",
     "date_de_sortie": "08-12-2026",
     "bonus": {
@@ -16,21 +16,21 @@
         "déblocage": "",
         "recharge": "5",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 15% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 15% (1 Turn)",
-        "effet": "Lors de l’activation d’une compétence ou de l’ultime,\nAugmente de 15 % les dégâts de type « 幻 » (Rouge) infligés par tous les alliés (2 tours)\n\nSi le porteur est un Maître des fléaux,\nAugmente son taijutsu et son jujutsu de 15 % (1 tour)"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, tous les alliés infligent 15 % de dégâts de type « 幻 » (rouge) supplémentaires pendant 2 tours.\n\nSi le porteur est un utilisateur de fléaux, son taijutsu et son jujutsu augmentent aussi de 15 % pendant 1 tour."
       },
       {
         "nom": "Effet actif renforcé",
-        "déblocage": "Débloqué à LB3",
+        "déblocage": "Débloqué après 3 dépassements de limite",
         "recharge": "5",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 25% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 25% (1 Turn)",
-        "effet": "Lors de l’activation d’une compétence ou de l’ultime,\nAugmente de 25 % les dégâts de type « 幻 » (Rouge) infligés par tous les alliés (2 tours)\n\nSi le porteur est un Maître des fléaux,\nAugmente son taijutsu et son jujutsu de 25 % (1 tour)"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, tous les alliés infligent 25 % de dégâts de type « 幻 » (rouge) supplémentaires pendant 2 tours.\n\nSi le porteur est un utilisateur de fléaux, son taijutsu et son jujutsu augmentent aussi de 25 % pendant 1 tour."
       },
       {
         "nom": "Effet passif",
-        "déblocage": "Débloqué à LB1",
+        "déblocage": "Débloqué après 1 dépassement de limite",
         "recharge": null,
         "effet_en": "At the start of turn, if Cursed Energy is 60 or more\nDecrease all enemies' Critical Hit Resistance by 10% (3 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncrease all enemies' \"幻\" (Red) Damage Received by 10% (3 Turns)\nCooldown: 5 Turns",
-        "effet": "Au début du tour, si le porteur a au moins 60 d’énergie occulte,\nRéduit de 10 % la résistance aux coups critiques de tous les ennemis (3 tours)\n\nSi le porteur est un Maître des fléaux,\nAugmente de 10 % les dégâts de type « 幻 » (Rouge) subis par tous les ennemis (3 tours)\nRecharge : 5 tours"
+        "effet": "Au début du tour, si le porteur a au moins 60 points d’énergie occulte, la résistance aux coups critiques de tous les ennemis diminue de 10 % pendant 3 tours.\n\nSi le porteur est un utilisateur de fléaux, tous les ennemis subissent aussi 10 % de dégâts de type « 幻 » (rouge) supplémentaires pendant 3 tours.\nRecharge : 5 tours."
       }
     ],
     "clé_image": "FamilyGathering",
@@ -43,7 +43,7 @@
   {
     "id": "souvenir-Cooling Down While Gazing Up at the Sky",
     "titre": "Cooling Down While Gazing Up at the Sky",
-    "nom": "Cooling Down While Gazing Up at the Sky",
+    "nom": "Un moment au frais, les yeux vers le ciel",
     "rareté": "SSR",
     "date_de_sortie": "30-11-2026",
     "bonus": {
@@ -57,21 +57,21 @@
         "déblocage": "",
         "recharge": "5",
         "effet_en": "When Ultimate Skill is activated,\nIncreases own Taijutsu Stat by 75% (1 Turn/1 Time)\n\nIf the equipped character is a \"幻\" (Red) Character,\nIncreases own Critical Hit Rate by 15% (2 Turns)",
-        "effet": "When Ultimate Skill is activated,\nIncreases own Taijutsu Stat by 75% (1 Turn/1 Time)\n\nIf the equipped character is a \"幻\" (Red) Character,\nApplique une augmentation de 15 % du taux de CRIT à soi-même (2 tours)"
+        "effet": "Lorsque le porteur active son ultime, son taijutsu augmente de 75 % pendant 1 tour, pour une seule utilisation.\n\nSi le porteur est de type « 幻 » (rouge), ses chances de coup critique augmentent aussi de 15 % pendant 2 tours."
       },
       {
         "nom": "Effet actif renforcé",
-        "déblocage": "Débloqué à LB3",
+        "déblocage": "Débloqué après 3 dépassements de limite",
         "recharge": "5",
         "effet_en": "When Ultimate Skill is activated,\nIncreases own Taijutsu Stat by 85% (1 Turn/1 Time)\n\nIf the equipped character is a \"幻\" (Red) Character,\nIncreases own Critical Hit Rate by 25% (2 Turns)",
-        "effet": "When Ultimate Skill is activated,\nIncreases own Taijutsu Stat by 85% (1 Turn/1 Time)\n\nIf the equipped character is a \"幻\" (Red) Character,\nApplique une augmentation de 25 % du taux de CRIT à soi-même (2 tours)"
+        "effet": "Lorsque le porteur active son ultime, son taijutsu augmente de 85 % pendant 1 tour, pour une seule utilisation.\n\nSi le porteur est de type « 幻 » (rouge), ses chances de coup critique augmentent aussi de 25 % pendant 2 tours."
       },
       {
         "nom": "Effet passif",
-        "déblocage": "Débloqué à LB1",
+        "déblocage": "Débloqué après 1 dépassement de limite",
         "recharge": null,
         "effet_en": "At the start of turn, if own Ultimate Gauge is 900 or more (Twice Per Battle),\nIncreases own \"幻\" (Red) Damage Dealt by 10% (3 Turns)\n\nIf the equipped character is a \"Jujutsu High Officials\",\nIncreases own Taijutsu Stat by 15% (3 turns)\nCD: 4 Turns",
-        "effet": "At the start of turn, if own Ultimate Gauge is 900 or more (Twice Per Battle),\nIncreases own \"幻\" (Red) Damage Dealt by 10% (3 Turns)\n\nIf the equipped character is a \"Jujutsu High Officials\",\nApplique une augmentation de 15 % du taijutsu à soi-même pendant 3 tours\nCD: 4 Turns"
+        "effet": "Au début du tour, si la jauge d’ultime du porteur atteint au moins 900 points, il inflige 10 % de dégâts de type « 幻 » (rouge) supplémentaires pendant 3 tours.\n\nSi le porteur fait partie du personnel de l’école d’exorcisme, son taijutsu augmente aussi de 15 % pendant 3 tours.\nDeux déclenchements par combat au maximum. Recharge : 4 tours."
       }
     ],
     "clé_image": "CoolingDownGazingSkyArt",
@@ -84,7 +84,7 @@
   {
     "id": "souvenir-Illusory Alliance Battle - Shibuya Incident",
     "titre": "Illusory Alliance Battle - Shibuya Incident",
-    "nom": "Illusory Alliance Battle - Shibuya Incident",
+    "nom": "Combat d’alliances illusoires – Le drame de Shibuya",
     "rareté": "SSR",
     "date_de_sortie": "26-11-2026",
     "bonus": {
@@ -98,21 +98,21 @@
         "déblocage": "",
         "recharge": "5",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu Stat by 30% (1 Turn)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nApplique une augmentation de 30 % du taijutsu à soi-même pendant 1 tour"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, son taijutsu augmente de 30 % pendant 1 tour."
       },
       {
         "nom": "Effet actif renforcé",
-        "déblocage": "Débloqué à LB3",
+        "déblocage": "Débloqué après 3 dépassements de limite",
         "recharge": "4",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu Stat by 35% (1 Turn)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nApplique une augmentation de 35 % du taijutsu à soi-même pendant 1 tour"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, son taijutsu augmente de 35 % pendant 1 tour."
       },
       {
         "nom": "Effet passif",
-        "déblocage": "Débloqué à LB1",
+        "déblocage": "Débloqué après 1 dépassement de limite",
         "recharge": null,
         "effet_en": "At the start of battle,\nGrant self Stealth Status (3 Turns)",
-        "effet": "Au début du combat,\nGrant self Stealth Status (3 Turns)"
+        "effet": "Au début du combat, le porteur bénéficie de l’état « Furtivité » pendant 3 tours."
       }
     ],
     "clé_image": "IABSIArt",
@@ -125,7 +125,7 @@
   {
     "id": "souvenir-Intertwining Illusions",
     "titre": "Intertwining Illusions",
-    "nom": "Intertwining Illusions",
+    "nom": "Illusions entremêlées",
     "rareté": "SSR",
     "date_de_sortie": "21-11-2026",
     "bonus": {
@@ -139,21 +139,21 @@
         "déblocage": "",
         "recharge": "8",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' Critical Hit Rate by 10% (2 Turns)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nApplique une augmentation de 10 % du taux de CRIT à tous les alliés (2 tours)"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, les chances de coup critique de tous les alliés augmentent de 10 % pendant 2 tours."
       },
       {
         "nom": "Effet actif renforcé",
-        "déblocage": "Débloqué à LB3",
+        "déblocage": "Débloqué après 3 dépassements de limite",
         "recharge": "8",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' Critical Hit Rate by 15% (2 Turns)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nApplique une augmentation de 15 % du taux de CRIT à tous les alliés (2 tours)"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, les chances de coup critique de tous les alliés augmentent de 15 % pendant 2 tours."
       },
       {
         "nom": "Effet passif",
-        "déblocage": "Débloqué à LB1",
+        "déblocage": "Débloqué après 1 dépassement de limite",
         "recharge": null,
         "effet_en": "When performing a Critical Hit,\nIncreases all allies' Damage Dealt by 10% (2 Turns)\nCD: 5 Turns",
-        "effet": "When performing a Critical Hit,\nApplique une augmentation de 10 % des dégâts infligés à tous les alliés (2 tours)\nCD: 5 Turns"
+        "effet": "Lorsque le porteur réussit un coup critique, tous les alliés infligent 10 % de dégâts supplémentaires pendant 2 tours.\nRecharge : 5 tours."
       }
     ],
     "clé_image": "IntertwiningIllusionsArt",
@@ -166,7 +166,7 @@
   {
     "id": "souvenir-Hungry Trio",
     "titre": "Hungry Trio",
-    "nom": "Hungry Trio",
+    "nom": "Le trio affamé",
     "rareté": "SSR",
     "date_de_sortie": "21-11-2026",
     "bonus": {
@@ -180,21 +180,21 @@
         "déblocage": "",
         "recharge": "6",
         "effet_en": "When Ultimate Skill is activated,\nIncreases own \"行\" (Yellow) Damage Dealt by 75% (1 Turn)\n\nIf the equipped character is a Tokyo Jujutsu High Year 1,\nIncreases own Critical Hit Rate by 15% (2 Turns)",
-        "effet": "When Ultimate Skill is activated,\nIncreases own \"行\" (Yellow) Damage Dealt by 75% (1 Turn)\n\nIf the equipped character is a Tokyo Jujutsu High Year 1,\nApplique une augmentation de 15 % du taux de CRIT à soi-même (2 tours)"
+        "effet": "Lorsque le porteur active son ultime, il inflige 75 % de dégâts de type « 行 » (jaune) supplémentaires pendant 1 tour.\n\nSi le porteur est en première année à l’école d’exorcisme de Tokyo, ses chances de coup critique augmentent aussi de 15 % pendant 2 tours."
       },
       {
         "nom": "Effet actif renforcé",
-        "déblocage": "Débloqué à LB3",
+        "déblocage": "Débloqué après 3 dépassements de limite",
         "recharge": "6",
         "effet_en": "When Ultimate Skill is activated,\nIncreases own \"行\" (Yellow) Damage Dealt by 85% (1 Turn)\n\nIf the equipped character is a Tokyo Jujutsu High Year 1,\nIncreases own Critical Hit Rate by 15% (2 Turns)",
-        "effet": "When Ultimate Skill is activated,\nIncreases own \"行\" (Yellow) Damage Dealt by 85% (1 Turn)\n\nIf the equipped character is a Tokyo Jujutsu High Year 1,\nApplique une augmentation de 15 % du taux de CRIT à soi-même (2 tours)"
+        "effet": "Lorsque le porteur active son ultime, il inflige 85 % de dégâts de type « 行 » (jaune) supplémentaires pendant 1 tour.\n\nSi le porteur est en première année à l’école d’exorcisme de Tokyo, ses chances de coup critique augmentent aussi de 15 % pendant 2 tours."
       },
       {
         "nom": "Effet passif",
-        "déblocage": "Débloqué à LB1",
+        "déblocage": "Débloqué après 1 dépassement de limite",
         "recharge": null,
         "effet_en": "If a Black Flash is performed (Once Per Turn),\nIncreases own Black Flash Rate by 10% (4 Turns)\n\nIf the equipped character is a \"行\" (Yellow) character,\nIncreases own Taijutsu Stat by 15% (2 Turns)",
-        "effet": "If a Black Flash is performed (Once Per Turn),\nIncreases own Black Flash Rate by 10% (4 Turns)\n\nIf the equipped character is a \"行\" (Yellow) character,\nApplique une augmentation de 15 % du taijutsu à soi-même pendant 2 tours"
+        "effet": "Lorsqu’un Rayon Noir est réalisé, les chances du porteur de réussir un Rayon Noir augmentent de 10 % pendant 4 tours.\n\nSi le porteur est de type « 行 » (jaune), son taijutsu augmente aussi de 15 % pendant 2 tours.\nUn seul déclenchement par tour."
       }
     ],
     "clé_image": "HungryTrioArt",
@@ -207,7 +207,7 @@
   {
     "id": "souvenir-Twilight Sprint",
     "titre": "Twilight Sprint",
-    "nom": "Twilight Sprint",
+    "nom": "Course au crépuscule",
     "rareté": "SSR",
     "date_de_sortie": "16-11-2026",
     "bonus": {
@@ -221,21 +221,21 @@
         "déblocage": "",
         "recharge": "8",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Ultimate Gauge Charging Rate by 5% (2 Turns)\n\nIf the equipped character is a \"Tokyo Jujutsu High Year 1\",\nIncreases the Ally Behind's Ultimate Gauge Charging Rate by 5% (2 Turns)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases own Ultimate Gauge Charging Rate by 5% (2 Turns)\n\nIf the equipped character is a \"Tokyo Jujutsu High Year 1\",\nIncreases the Ally Behind's Ultimate Gauge Charging Rate by 5% (2 Turns)"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, sa jauge d’ultime se remplit 5 % plus vite pendant 2 tours.\n\nSi le porteur est en première année à l’école d’exorcisme de Tokyo, la jauge d’ultime de l’allié placé derrière lui se remplit aussi 5 % plus vite pendant 2 tours."
       },
       {
         "nom": "Effet actif renforcé",
-        "déblocage": "Débloqué à LB3",
+        "déblocage": "Débloqué après 3 dépassements de limite",
         "recharge": "8",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Ultimate Gauge Charging Rate by 10% (2 Turns)\n\nIf the equipped character is a \"Tokyo Jujutsu High Year 1\",\nIncreases the Ally Behind's Ultimate Gauge Charging Rate by 10% (2 Turns)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases own Ultimate Gauge Charging Rate by 10% (2 Turns)\n\nIf the equipped character is a \"Tokyo Jujutsu High Year 1\",\nIncreases the Ally Behind's Ultimate Gauge Charging Rate by 10% (2 Turns)"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, sa jauge d’ultime se remplit 10 % plus vite pendant 2 tours.\n\nSi le porteur est en première année à l’école d’exorcisme de Tokyo, la jauge d’ultime de l’allié placé derrière lui se remplit aussi 10 % plus vite pendant 2 tours."
       },
       {
         "nom": "Effet passif",
-        "déblocage": "Débloqué à LB1",
+        "déblocage": "Débloqué après 1 dépassement de limite",
         "recharge": null,
         "effet_en": "When performing a Combo Ultimate,\nIncrease all allies Damage Dealt by 15% (3 Turns)\n(Once Per Battle)",
-        "effet": "When performing a Combo Ultimate,\nIncrease all allies Damage Dealt by 15% (3 Turns)\n(Once Per Battle)"
+        "effet": "Lorsque le porteur participe à un ultime coopératif, tous les alliés infligent 15 % de dégâts supplémentaires pendant 3 tours.\nUn seul déclenchement par combat."
       }
     ],
     "clé_image": "TwilightSprintArt",
@@ -248,7 +248,7 @@
   {
     "id": "souvenir-Those Who Swim Through the Vortex of Chaos",
     "titre": "Those Who Swim Through the Vortex of Chaos",
-    "nom": "Those Who Swim Through the Vortex of Chaos",
+    "nom": "Ceux qui nagent dans le tourbillon du chaos",
     "rareté": "SSR",
     "date_de_sortie": "16-11-2026",
     "bonus": {
@@ -262,21 +262,21 @@
         "déblocage": "",
         "recharge": "8",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nRecovers own Cursed Energy by 10",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nRécupère 10 d'énergie occulte pour soi-même"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, il récupère 10 points d’énergie occulte."
       },
       {
         "nom": "Effet actif renforcé",
-        "déblocage": "Débloqué à LB3",
+        "déblocage": "Débloqué après 3 dépassements de limite",
         "recharge": "8",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nRecovers own Cursed Energy by 20",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nRécupère 20 d'énergie occulte pour soi-même"
+        "effet": "Lorsque le porteur active une compétence ou son ultime, il récupère 20 points d’énergie occulte."
       },
       {
         "nom": "Effet passif",
-        "déblocage": "Débloqué à LB1",
+        "déblocage": "Débloqué après 1 dépassement de limite",
         "recharge": null,
         "effet_en": "If you defeat an enemy (3 Times Per Battle),\nIncrease all allies' Damage Dealt (Special) (4 Turns)\n*(Activates Once Per Turn)\n*(Doesn't activate when enemy is defeated by DOT)",
-        "effet": "If you defeat an enemy (3 Times Per Battle),\nIncrease all allies' Damage Dealt (Special) (4 Turns)\n*(Activates Once Per Turn)\n*(Doesn't activate when enemy is defeated by DOT)"
+        "effet": "Lorsque le porteur élimine un ennemi, tous les alliés bénéficient d’un bonus spécial aux dégâts infligés pendant 4 tours.\nUn seul déclenchement par tour, trois au maximum par combat.\nL’effet ne se déclenche pas si l’ennemi est éliminé par des dégâts sur la durée."
       }
     ],
     "clé_image": "JJKExecutionStoryArt",

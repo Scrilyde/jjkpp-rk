@@ -227,7 +227,17 @@ test('Dominion of Space ouvre la nouvelle fiche Gojo avec ses visuels et ses niv
   assert.ok(card.includes('src="assets/images/stills/RedSSRGojoArt2.webp"'));
   assert.match(b.api.ficheIconAttrs(gojo), /^src="https:\/\/cdn\.jjkppdb\.com\/character_icons\/RedSSRGojoIcon2\.png"/);
   assert.match(b.api.ficheKit(gojo, '').kit, /443 %/);
-  assert.match(b.api.ficheKit(gojo, 'niv=10').kit, /750 %/);
+  const { kit: base } = b.api.ficheKit(gojo, 'niv=10');
+  assert.match(base, /750 %/);
+  assert.match(base, /1 750\s%.*125\s%/s);
+  assert.match(base, /Retrait stratégique \(Éveil SP\)/);
+  assert.match(base, /À partir de l’éveil 1, au début du tour suivant le départ de Gojo/);
+  assert.doesNotMatch(base, /220 points/);
+  const { kit: awakened } = b.api.ficheKit(gojo, 'niv=10&version=modifiee');
+  assert.match(awakened, /data-t="Éveil SP"/);
+  assert.match(awakened, /RedSSRGojoUlt2SP\.png/);
+  assert.match(awakened, /À partir de l’éveil 2.*220 points/);
+  assert.match(b.api.ficheKit(gojo, 'version=modifiee').kit, /Donnée niv\. 1 absente de la source/);
 });
 
 test('la carte du Geto rouge anime son illustration au survol et sa fiche affiche son ultime SP', async () => {
@@ -237,6 +247,8 @@ test('la carte du Geto rouge anime son illustration au survol et sa fiche affich
   const geto = b.api.records().find(record => record.id === b.renders[0]);
   assert.equal(geto.name, 'Suguru Geto');
   assert.equal(geto.el, 'Rouge');
+  assert.match(b.api.cardHTML(geto, 0), /Le pire des utilisateurs de fléaux/);
+  assert.match(geto.search, /the worst curse user/);
   assert.match(b.api.cardHTML(geto, 0), /data-card-animation="[^"]*RedSSRGetoArt1\.gif/);
   assert.ok(b.api.cardHTML(geto, 0).includes('src="assets/images/stills/RedSSRGetoArt1.webp"'));
   const baseKit = b.api.ficheKit(geto, 'niv=10').kit;
@@ -246,14 +258,26 @@ test('la carte du Geto rouge anime son illustration au survol et sa fiche affich
   assert.doesNotMatch(baseKit, /220 points/);
   for (const query of ['', 'niv=10', 'version=modifiee', 'niv=10&version=modifiee']) {
     const { kit: renderedKit } = b.api.ficheKit(geto, query);
-    assert.equal((renderedKit.match(/60 d&#39;énergie occulte/g) || []).length, 3);
-    assert.match(renderedKit, /80 points d’énergie occulte/);
+    const levelTen = query.includes('niv=10');
+    const awakened = query.includes('version=modifiee');
+    const missing = awakened && !levelTen;
+    assert.equal((renderedKit.match(/à partir de 60 d’énergie occulte/g) || []).length, missing ? 2 : 3);
+    assert.match(renderedKit, /à partir de 80 d’énergie occulte/);
+    assert.match(renderedKit, /data-t="Éveil SP"/);
+    assert.doesNotMatch(renderedKit, /data-t="[^"]*Tamamo-no-Mae/);
+    for (const [levelOne, levelTenValue] of [[/29,1\s%/, /16\s%/], [/31,2\s%/, /75\s%/], [/47,6\s%/, /120\s%/]]) {
+      assert.match(renderedKit, levelTen ? levelTenValue : levelOne, query);
+      assert.doesNotMatch(renderedKit, levelTen ? levelOne : levelTenValue, query);
+    }
+    if (missing) assert.match(renderedKit, /Donnée niv\. 1 absente de la source/);
+    else assert.match(renderedKit, levelTen ? /600\s%.*780\s%/s : /232,2\s%/, query);
+    if (awakened && levelTen) assert.match(renderedKit, /220 points/);
+    else assert.doesNotMatch(renderedKit, /220 points/);
+    assert.doesNotMatch(renderedKit, /en-badge|110 points/);
   }
   const { kit } = b.api.ficheKit(geto, 'niv=10&version=modifiee');
   assert.match(kit, /src="https:\/\/cdn\.jjkppdb\.com\/skill_icons\/RedSSRGetoUlt1SP\.png"/);
-  assert.match(kit, /Éveil SP/);
-  assert.match(kit, /780 %/);
-  assert.match(kit, /220 points/);
+  assert.match(kit, /éveil SP/i);
 });
 
 test('les compétences auto et coopératives partagent le même en-tête sans icône', async () => {
@@ -348,6 +372,29 @@ test('les fiches des souvenirs réservent le GIF et le WebP animé au survol de 
     const [, path] = /\ssrc="([^"]+)"/.exec(b.api.cardHTML(record, 0));
     assert.deepEqual(Array.from(view.innerHTML.matchAll(/\ssrc="([^"]+)"/g), match => match[1]), [path]);
     assert.ok(view.innerHTML.includes(`data-original-src="${record.icon.replaceAll('&', '&amp;')}"`));
+  }
+});
+
+test('les sept souvenirs retraduits s’affichent intégralement en français', async () => {
+  const b = browser(response);
+  await b.api.loadCollection('souvenirs');
+  const view = b.document.getElementById('view');
+  view.querySelector = () => ({ focus() {} });
+  const names = {
+    'Family Gathering': 'Réunion de famille',
+    'Cooling Down While Gazing Up at the Sky': 'Un moment au frais, les yeux vers le ciel',
+    'Illusory Alliance Battle - Shibuya Incident': 'Combat d’alliances illusoires – Le drame de Shibuya',
+    'Intertwining Illusions': 'Illusions entremêlées',
+    'Hungry Trio': 'Le trio affamé',
+    'Twilight Sprint': 'Course au crépuscule',
+    'Those Who Swim Through the Vortex of Chaos': 'Ceux qui nagent dans le tourbillon du chaos',
+  };
+  for (const [original, french] of Object.entries(names)) {
+    const record = b.api.records().find(record => record.id === `souvenir-${original}`);
+    assert.equal(record.name, french);
+    b.api.renderMemory(record);
+    assert.ok(view.innerHTML.includes(`<h1 tabindex="-1">${french}</h1>`), original);
+    assert.doesNotMatch(view.innerHTML, /en-badge|\b(?:LB[13]|Level 80)\b|\bCD:/, original);
   }
 });
 

@@ -1,8 +1,8 @@
 [
   {
-    "titre": "(The Worst Curse User) Suguru Geto",
+    "titre": "(Le pire des utilisateurs de fléaux) Suguru Geto",
     "nom": "Suguru Geto",
-    "épithète": "The Worst Curse User",
+    "épithète": "Le pire des utilisateurs de fléaux",
     "rareté": "SSR",
     "élément": "Rouge",
     "rôle": "Affaiblisseur",
@@ -25,77 +25,77 @@
     "attaque_normale": {
       "nom": "Assaut",
       "clé_image": "RedSSRGetoNormalAttack1",
-      "effet": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 10 % du taijutsu et 10 % du jujutsu. L’effet augmente avec l’énergie occulte, jusqu’à +60 % à 60 d'énergie occulte.\nInflige à la même cible des dégâts hybrides supplémentaires au corps à corps, équivalant à 60 % du taijutsu et 60 % du jujutsu (3 coups).\nProlonge de 1 tour l’augmentation des dégâts de taijutsu et de jujutsu Rouge subis (Manipulation de fléaux) ; recharge : 3 tours.",
-      "effet_niv10": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 16 % du taijutsu et 16 % du jujutsu. L’effet augmente avec l’énergie occulte, jusqu’à +60 % à 60 d'énergie occulte.\nInflige à la même cible des dégâts hybrides supplémentaires au corps à corps, équivalant à 60 % du taijutsu et 60 % du jujutsu (3 coups).\nProlonge de 1 tour l’augmentation des dégâts de taijutsu et de jujutsu Rouge subis (Manipulation de fléaux) ; recharge : 3 tours."
+      "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 5 % du taijutsu et 5 % du jujutsu.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à partir de 60 d’énergie occulte.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 29,1 % du taijutsu et 29,1 % du jujutsu au total, répartis sur 3 coups.\nSi la cible est sous l’effet de « Manipulation de fléaux », prolonge de 1 tour l’augmentation des dégâts de taijutsu et de jujutsu de type rouge qu’elle subit. Recharge : 3 tours.",
+      "effet_niv10": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 10 % du taijutsu et 10 % du jujutsu.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à partir de 60 d’énergie occulte, soit 16 % du taijutsu et 16 % du jujutsu au maximum.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 60 % du taijutsu et 60 % du jujutsu au total, répartis sur 3 coups.\nSi la cible est sous l’effet de « Manipulation de fléaux », prolonge de 1 tour l’augmentation des dégâts de taijutsu et de jujutsu de type rouge qu’elle subit. Recharge : 3 tours."
     },
     "compétences": [
       {
         "indice": 1,
-        "nom": "Attaque aléatoire",
+        "nom": "Assaut frénétique",
         "clé_image": "RedSSRGetoS1",
         "coût_énergie": 30,
-        "effet": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 75 % du taijutsu et 75 % du jujutsu (3 coups). L’effet augmente avec l’énergie occulte, jusqu’à +60 % à 60 d'énergie occulte.\nInflige à la même cible des dégâts hybrides supplémentaires au corps à corps, équivalant à 50 % du taijutsu et 50 % du jujutsu (3 coups).\nAugmente de 20 % l’efficacité de la faiblesse à l’attribut Rouge (A) sur cette cible (3 tours, ni cumulable ni modifiable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu Rouge subis par la cible (Manipulation de fléaux, 3 tours).",
-        "effet_niv10": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu (3 coups). L’effet augmente avec l’énergie occulte, jusqu’à +60 % à 60 d'énergie occulte.\nInflige à la même cible des dégâts hybrides supplémentaires au corps à corps, équivalant à 50 % du taijutsu et 50 % du jujutsu (3 coups).\nAugmente de 20 % l’efficacité de la faiblesse à l’attribut Rouge (A) sur cette cible (3 tours, ni cumulable ni modifiable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu Rouge subis par la cible (Manipulation de fléaux, 3 tours)."
+        "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 31,2 % du taijutsu et 31,2 % du jujutsu au total, répartis sur 3 coups.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à partir de 60 d’énergie occulte.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 27,9 % du taijutsu et 27,9 % du jujutsu au total, répartis sur 3 coups.\nRenforce de 12,2 % la faiblesse de la cible au type rouge (A) pendant 3 tours (effet non cumulable, qui ne peut être ni renforcé ni affaibli).\nAvec « Manipulation de fléaux », la cible subit 14,3 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.",
+        "effet_niv10": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 75 % du taijutsu et 75 % du jujutsu au total, répartis sur 3 coups.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à partir de 60 d’énergie occulte, soit 120 % du taijutsu et 120 % du jujutsu au maximum.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 50 % du taijutsu et 50 % du jujutsu au total, répartis sur 3 coups.\nRenforce de 20 % la faiblesse de la cible au type rouge (A) pendant 3 tours (effet non cumulable, qui ne peut être ni renforcé ni affaibli).\nAvec « Manipulation de fléaux », la cible subit 30 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours."
       },
       {
         "indice": 2,
         "nom": "Écrasement",
         "clé_image": "RedSSRGetoS2",
         "coût_énergie": 20,
-        "effet": "Inflige à tous les ennemis des dégâts hybrides au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu (4 coups), puis des dégâts hybrides supplémentaires équivalant à 30 % du taijutsu et 30 % du jujutsu.\nAugmente de 20 % les dégâts Rouge subis par tous les ennemis (3 tours, non cumulable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu Rouge subis par tous les ennemis (Manipulation de fléaux, 3 tours).",
-        "effet_niv10": "Inflige à tous les ennemis des dégâts hybrides au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu (4 coups), puis des dégâts hybrides supplémentaires équivalant à 30 % du taijutsu et 30 % du jujutsu.\nAugmente de 20 % les dégâts Rouge subis par tous les ennemis (3 tours, non cumulable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu Rouge subis par tous les ennemis (Manipulation de fléaux, 3 tours)."
+        "effet": "Inflige à chaque ennemi des dégâts mixtes au corps à corps équivalant à 47,6 % du taijutsu et 47,6 % du jujutsu au total, répartis sur 4 coups.\nInflige ensuite à chaque ennemi des dégâts mixtes au corps à corps équivalant à 11,9 % du taijutsu et 11,9 % du jujutsu.\nTous les ennemis subissent 12,2 % de dégâts de type rouge supplémentaires pendant 3 tours (effet non cumulable).\nAvec « Manipulation de fléaux », ils subissent aussi 14,3 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.",
+        "effet_niv10": "Inflige à chaque ennemi des dégâts mixtes au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu au total, répartis sur 4 coups.\nInflige ensuite à chaque ennemi des dégâts mixtes au corps à corps équivalant à 30 % du taijutsu et 30 % du jujutsu.\nTous les ennemis subissent 20 % de dégâts de type rouge supplémentaires pendant 3 tours (effet non cumulable).\nAvec « Manipulation de fléaux », ils subissent aussi 30 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours."
       }
     ],
     "ultime": {
-      "nom": "Fléau vengeur imaginaire de classe S : incarnation de Tamamo-no-Mae",
+      "nom": "Fléau vengeur imaginaire de classe S : Tamamo-no-Mae incarnée",
       "clé_image": "RedSSRGetoUlt1",
       "modifié_clé_image": "RedSSRGetoUlt1SP",
-      "effet": "Geto entre dans l’état « Incarnation de Tamamo-no-Mae » (4 tours, non cumulable).\nInflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 600 % du taijutsu et 600 % du jujutsu (6 coups, ignore les contres au corps à corps). L’effet augmente avec l’énergie occulte, jusqu’à +30 % à 60 d'énergie occulte.\nAugmente de 50 % les dégâts de taijutsu et de jujutsu Rouge subis par la cible (Manipulation de fléaux, 3 tours).",
-      "effet_niv10": "Geto entre dans l’état « Incarnation de Tamamo-no-Mae » (4 tours, non cumulable).\nInflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 780 % du taijutsu et 780 % du jujutsu (6 coups, ignore les contres au corps à corps). L’effet augmente avec l’énergie occulte, jusqu’à +30 % à 60 d'énergie occulte.\nAugmente de 50 % les dégâts de taijutsu et de jujutsu Rouge subis par la cible (Manipulation de fléaux, 3 tours).",
-      "modifié_effet": "Avec l’« Éveil SP », Geto entre dans l’état Incarnation de Tamamo-no-Mae (4 tours, non cumulable).\nInflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 600 % du taijutsu et 600 % du jujutsu (6 coups, ignore les contres au corps à corps). L’effet augmente avec l’énergie occulte, jusqu’à +30 % à 60 d'énergie occulte.\nAugmente de 50 % les dégâts de taijutsu et de jujutsu Rouge subis par la cible (Manipulation de fléaux, 3 tours).\nRemplit sa propre jauge d’ultime de 220 points.",
-      "modifié_effet_niv10": "Avec l’« Éveil SP », Geto entre dans l’état Incarnation de Tamamo-no-Mae (4 tours, non cumulable).\nInflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 780 % du taijutsu et 780 % du jujutsu (6 coups, ignore les contres au corps à corps). L’effet augmente avec l’énergie occulte, jusqu’à +30 % à 60 d'énergie occulte.\nAugmente de 50 % les dégâts de taijutsu et de jujutsu Rouge subis par la cible (Manipulation de fléaux, 3 tours).\nRemplit sa propre jauge d’ultime de 220 points."
+      "effet": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 232,2 % du taijutsu et 232,2 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à partir de 60 d’énergie occulte.\nAvec « Manipulation de fléaux », la cible subit 27,9 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.",
+      "effet_niv10": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 600 % du taijutsu et 600 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à partir de 60 d’énergie occulte, soit 780 % du taijutsu et 780 % du jujutsu au maximum.\nAvec « Manipulation de fléaux », la cible subit 50 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.",
+      "modifié_effet": "",
+      "modifié_effet_niv10": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 600 % du taijutsu et 600 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à partir de 60 d’énergie occulte, soit 780 % du taijutsu et 780 % du jujutsu au maximum.\nAvec « Manipulation de fléaux », la cible subit 50 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.\nAvec l’éveil SP, Geto remplit aussi sa jauge d’ultime de 220 points."
     },
     "compétences_auto": [
       {
         "indice": 1,
         "nom": "Absorption",
         "clé_image": "GetoAbsorption",
-        "effet": "Quand Geto bat un ennemi, il récupère 10 points d’énergie occulte, plus 10 par ennemi supplémentaire battu en même temps. Certains ennemis et fléaux sont exclus."
+        "effet": "Quand Geto élimine un ennemi, il récupère 10 points d’énergie occulte, plus 10 points par ennemi supplémentaire éliminé en même temps. Certains ennemis et fléaux ne comptent pas."
       },
       {
         "indice": 2,
-        "nom": "Incarnation de Tamamo-no-Mae",
+        "nom": "Tamamo-no-Mae incarnée",
         "clé_image": "TamamoNoMaeIncarnateIcon",
-        "effet": "Au début du combat, Geto devient immunisé à l’obscurité.\n\n▼ Sous l’état « Incarnation de Tamamo-no-Mae »\n· Réduit le coût en énergie occulte d’Attaque aléatoire et d’Écrasement.\n· Déclenche à coup sûr les deux attaques de suivi de Manipulation de fléaux et augmente leurs dégâts hybrides à distance de 10 % (bonus additif).\n· Annule une attaque monocible visant Geto (une fois par tour)."
+        "effet": "Dès le début du combat, Geto est immunisé contre l’obscurité.\n\n▼ Sous la forme « Tamamo-no-Mae incarnée »\n· Assaut frénétique et Écrasement coûtent moins d’énergie occulte.\n· Les deux attaques de « Manipulation de fléaux » se déclenchent à coup sûr si leurs autres conditions sont remplies. Elles infligent 10 % de dégâts mixtes à distance supplémentaires (bonus additif).\n· Une fois par tour, Geto annule une attaque qui le vise seul."
       },
       {
         "indice": 3,
         "nom": "Renforcement critique",
         "clé_image": "CritUp",
-        "effet": "Au début du tour, augmente de 10 % le taux de CRIT de Geto (1 tour, non modifiable). Le bonus augmente avec l’énergie occulte, jusqu’à 30 % à 80 points d’énergie occulte.\nQuand Geto réussit un CRIT, augmente de 5 % ses dégâts infligés (4 tours, deux fois par tour au maximum)."
+        "effet": "Au début du tour, les chances de coup critique de Geto augmentent de 10 % pendant 1 tour. Le bonus croît avec son énergie occulte, jusqu’à 30 % à partir de 80 d’énergie occulte. Il ne peut être ni renforcé ni affaibli.\nLorsque Geto réussit un coup critique, il inflige 5 % de dégâts supplémentaires pendant 4 tours. Cet effet se déclenche au maximum deux fois par tour."
       },
       {
         "indice": 4,
         "nom": "Manipulation de fléaux (poursuite)",
         "clé_image": "CurseManipulationPursuit",
-        "effet": "Quand un allié Rouge attaque avec une compétence ou un ultime, Geto a 40 % de chances d’infliger des dégâts hybrides à distance équivalant à 15 % du taijutsu et 15 % du jujutsu à l’ennemi touché.\nAugmente de 5 % les dégâts subis par cette cible et réduit de 5 % sa résistance aux CRIT (2 tours).\nSi l’attaque de l’allié touche plusieurs ennemis, la cible est choisie au hasard parmi eux."
+        "effet": "Lorsqu’un allié de type rouge attaque avec une compétence ou un ultime, Geto a 40 % de chances d’attaquer le même ennemi. Il lui inflige des dégâts mixtes à distance équivalant à 15 % du taijutsu et 15 % du jujutsu.\nPendant 2 tours, la cible subit 5 % de dégâts supplémentaires et sa résistance aux coups critiques baisse de 5 %.\nSi l’allié vise plusieurs ennemis, Geto en choisit un au hasard."
       },
       {
         "indice": 5,
         "nom": "Manipulation de fléaux (attaque de suivi)",
         "clé_image": "CurseManipulationFollowUp",
-        "effet": "Après l’action de tous les alliés, Geto a 40 % de chances d’infliger des dégâts hybrides à distance équivalant à 50 % du taijutsu et 50 % du jujutsu à l’ennemi ayant le moins de PV. Une provocation peut détourner cette attaque.\nAugmente de 10 % l’efficacité de la faiblesse à l’attribut Rouge (B) sur la cible (3 tours, ni cumulable ni modifiable)."
+        "effet": "Une fois que tous les alliés ont joué, Geto a 40 % de chances d’attaquer l’ennemi qui a le moins de PV. Il lui inflige des dégâts mixtes à distance équivalant à 50 % du taijutsu et 50 % du jujutsu. Une provocation peut détourner cette attaque.\nRenforce de 10 % la faiblesse de la cible au type rouge (B) pendant 3 tours (effet non cumulable, qui ne peut être ni renforcé ni affaibli)."
       },
       {
         "indice": 6,
         "nom": "Renforcement critique II (éveil SP)",
         "clé_image": "CritUpEnhance(SP)",
-        "effet": "Après l’éveil SP, quand Geto réussit un CRIT, augmente de 15 % son taijutsu et son jujutsu (4 tours, ni cumulable ni modifiable, une fois par tour)."
+        "effet": "Lorsque Geto réussit un coup critique, son taijutsu et son jujutsu augmentent de 15 % pendant 4 tours. Cet effet se déclenche une fois par tour au maximum. Il n’est pas cumulable et ne peut être ni renforcé ni affaibli."
       }
     ],
     "ultime_coopérative": {
-      "effet": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 128 % du taijutsu et 128 % du jujutsu. Augmente de 30 % le taux de CRIT de Geto et de son partenaire (3 tours).",
-      "effet_renforcé": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps équivalant à 192 % du taijutsu et 192 % du jujutsu. Augmente de 40 % le taux de CRIT de Geto et de son partenaire (3 tours). Ils récupèrent chacun 10 points d’énergie occulte."
+      "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 128 % du taijutsu et 128 % du jujutsu.\nLes chances de coup critique de Geto et de son partenaire augmentent de 30 % pendant 3 tours.",
+      "effet_renforcé": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 192 % du taijutsu et 192 % du jujutsu.\nLes chances de coup critique de Geto et de son partenaire augmentent de 40 % pendant 3 tours. Chacun récupère 10 points d’énergie occulte."
     },
     "étiquettes": [],
     "clé_image": "RedSSRGetoArt1",
@@ -103,7 +103,8 @@
     "url_image": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/7/74/RedSSRGetoArt1.gif/revision/latest?cb=20261208105446",
     "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/7/70/RedSSRGetoIcon1.jpeg/revision/latest?cb=20261208110212",
     "icône_jjkppdb": "RedSSRGetoIcon1.png",
-    "page_wiki": "(The Worst Curse User) Suguru Geto"
+    "page_wiki": "(The Worst Curse User) Suguru Geto",
+    "libellé_version_modifiée": "Éveil SP"
   },
   {
     "titre": "(Dominion of Space) Satoru Gojo",
@@ -158,8 +159,11 @@
     "ultime": {
       "nom": "Tu me gênes",
       "clé_image": "RedSSRGojoUlt2",
-      "effet": "Inflige 1 192,1 % du taijutsu en sept coups au corps à corps à un ennemi, puis des dégâts hybrides au corps à corps : 80,7 % du taijutsu et 80,7 % du jujutsu.\nRepousse le Retrait stratégique de Gojo d’un tour.\nÀ partir de l’éveil 2, récupère aussi 220 points de jauge d’ultime.",
-      "effet_niv10": "Inflige sept coups de taijutsu au corps à corps à un ennemi, puis un coup hybride au corps à corps. Les multiplicateurs au niveau 10 restent à confirmer.\nRepousse le Retrait stratégique de Gojo d’un tour.\nÀ partir de l’éveil 2, récupère aussi 220 points de jauge d’ultime."
+      "effet": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 192,1 % au total, répartis sur 7 coups.\nEnchaîne avec un coup au corps à corps infligeant des dégâts mixtes équivalant à 80,7 % du taijutsu et 80,7 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.",
+      "effet_niv10": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 750 % au total, répartis sur 7 coups.\nEnchaîne avec un coup au corps à corps infligeant des dégâts mixtes équivalant à 125 % du taijutsu et 125 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.",
+      "modifié_clé_image": "RedSSRGojoUlt2SP",
+      "modifié_effet": "",
+      "modifié_effet_niv10": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 750 % au total, répartis sur 7 coups.\nEnchaîne avec un coup au corps à corps infligeant des dégâts mixtes équivalant à 125 % du taijutsu et 125 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.\nÀ partir de l’éveil 2, Gojo remplit aussi sa jauge d’ultime de 220 points."
     },
     "compétences_auto": [
       {
@@ -175,7 +179,7 @@
       {
         "indice": 3,
         "nom": "Retrait stratégique",
-        "effet": "Au début du combat, Gojo reçoit Retrait stratégique (10 tours) et devient immunisé aux effets qui attirent les attaques sur lui.\nAu début du tour suivant son départ, les alliés Rouge récupèrent 15 d’énergie occulte (sans limite) et gagnent 12,5 % à 45 % de taijutsu et de jujutsu. Le bonus augmente selon le nombre de tours passés en combat par Gojo et atteint son maximum après 14 tours.\nÀ partir de l’éveil 1, augmente aussi les dégâts Rouge subis par tous les ennemis de 10 % (3 tours, ne peut être renforcé ni affaibli)."
+        "effet": "Au début du combat, Gojo entre dans l’état « Retrait stratégique » pendant 10 tours et devient insensible à la provocation.\nAu début du tour suivant son départ, tous les alliés de type rouge, y compris celui en réserve, récupèrent 15 d’énergie occulte même au-delà de leur maximum. Leur taijutsu et leur jujutsu augmentent de 12,5 % pour le reste du combat. Ce bonus augmente selon le nombre de tours écoulés, jusqu’à 45 % après 14 tours."
       },
       {
         "indice": 4,
@@ -191,13 +195,21 @@
         "indice": 6,
         "nom": "Convergence et frappe (attaque de suivi)",
         "effet": "Tous les deux tours, après les actions des alliés, Gojo attaque la cible de sa compétence (ou un autre ennemi si cette cible a quitté le combat).\nInflige 150 % du taijutsu au corps à corps et réduit la résistance aux CRIT de 15 % (2 tours)."
+      },
+      {
+        "indice": 7,
+        "nom": "Retrait stratégique (Éveil SP)",
+        "clé_image": "GojoByeByeSP",
+        "effet": "À partir de l’éveil 1, au début du tour suivant le départ de Gojo, tous les ennemis subissent 10 % de dégâts de type rouge supplémentaires pendant 3 tours. Cet effet ne peut être ni renforcé ni affaibli."
       }
     ],
     "ultime_coopérative": {
       "effet": "Inflige 200 % du taijutsu au corps à corps à un ennemi. Gojo et son partenaire récupèrent 10 d’énergie occulte. Les autres alliés récupèrent 110 points de jauge d’ultime.",
       "effet_renforcé": "Après déblocage du potentiel, inflige 320 % du jujutsu à distance à tous les ennemis. Gojo et son partenaire récupèrent 10 d’énergie occulte et infligent 30 % de dégâts supplémentaires (3 tours). Les autres alliés récupèrent 110 points de jauge d’ultime."
     },
-    "page_wiki": "(Dominion of Space) Satoru Gojo"
+    "page_wiki": "(Dominion of Space) Satoru Gojo",
+    "sp": true,
+    "libellé_version_modifiée": "Éveil SP"
   },
   {
     "titre": "(A Perfectly Matched Onslaught) Yuji Itadori & Megumi Fushiguro",

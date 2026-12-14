@@ -24,12 +24,16 @@ test('bonus, effets ajustés, recharge et déblocages suivent le schéma du site
 });
 
 test('une traduction manuelle inchangée et les URL de secours sont conservées', () => {
-  const previous = { id: 'stable-id', nom: 'Fierté', url_image: 'old.gif', url_icône: 'old.png', effets: [{ nom: 'Effet actif', effet_en: 'Old effect', effet: 'Traduction manuelle' }] };
+  const previous = { id: 'stable-id', nom: 'Fierté', url_image: 'old.gif', url_icône: 'old.png', effets: [
+    { nom: 'Effet actif', effet_en: 'Old effect', effet: 'Traduction manuelle' },
+    { nom: 'Effet actif renforcé', déblocage: 'Débloqué après 3 dépassements de limite' },
+  ] };
   const m = buildMemory({ title: 'Renamed Pride', content, previous }, translator);
   assert.equal(m.id, 'stable-id');
   assert.equal(m.nom, 'Fierté');
   assert.equal(m.effets[0].effet, 'Traduction manuelle');
   assert.equal(m.effets[1].effet, 'FR: Stronger');
+  assert.equal(m.effets[1].déblocage, 'Débloqué après 3 dépassements de limite');
   assert.equal(m.url_image, 'old.gif');
   assert.equal(m.url_icône, 'old.png');
 });

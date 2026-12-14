@@ -164,7 +164,7 @@
       return {
         d, id, i, memory, art: ART_OVERRIDES[d['clé_image']] || d.url_image || d.url_icône, el: d['élément'] || '', k: KANJI[d['élément']] || '', epi, name, rar: d['rareté'] || '', role: d['rôle'] || '', spe: d['spécialité'] || '', cats,
         pv: memory ? bonusNumber(d.bonus.pv) : s['pv'], tai: memory ? bonusNumber(d.bonus.tai) : s['atq'], juj: memory ? bonusNumber(d.bonus.juj) : s['jujutsu'], eoi: s['énergie_occulte_initiale'], eom: s['énergie_occulte_max'], js: s['jauge_spéciale'],
-        duoGauge: s['jauge_duo'], rn: s['rayon_noir'] === 'Oui', icon: d['url_icône'] || '', search: norm(epi + ' ' + name + ' ' + (d['titre'] || '')),
+        duoGauge: s['jauge_duo'], rn: s['rayon_noir'] === 'Oui', icon: d['url_icône'] || '', search: norm([epi, name, d['titre'], d.page_wiki].join(' ')),
       };
     });
     maxPV = Math.max(1, ...DATA.filter(r => !r.memory).map(r => r.pv || 0));
@@ -569,7 +569,7 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
     return out;
   }
   function lineHTML(ln) {
-    const segs = ln.t.split(/(\d+(?:[.,]\d+)?\s?%|«[^»]+»)/g).filter(Boolean).map(s => (/^\d/.test(s) ? `<b class="pc">${esc(s)}</b>` : s[0] === '«' ? `<b class="st">${esc(s)}</b>` : esc(s))).join('');
+    const segs = ln.t.split(/(\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?\s?%|«[^»]+»)/g).filter(Boolean).map(s => (/^\d/.test(s) ? `<b class="pc">${esc(s)}</b>` : s[0] === '«' ? `<b class="st">${esc(s)}</b>` : esc(s))).join('');
     return `<div class="ln ${ln.ty} ${ln.sp}"><span class="mk" aria-hidden="true">${ln.mk}</span><span class="t"><span${ln.en ? ' class="en"' : ''}>${segs}</span>${ln.en ? '<span class="en-badge" title="Ligne restée en anglais">EN</span>' : ''}</span></div>`;
   }
 
@@ -581,7 +581,7 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
 
   function kitHTML(r, skills, lvl, ver, labels) {
     const versions = ['v1', 'v2'].filter(v => skills.some(sk => hasVer(sk, v)));
-    const phrase = v => (labels[v].generic ? 'en version ' + labels[v].text.toLowerCase() : 'sous « ' + labels[v].text + ' »');
+    const phrase = v => labels[v].phrase || (labels[v].generic ? 'en version ' + labels[v].text.toLowerCase() : 'sous « ' + labels[v].text + ' »');
     let nEN = 0;
     const sections = skills.map((sk, i) => {
       const useVer = ver !== 'base' && hasVer(sk, ver);
@@ -648,9 +648,11 @@ ${notes.length ? `<div class="kit-notes">${notes.join('')}</div>` : ''}</div>${n
     const ver = versions.includes(verParam) ? verParam : 'base';
     const labels = {};
     for (const [v, fallback] of [['v1', 'Modifiée'], ['v2', 'Modifiée 2']]) {
+      const custom = v === 'v1' && r.d['libellé_version_modifiée'];
       const sk = skills.find(x => hasVer(x, v));
       const nm = sk && stateName(sk.text[v][1] || sk.text[v][10]);
-      labels[v] = nm ? { text: nm, generic: false } : { text: fallback, generic: true };
+      labels[v] = custom ? { text: custom, phrase: `avec « ${custom} »` }
+        : nm ? { text: nm, generic: false } : { text: fallback, generic: true };
     }
     const kit = kitHTML(r, skills, lvl, ver, labels);
     const toc = `<h2>Sommaire du kit</h2>${skills.map((sk, i) => `<button type="button" data-goto="sk-${i}" data-kind="${sk.kind}"><span class="sh">${esc(sk.short)}</span><span>${esc(sk.tocName)}</span><span class="tc">${esc(sk.tocCost)}</span></button>`).join('')}`;
