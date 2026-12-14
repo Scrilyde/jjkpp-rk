@@ -179,7 +179,6 @@ body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:
   }
   .cards .card.illustrated:hover:active{translate:0 -1px;transform:perspective(800px) scale(.99);transition-duration:.15s}
   .cards:has(.card:hover) .card:not(:hover){opacity:.62;transform:scale(.985)}
-  :is(.filters,.el-quick) button:hover:not(:disabled,:active){transform:translateY(-3px)}
 }
 @media(hover:none), (pointer:coarse){
   .cards .card.illustrated:hover{transform:none}
