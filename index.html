@@ -5,14 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JJKPP [RK] — Base de données Jujutsu Kaisen Phantom Parade</title>
 <meta name="description" content="Base de données communautaire et non officielle des personnages de Jujutsu Kaisen Phantom Parade, en français : statistiques, kits de compétences niv. 1 et niv. 10.">
-<meta name="theme-color" content="#101216">
-<link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b0d12">
+<script>try{var t=localStorage.getItem("jjkpp-theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/flow.css">
 </head>
 <body data-route="list">
 <header class="topbar">
   <a class="brand" href="#/" aria-label="JJKPP [RK] — accueil de la base de données"><span class="brand-name">JJKPP</span><span class="brand-rk">[RK]</span><span class="brand-sub">Base de données · Jujutsu Kaisen Phantom Parade</span></a>
+  <button class="theme-toggle" type="button" aria-label="Basculer entre le mode jour et le mode nuit"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
 </header>
 <main id="view"><noscript><p class="noscript">Activez JavaScript pour afficher la base de données.</p></noscript></main>
 <p class="visually-hidden" aria-live="polite" id="live"></p>
@@ -20,6 +23,15 @@
   <p><span class="brand-name">JJKPP</span> <span class="brand-rk">[RK]</span> — base de données communautaire, non officielle.</p>
   <p>Données et icônes : <a href="https://jjk-phantom-parade.fandom.com/">wiki Fandom Jujutsu Kaisen Phantom Parade</a>, traduites ou adaptées, sous licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" rel="license">CC BY-SA 3.0</a>. Textes d'origine en partie issus de <a href="https://www.jjkppdb.com/characters">JJKPPDB</a>.</p>
 </footer>
+<script>
+document.querySelector('.theme-toggle').addEventListener('click',function(){
+  var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+  r.setAttribute('data-theme',n);
+  try{localStorage.setItem('jjkpp-theme',n)}catch(e){}
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=n==='dark'?'#0b0d12':'#e8e9ec';
+});
+</script>
 <script src="assets/app.js" defer></script>
+<script src="assets/flow-motion.js" defer></script>
 </body>
 </html>
