@@ -16,21 +16,21 @@
         "déblocage": "",
         "recharge": "5",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 15% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 15% (1 Turn)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 15% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 15% (1 Turn)"
+        "effet": "Lors de l’activation d’une compétence ou de l’ultime,\nAugmente de 15 % les dégâts de type « 幻 » (Rouge) infligés par tous les alliés (2 tours)\n\nSi le porteur est un Maître des fléaux,\nAugmente son taijutsu et son jujutsu de 15 % (1 tour)"
       },
       {
         "nom": "Effet actif renforcé",
         "déblocage": "Débloqué à LB3",
         "recharge": "5",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 25% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 25% (1 Turn)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies' \"幻\" (Red) Damage Dealt by 25% (2 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncreases own Taijutsu & Jujutsu Stat by 25% (1 Turn)"
+        "effet": "Lors de l’activation d’une compétence ou de l’ultime,\nAugmente de 25 % les dégâts de type « 幻 » (Rouge) infligés par tous les alliés (2 tours)\n\nSi le porteur est un Maître des fléaux,\nAugmente son taijutsu et son jujutsu de 25 % (1 tour)"
       },
       {
         "nom": "Effet passif",
         "déblocage": "Débloqué à LB1",
         "recharge": null,
         "effet_en": "At the start of turn, if Cursed Energy is 60 or more\nDecrease all enemies' Critical Hit Resistance by 10% (3 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncrease all enemies' \"幻\" (Red) Damage Received by 10% (3 Turns)\nCooldown: 5 Turns",
-        "effet": "At the start of turn, if Cursed Energy is 60 or more\nDecrease all enemies' Critical Hit Resistance by 10% (3 Turns)\n\nIf the equipped character is a \"Curse User\",\nIncrease all enemies' \"幻\" (Red) Damage Received by 10% (3 Turns)\nCooldown: 5 Turns"
+        "effet": "Au début du tour, si le porteur a au moins 60 d’énergie occulte,\nRéduit de 10 % la résistance aux coups critiques de tous les ennemis (3 tours)\n\nSi le porteur est un Maître des fléaux,\nAugmente de 10 % les dégâts de type « 幻 » (Rouge) subis par tous les ennemis (3 tours)\nRecharge : 5 tours"
       }
     ],
     "clé_image": "FamilyGathering",
