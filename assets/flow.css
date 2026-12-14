@@ -155,23 +155,26 @@ body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:
 .card .icon,.idcard .icon{border-radius:8px;box-shadow:0 8px 20px -6px rgba(16,17,24,.35)}
 
 /* ---- Mouvement : ressort, focalisation et apparition ---- */
+.card-slot{display:grid;min-width:0}
 @media(prefers-reduced-motion:no-preference){
-  .cards .card.illustrated{transition:transform .28s var(--ease),translate .45s var(--spring),box-shadow .35s var(--ease),opacity .3s var(--ease),filter .3s var(--ease)}
+  .cards .card.illustrated{transition:transform .28s var(--ease),scale .28s var(--ease),translate .45s var(--spring),box-shadow .35s var(--ease),opacity .3s var(--ease),filter .3s var(--ease)}
   .filters button,.el-quick button,.btn-filters,.chip,.btn-outline{transition:transform .4s var(--spring),background-color .2s,box-shadow .25s,color .2s}
   .opt-grid button:active,.el-grid button:active,.el-quick button:active,.btn-filters:active{transform:scale(.95)}
   .cards .card{animation:flow-rise .6s var(--spring) backwards}
-  .cards .card:nth-child(2){animation-delay:.04s}.cards .card:nth-child(3){animation-delay:.08s}.cards .card:nth-child(4){animation-delay:.12s}
-  .cards .card:nth-child(5){animation-delay:.16s}.cards .card:nth-child(6){animation-delay:.2s}.cards .card:nth-child(7){animation-delay:.24s}
-  .cards .card:nth-child(8){animation-delay:.28s}.cards .card:nth-child(9){animation-delay:.32s}.cards .card:nth-child(n+10){animation-delay:.36s}
+  .cards .card-slot:nth-child(2)>.card{animation-delay:.04s}.cards .card-slot:nth-child(3)>.card{animation-delay:.08s}.cards .card-slot:nth-child(4)>.card{animation-delay:.12s}
+  .cards .card-slot:nth-child(5)>.card{animation-delay:.16s}.cards .card-slot:nth-child(6)>.card{animation-delay:.2s}.cards .card-slot:nth-child(7)>.card{animation-delay:.24s}
+  .cards .card-slot:nth-child(8)>.card{animation-delay:.28s}.cards .card-slot:nth-child(9)>.card{animation-delay:.32s}.cards .card-slot:nth-child(n+10)>.card{animation-delay:.36s}
   .bar i{transform-origin:left;animation:flow-fill .8s var(--ease) .15s backwards}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .cards .card.illustrated:hover{
-    z-index:1;translate:0 -5px;transform:perspective(800px) rotateX(var(--flow-tilt-x,0deg)) rotateY(var(--flow-tilt-y,0deg)) scale(1.012);
+  .cards .card-slot>.card.illustrated{transition-delay:0s,.16s,.16s,.16s,.16s,.16s}
+  .cards .card-slot:hover>.card.illustrated{
+    transition-delay:0s,.12s,.12s,.12s,.12s,.12s;
+    z-index:1;translate:0 -5px;scale:1.012;transform:perspective(800px) rotateX(var(--flow-tilt-x,0deg)) rotateY(var(--flow-tilt-y,0deg));
     box-shadow:0 2px 4px rgba(16,17,24,.06),0 34px 60px -20px rgba(0,0,0,.55);
   }
-  .cards .card.illustrated:hover:active{translate:0 -1px;transform:perspective(800px) scale(.99);transition-duration:.15s}
-  .cards:has(.card:hover) .card:not(:hover){opacity:.62;transform:scale(.985)}
+  .cards .card-slot:hover>.card.illustrated:active{translate:0 -1px;scale:.99;transform:perspective(800px);transition-duration:.15s;transition-delay:0s}
+  .cards:has(>.card-slot:hover)>.card-slot:not(:hover)>.card.illustrated{opacity:.62;scale:.985}
 }
 @media(hover:none), (pointer:coarse){
   .cards .card.illustrated:hover{transform:none}
