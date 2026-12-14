@@ -594,12 +594,15 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
 
   function kitHTML(r, skills, lvl, ver, labels, versions) {
     const phrase = v => labels[v].phrase || (labels[v].generic ? 'en version ' + labels[v].text.toLowerCase() : 'sous « ' + labels[v].text + ' »');
+    const spVersion = ver === 'sp' || (ver === 'v1' && r.d.libellé_version_modifiée === labels.sp.text);
     let nEN = 0;
     const sections = skills.map(sk => {
       const useVer = ver !== 'base' && hasVer(sk, ver);
       const tv = sk.text[useVer ? ver : 'base'];
-      const text = sk.noLevels ? tv[1] || tv[10] : lvl === 10 ? tv[10] || tv[1] : tv[1];
-      const missing = !sk.noLevels && lvl === 1 && !tv[1] && !!tv[10];
+      const spLevelTenOnly = !sk.noLevels && useVer && spVersion && !tv[1] && !!tv[10];
+      const text = sk.noLevels ? tv[1] || tv[10] : lvl === 10 || spLevelTenOnly ? tv[10] || tv[1] : tv[1];
+      const missing = !sk.noLevels && lvl === 1 && !tv[1] && !!tv[10] && !spLevelTenOnly;
+      const levelNote = spLevelTenOnly ? '<p class="sort-hint">Niveau 10</p>' : '';
       const lines = parseLines(text);
       nEN += lines.filter(l => l.en).length;
       const name = useVer ? sk.names[ver] || sk.name : sk.name;
@@ -623,7 +626,7 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
       sk.tocName = name || sk.type;
       return `<section class="skill" id="${sk.id}" data-kind="${sk.kind}" aria-label="${esc(sk.type)}${name ? ' : ' + esc(name) : ''}">
 <div class="skill-meta">${typeLabel}${costBox}${mod}</div>
-<div class="skill-main"><div class="skill-top"><div class="skill-heading">${icon}${title}</div>${costBox}</div>${mod}${unlock}
+<div class="skill-main"><div class="skill-top"><div class="skill-heading">${icon}${title}</div>${costBox}</div>${mod}${unlock}${levelNote}
 <div class="lines">${missing ? '<p class="missing">Donnée niv. 1 absente de la source ; aucune valeur inventée.</p>' : lines.length ? lines.map(lineHTML).join('') : '<p class="missing">Aucune description disponible.</p>'}</div></div></section>`;
     });
     const firstTandem = skills.findIndex(sk => sk.kind === 'tandem');
