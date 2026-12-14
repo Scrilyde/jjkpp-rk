@@ -701,6 +701,16 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
     view.querySelector('h1').focus({ preventScroll: true });
   }
 
+  function selectKitSkill(button) {
+    const section = document.getElementById(button.dataset.goto);
+    if (!section) return;
+    view.querySelector('.toc [aria-current="location"]')?.removeAttribute('aria-current');
+    view.querySelector('.skill.is-current')?.classList.remove('is-current');
+    button.setAttribute('aria-current', 'location');
+    section.classList.add('is-current');
+    return section;
+  }
+
   // Bascule niv. / version : URL mise à jour sans nouvelle entrée d'historique ; seuls le kit et le sommaire sont redessinés.
   function setFicheParam(key, value, attr) {
     const route = parseRoute();
@@ -720,7 +730,11 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
       fresh.replaceWith(keep);
       keep.querySelectorAll('button').forEach((b, i) => { if (b.getAttribute('aria-pressed') !== pressed[i]) b.setAttribute('aria-pressed', pressed[i]); });
     }
-    view.querySelector('.toc').innerHTML = toc;
+    const summary = view.querySelector('.toc');
+    const selected = summary.querySelector('[aria-current="location"]')?.dataset.goto;
+    summary.innerHTML = toc;
+    const selectedButton = selected && summary.querySelector(`[data-goto="${selected}"]`);
+    if (selectedButton) selectKitSkill(selectedButton);
     view.querySelectorAll('[data-nav][href]').forEach(a => { a.setAttribute('href', a.getAttribute('href').split('?')[0] + (lvl === 10 ? '?niv=10' : '')); });
     const again = view.querySelector(`#kit [${attr.name}="${attr.value}"]`);
     if (again) again.focus({ preventScroll: true });
@@ -829,7 +843,10 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
     if (t.hasAttribute('data-nav')) { e.preventDefault(); return location.replace(t.getAttribute('href')); }
     if (t.dataset.lvl) return setFicheParam('niv', t.dataset.lvl === '10' ? '10' : null, { name: 'data-lvl', value: t.dataset.lvl });
     if (t.dataset.ver) return setFicheParam('version', { v1: 'modifiee', v2: 'modifiee2' }[t.dataset.ver] || null, { name: 'data-ver', value: t.dataset.ver });
-    if (t.dataset.goto) { const s = document.getElementById(t.dataset.goto); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (t.dataset.goto) {
+      selectKitSkill(t)?.scrollIntoView({ behavior: REDUCED_MOTION.matches ? 'instant' : 'smooth', block: 'start' });
+      return;
+    }
     if (t.matches('tr[data-href]') && !e.target.closest('a')) location.hash = t.dataset.href;
   });
 
