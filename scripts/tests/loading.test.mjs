@@ -374,7 +374,7 @@ test('le GIF ne charge qu’au survol souris et est retiré en quittant la carte
   const card = {
     isConnected: true,
     dataset: { cardAnimation: 'animation.gif' },
-    closest: () => card,
+    closest: selector => selector === '[data-card-animation]' ? card : card.parentElement || null,
     contains: node => node === card || node === child,
     querySelector: () => still,
   };
@@ -405,6 +405,30 @@ test('le GIF ne charge qu’au survol souris et est retiré en quittant la carte
   flush();
   images[0].handlers.error();
   assert.equal(images.length, 0);
+
+  const slot = {
+    closest: () => slot,
+    contains: node => node === slot || card.contains(node),
+    querySelector: () => card,
+  };
+  card.parentElement = slot;
+  b.listeners.pointerover({ ...mouse, target: slot });
+  flush();
+  const [slotImage] = images;
+  slotImage.handlers.load();
+  b.listeners.pointerout({ ...mouse, relatedTarget: slot });
+  assert.equal(pending.size, 0);
+  b.listeners.pointerout({ ...mouse, target: slot });
+  assert.equal(pending.size, 1);
+  assert.equal(images[0], slotImage);
+  b.listeners.pointerover(mouse);
+  flush();
+  assert.equal(images[0], slotImage);
+  b.listeners.pointerout(mouse);
+  flush();
+  assert.equal(images.length, 0);
+
+  delete card.parentElement;
   still.className = 'memory-art';
   b.listeners.pointerover(mouse);
   flush();

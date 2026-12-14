@@ -12,11 +12,12 @@
 
   view.addEventListener('pointermove', event => {
     if (!motion.matches || event.pointerType !== 'mouse') return;
-    const card = event.target.closest('.cards .card.illustrated');
+    const slot = event.target.closest('.cards .card-slot');
+    const card = slot?.firstElementChild;
     if (card !== activeCard) resetTilt();
     if (!card) return;
 
-    const bounds = card.getBoundingClientRect();
+    const bounds = slot.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     const horizontal = (event.clientX - bounds.left) / bounds.width * 2 - 1;
     const vertical = (event.clientY - bounds.top) / bounds.height * 2 - 1;
@@ -27,7 +28,8 @@
   }, { passive: true });
 
   view.addEventListener('pointerout', event => {
-    if (event.pointerType === 'mouse' && activeCard?.contains(event.target) && !activeCard.contains(event.relatedTarget)) resetTilt();
+    const slot = activeCard?.parentElement;
+    if (event.pointerType === 'mouse' && slot?.contains(event.target) && !slot.contains(event.relatedTarget)) resetTilt();
   });
   view.addEventListener('pointercancel', resetTilt);
   window.addEventListener('blur', resetTilt);

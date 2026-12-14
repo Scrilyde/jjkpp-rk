@@ -109,9 +109,10 @@
   let cardPreview;
   function stopCardPreview() {
     if (!cardPreview) return;
-    const { timer, image } = cardPreview;
+    const { timer, leaveTimer, image } = cardPreview;
     cardPreview = null;
     clearTimeout(timer);
+    clearTimeout(leaveTimer);
     if (image) {
       image.remove();
       image.removeAttribute('src');
@@ -119,7 +120,11 @@
   }
 
   function startCardPreview(card) {
-    if (cardPreview?.card === card || REDUCED_MOTION.matches) return;
+    if (REDUCED_MOTION.matches) return;
+    if (cardPreview?.card === card) {
+      clearTimeout(cardPreview.leaveTimer);
+      return;
+    }
     stopCardPreview();
     const preview = { card };
     cardPreview = preview;
@@ -468,7 +473,7 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
       if (body.firstElementChild !== cached) body.replaceChildren(cached);
     }
     else {
-      body.innerHTML = !n ? emptyHTML() : tableMode() ? tableHTML(res) : `<div class="cards">${res.map(cardHTML).join('')}</div>`;
+      body.innerHTML = !n ? emptyHTML() : tableMode() ? tableHTML(res) : `<div class="cards">${res.map((record, index) => `<div class="card-slot">${cardHTML(record, index)}</div>`).join('')}</div>`;
       if (panelKey && n) resultPanels.set(panelKey, body.firstElementChild);
     }
     live.textContent = fiches(n) + ' sur ' + collection().length;
@@ -782,13 +787,23 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
 
   document.addEventListener('pointerover', e => {
     if (e.pointerType !== 'mouse') return;
-    const card = e.target.closest('[data-card-animation]');
-    if (card && !card.contains(e.relatedTarget)) startCardPreview(card);
+    const slot = e.target.closest('.card-slot');
+    const card = slot ? slot.querySelector('[data-card-animation]') : e.target.closest('[data-card-animation]');
+    if (card && !(slot || card).contains(e.relatedTarget)) startCardPreview(card);
   });
   document.addEventListener('pointerout', e => {
     if (e.pointerType !== 'mouse') return;
-    const card = cardPreview?.card;
-    if (card?.contains(e.target) && !card.contains(e.relatedTarget)) stopCardPreview();
+    const preview = cardPreview;
+    if (!preview) return;
+    const slot = preview.card.parentElement?.closest('.card-slot');
+    const area = slot || preview.card;
+    if (!area.contains(e.target) || area.contains(e.relatedTarget)) return;
+    if (slot && preview.image?.hidden === false) {
+      clearTimeout(preview.leaveTimer);
+      preview.leaveTimer = setTimeout(stopCardPreview, 160);
+    } else {
+      stopCardPreview();
+    }
   });
   document.addEventListener('pointercancel', stopCardPreview);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopCardPreview(); });
