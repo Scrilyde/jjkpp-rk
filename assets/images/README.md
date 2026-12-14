@@ -27,9 +27,10 @@ de Phantom Parade Database. La vidéo de cette même fiche a été convertie en 
 Les icônes affichées pour les compétences et leurs variantes, y compris les compétences
 tandem du duo, sont servies par le CDN de JJKPPDB d’après leur clé d’image.
 
-Les portraits des fiches de personnages proviennent du [catalogue de JJKPPDB](https://www.jjkppdb.com/characters).
+Les portraits des personnages, sur les fiches et dans le tableau, proviennent du [catalogue de JJKPPDB](https://www.jjkppdb.com/characters).
 Le champ `icône_jjkppdb` indique leur nom de fichier sur le CDN ; `url_icône`
-reste utilisé dans le tableau du catalogue et en cas d’échec du portrait sur une fiche.
+reste la source des vignettes des souvenirs et le secours des portraits sur les fiches.
+Dans les deux tableaux, un aperçu local de `stills/` s’affiche si la vignette ne charge pas.
 
 Pour « Domination de l’espace » Satoru Gojo, l’ancienne illustration `RedSSRGojoArt2.webp`
 provient du [site officiel du 3ᵉ anniversaire](https://jujutsuphanpara.jp/3rdanniversary/)

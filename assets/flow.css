@@ -66,11 +66,6 @@ body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:
    radial-gradient(circle at 37px 17px,var(--c-vert) 0 13px,var(--ring) 13.5px 16.5px,transparent 17px),
    radial-gradient(circle at 57px 17px,var(--c-bleu) 0 13px,var(--ring) 13.5px 16.5px,transparent 17px),
    radial-gradient(circle at 77px 17px,var(--c-rouge) 0 13px,var(--ring) 13.5px 16.5px,transparent 17px)}
-@media(prefers-reduced-motion:no-preference){
-  .topbar::after{transition:transform .5s var(--spring)}
-  .topbar:hover::after{transform:translateX(-6px)}
-}
-
 /* ---- Contrôles : pastilles blanches, sélection noire ---- */
 .search{background:var(--field);border:1px solid transparent;border-radius:999px;box-shadow:none;padding:0 20px;font-weight:500}
 .search:focus{outline:0;border-color:var(--ink);background:var(--surf);box-shadow:0 0 0 4px var(--acc-soft)}
@@ -159,7 +154,7 @@ body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:
 .card-foot .end.d-only{background:#fff;color:#0d0e11;font-weight:700}
 .card .stamp-rn{background:rgba(10,12,18,.55);border-radius:10px;z-index:2}
 .card.illustrated .strip~.card-body .stamp-rn{top:14px}
-.card .icon,.idcard .icon{border-radius:20px;box-shadow:0 8px 20px -6px rgba(16,17,24,.35)}
+.card .icon,.idcard .icon{border-radius:8px;box-shadow:0 8px 20px -6px rgba(16,17,24,.35)}
 
 /* ---- Mouvement : ressort, focalisation et apparition ---- */
 @media(prefers-reduced-motion:no-preference){
@@ -192,6 +187,8 @@ body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:
 .ftable th[aria-sort] button,.ftable th[aria-sort] button .arr{color:var(--ink)}
 .ftable tbody tr{transition:background-color .15s}
 .ftable tbody tr:hover{background:var(--tile)}
+.tname .icon{padding:2px;object-fit:contain;object-position:center}
+.ftable:not(.memory-table) .tname .icon{border-radius:4px}
 .tname a{font-weight:700;letter-spacing:-.02em}
 .tnum .bar{height:6px}
 .tnum .bar::before{background:color-mix(in srgb,var(--s,var(--ink)) 14%,var(--bar-track))}
@@ -224,7 +221,7 @@ body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:
   .kit-head h2{font-size:38px}
 }
 .skill{background:var(--surf);border:0;border-radius:32px;box-shadow:var(--shadow-m)}
-.skill-icon{border:0;border-radius:16px;background:color-mix(in srgb,var(--k,#888) 12%,var(--tile))}
+.skill-icon{border:0;border-radius:5px;background:color-mix(in srgb,var(--k,#888) 12%,var(--tile))}
 .skill-type{color:var(--k);font-weight:700}
 .skill :is(h3,h4){font-weight:800;letter-spacing:-.035em}
 .cost{border:0;background:var(--sel);border-radius:999px;padding:6px 14px}

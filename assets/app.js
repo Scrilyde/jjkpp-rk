@@ -49,12 +49,17 @@
     return animation ? ` data-card-animation="${esc(animation)}"` : '';
   }
 
+  function stillArtSource(record) {
+    const key = (record.d['clé_image'] || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9_-]+/gi, '-');
+    return key ? `assets/images/stills/${key}.webp` : '';
+  }
+
   function stillArtAttrs(record) {
     const icon = /\.(?:jpe?g|png)(?:[/?#]|$)/i.test(record.icon) ? record.icon : '';
-    const key = (record.d['clé_image'] || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9_-]+/gi, '-');
-    if (!key) return icon ? `src="${esc(icon)}"` : '';
+    const source = stillArtSource(record);
+    if (!source) return icon ? `src="${esc(icon)}"` : '';
     const fallback = icon ? ` data-original-src="${esc(icon)}"` : '';
-    return `src="assets/images/stills/${key}.webp"${fallback}`;
+    return `src="${esc(source)}"${fallback}`;
   }
 
   // Le navigateur choisit une seule variante selon la place et la densité de l’écran.
@@ -72,11 +77,25 @@
 
   const cardLoading = index => index === 0 ? 'loading="eager" fetchpriority="high"' : index < 3 ? 'loading="eager"' : 'loading="lazy"';
 
-  function ficheIconAttrs(record) {
+  function portraitSource(record) {
     const file = record.d['icône_jjkppdb'];
-    if (!file) return imageAttrs(record.icon, 192);
+    return file ? `https://cdn.jjkppdb.com/character_icons/${encodeURIComponent(file)}` : '';
+  }
+
+  function ficheIconAttrs(record) {
+    const source = portraitSource(record);
+    if (!source) return imageAttrs(record.icon, 192);
     const fallback = record.icon ? ` data-original-src="${esc(record.icon)}"` : '';
-    return `src="https://cdn.jjkppdb.com/character_icons/${encodeURIComponent(file)}"${fallback}`;
+    return `src="${esc(source)}"${fallback}`;
+  }
+
+  function tableIconHTML(record) {
+    const icon = portraitSource(record) || record.icon;
+    const still = stillArtSource(record);
+    const fallback = icon && still && icon !== still ? ` data-original-src="${esc(still)}"` : '';
+    const source = icon || still;
+    if (!source) return '';
+    return `<img class="icon" referrerpolicy="no-referrer" src="${esc(source)}"${fallback} alt="" loading="lazy" decoding="async" width="40" height="40">`;
   }
 
   function cardArtHTML(r, index) {
@@ -300,7 +319,7 @@
   }
   function memoryTableHTML(list) {
     const th = (k,v) => `<th scope="col"${state.tri === k ? ` aria-sort="${state.ordre === 'asc' ? 'ascending':'descending'}"` : ''}><button type="button" data-sort="${k}">${v}${state.tri === k ? (state.ordre === 'asc' ? ' ↑':' ↓') : ' ↕'}</button></th>`;
-    return `<div class="table-wrap"><div class="tpanel"><table class="ftable memory-table"><caption class="visually-hidden">Souvenirs, cliquez un en-tête pour trier</caption><thead><tr>${th('personnage','Souvenir')}${th('rarete','Rareté')}${th('pv','PV')}${th('tai','Taijutsu')}${th('juj','Jujutsu')}</tr></thead><tbody>${list.map(r => `<tr data-href="${ficheHref(r)}"><td><div class="tname"><img class="icon" referrerpolicy="no-referrer" ${imageAttrs(r.icon || r.art, 80)} alt="" loading="lazy" width="40" height="40"><a href="${ficheHref(r)}">${esc(r.name)}</a></div></td><td>${esc(r.rar)}</td>${['pv','tai','juj'].map(k => `<td class="tnum">${bonusHTML(r.d.bonus[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+    return `<div class="table-wrap"><div class="tpanel"><table class="ftable memory-table"><caption class="visually-hidden">Souvenirs, cliquez un en-tête pour trier</caption><thead><tr>${th('personnage','Souvenir')}${th('rarete','Rareté')}${th('pv','PV')}${th('tai','Taijutsu')}${th('juj','Jujutsu')}</tr></thead><tbody>${list.map(r => `<tr data-href="${ficheHref(r)}"><td><div class="tname">${tableIconHTML(r)}<a href="${ficheHref(r)}">${esc(r.name)}</a></div></td><td>${esc(r.rar)}</td>${['pv','tai','juj'].map(k => `<td class="tnum">${bonusHTML(r.d.bonus[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
   }
   function renderMemory(r) {
     const {prev,next} = neighbours(r);
@@ -342,7 +361,7 @@ ${r.rn ? '<span class="stamp-rn" title="Rayon Noir"><span>黒</span><span>閃</s
     const num = (v, max, strong, k) => `<td class="tnum" data-s="${k}"><div class="v${strong ? '' : ' weak'}">${nf(v)}</div><div class="bar"><i${strong ? '' : ' class="weak"'} style="width:${pct(v, max)}"></i></div></td>`;
     const rows = list.map(r => {
       const td = (r.tai || 0) >= (r.juj || 0);
-      return `<tr data-href="${ficheHref(r)}" data-el="${esc(r.el)}"><td><div class="tname"><img class="icon" ${imageAttrs(r.icon, 80)} alt="" loading="lazy" decoding="async" width="40" height="40"><div class="tname-id"><div class="tname-row"><a href="${ficheHref(r)}" title="(${esc(r.epi)})">${esc(r.name)}</a>${r.rn ? '<span class="stamp-rn row" role="img" aria-label="Rayon Noir" title="Rayon Noir"><span>黒</span><span>閃</span></span>' : ''}</div><div class="epi">(${esc(r.epi)})</div></div></div></td>
+      return `<tr data-href="${ficheHref(r)}" data-el="${esc(r.el)}"><td><div class="tname">${tableIconHTML(r)}<div class="tname-id"><div class="tname-row"><a href="${ficheHref(r)}" title="(${esc(r.epi)})">${esc(r.name)}</a>${r.rn ? '<span class="stamp-rn row" role="img" aria-label="Rayon Noir" title="Rayon Noir"><span>黒</span><span>閃</span></span>' : ''}</div><div class="epi">(${esc(r.epi)})</div></div></div></td>
 <td class="sec"><div class="fade"><span class="c-el"><span class="tdot" aria-hidden="true"></span>${esc(r.el)}</span><span class="c-rar">${esc(r.rar)}</span><span class="c-role">${esc(r.role || '—')}</span><span class="c-spe">${esc(r.spe || '—')}</span></div></td>
 ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST, !td, 'juj')}</tr>`;
     }).join('');

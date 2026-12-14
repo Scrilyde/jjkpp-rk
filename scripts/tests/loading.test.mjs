@@ -29,7 +29,7 @@ function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout 
     renderList = () => renders.push(state.collection);
     updateList = () => renders.push(state.collection);
     renderFiche = route => renders.push(route.id);
-    globalThis.api = { loadCollection, onRoute, records: () => DATA, visibleOrder, imageAttrs, cardHTML, renderMemory, ficheKit, ficheIconAttrs, transitionContent, state, commitList, bonusHTML };
+    globalThis.api = { loadCollection, onRoute, records: () => DATA, visibleOrder, imageAttrs, cardHTML, tableHTML, renderMemory, ficheKit, ficheIconAttrs, transitionContent, state, commitList, bonusHTML };
   })();`), context);
   return context;
 }
@@ -60,6 +60,33 @@ test('les portraits des fiches utilisent JJKPPDB sans remplacer les icônes d’
   }
   const icon = 'assets/images/YellowSSRYujiMegumiIcon1.png';
   assert.equal(b.api.ficheIconAttrs({ d: {}, icon }), `src="${icon}"`);
+});
+
+test('les tableaux affichent les vignettes et se replient sur un aperçu local si le chargement échoue', async () => {
+  const context = browser(response);
+  for (const collection of ['personnages', 'souvenirs']) {
+    context.location.hash = `#/?collection=${collection}&vue=tableau`;
+    await context.api.onRoute();
+    const records = context.api.visibleOrder();
+    const html = context.api.tableHTML(records);
+    const images = Array.from(html.matchAll(/<img class="icon" referrerpolicy="no-referrer" src="([^"]+)" data-original-src="([^"]+)"/g));
+    assert.equal(images.length, records.length, collection);
+    assert.ok(records.length > 0, collection);
+    for (const [index, [, source, fallback]] of images.entries()) {
+      const record = records[index];
+      const expected = record.memory ? record.icon : `https://cdn.jjkppdb.com/character_icons/${record.d['icône_jjkppdb']}`;
+      assert.equal(source, expected.replaceAll('&', '&amp;'), record.id);
+      assert.ok(fs.existsSync(new URL(`../../${fallback}`, import.meta.url)), record.id);
+
+      const image = new context.HTMLImageElement();
+      image.dataset = { originalSrc: fallback };
+      image.getAttribute = () => source;
+      image.removeAttribute = () => {};
+      context.listeners.error({ target: image });
+      assert.equal(image.src, fallback, record.id);
+      assert.equal(image.dataset.originalSrc, undefined, record.id);
+    }
+  }
 });
 
 test('la première liste charge uniquement les personnages et partage les requêtes suivantes', async () => {
@@ -198,7 +225,7 @@ test('Dominion of Space ouvre la nouvelle fiche Gojo avec ses visuels et ses niv
   assert.match(gojo.art, /^https:\/\/static\.wikia\.nocookie\.net\/jjk-phantom-parade\/images\/[\w/]+\/RedSSRGojoArt2\.gif\//);
   assert.ok(card.includes(`data-card-animation="${gojo.art}"`));
   assert.ok(card.includes('src="assets/images/stills/RedSSRGojoArt2.webp"'));
-  assert.ok(fs.existsSync(new URL('../../' + gojo.icon, import.meta.url)));
+  assert.match(b.api.ficheIconAttrs(gojo), /^src="https:\/\/cdn\.jjkppdb\.com\/character_icons\/RedSSRGojoIcon2\.png"/);
   assert.match(b.api.ficheKit(gojo, '').kit, /443 %/);
   assert.match(b.api.ficheKit(gojo, 'niv=10').kit, /750 %/);
 });
