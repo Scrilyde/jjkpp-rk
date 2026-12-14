@@ -313,6 +313,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 .kit-head h2{margin:0;color:var(--el-tx);font-weight:700;font-size:20px;line-height:1.1;letter-spacing:-.015em}
 .kit-toggles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
 .kit-toggles.one{grid-template-columns:minmax(0,1fr)}
+.kit-toggles:has(.ver.v3,.ver.v4){grid-template-columns:minmax(0,1fr)}
 .kit-toggles .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
 .kit-toggles .seg.ver.v2{grid-template-columns:.8fr 1.2fr;grid-auto-columns:unset}
 .kit-toggles .seg>button{height:38px;padding:0 8px;font-size:13.5px}

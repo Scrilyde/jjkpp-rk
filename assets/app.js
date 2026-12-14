@@ -523,35 +523,48 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
     return m ? m[1] : null;
   }
 
+  const KIT_VERSIONS = { v1: 'modifiee', v2: 'modifiee2', sp: 'sp' };
+
   function skillsOf(d) {
     const s = d['statistiques'] || {};
+    const awakening = d['éveil_sp'] || {};
     const mk = (type, short, b, cost, unit, opts = {}) => {
       const t = p => ({ 1: b[p + 'effet'] || '', 10: b[p + 'effet_niv10'] || '' });
       const modCost = p => b[p + 'coût_énergie'] ?? costIn(b[p + 'effet'] || b[p + 'effet_niv10']);
+      const sp = awakening[opts.key || opts.kind] || {};
       return {
         type, short, unit, kind: opts.kind || '', noLevels: !!opts.noLevels, name: b['nom'] || '', cost: cost ?? null,
-        icons: { base: skillIconUrl(b), v1: skillIconUrl(b, 'modifié_'), v2: skillIconUrl(b, 'modifié2_') },
+        icons: { base: skillIconUrl(b), v1: skillIconUrl(b, 'modifié_'), v2: skillIconUrl(b, 'modifié2_'), sp: skillIconUrl(sp) },
         cooldown: b.recharge, tandemGain: b.gain_jauge_duo,
-        names: { v1: b['modifié_nom'], v2: b['modifié2_nom'] },
-        text: { base: t(''), v1: t('modifié_'), v2: t('modifié2_') },
-        costs: { v1: opts.fixedCost ? cost : modCost('modifié_') ?? cost ?? null, v2: opts.fixedCost ? cost : modCost('modifié2_') ?? cost ?? null },
+        names: { v1: b['modifié_nom'], v2: b['modifié2_nom'], sp: sp.nom },
+        text: { base: t(''), v1: t('modifié_'), v2: t('modifié2_'), sp: { 1: sp.effet, 10: sp.effet_niv10 } },
+        costs: { v1: opts.fixedCost ? cost : modCost('modifié_') ?? cost ?? null, v2: opts.fixedCost ? cost : modCost('modifié2_') ?? cost ?? null, sp: sp['coût_énergie'] ?? cost ?? null },
+        unlock: sp.déblocage, spOnly: sp.exclusif,
       };
     };
     const an = d['attaque_normale'] || {}, ul = d['ultime'] || {}, co = d['ultime_coopérative'] || {};
     // L'attaque normale est affichée comme « Compétence 1 » ; les compétences suivantes sont décalées d'un rang.
     const out = [mk('Compétence 1', 'C1', an, null, 'EO', { kind: 'c1' })];
-    (d['compétences'] || []).forEach((c, i) => { const n = (c['indice'] ?? i + 1) + 1; out.push(mk('Compétence ' + n, 'C' + n, c, c['coût_énergie'], 'EO', { kind: 'c' + Math.min(n, 3) })); });
+    (d['compétences'] || []).forEach((c, i) => { const n = (c['indice'] ?? i + 1) + 1; out.push(mk('Compétence ' + n, 'C' + n, c, c['coût_énergie'], 'EO', { kind: 'c' + Math.min(n, 3), key: 'c' + n })); });
     out.push(mk('Ultime', 'Ult.', ul, s['jauge_spéciale'], 'Jauge', { fixedCost: true, kind: 'ult' }));
     (d['compétences_tandem'] || []).forEach((skill, index) => {
       const number = index + 1;
       out.push(mk('Tandem ' + number, 'T' + number, skill, skill['coût_énergie'], 'EO', { kind: 'tandem' }));
     });
-    (d['compétences_auto'] || []).forEach((c, i) => { const n = c['indice'] ?? i + 1; out.push(mk('Compétence auto ' + n, 'Auto ' + n, c, null, '', { noLevels: true, kind: 'auto' })); });
+    const passives = (d['compétences_auto'] || []).map((c, i) => [c['indice'] ?? i + 1, c]);
+    const autoIndices = new Set(passives.map(([n]) => n));
+    for (const key of Object.keys(awakening)) {
+      if (!/^auto\d+$/.test(key)) continue;
+      const n = Number(key.slice(4));
+      if (!autoIndices.has(n)) passives.push([n, {}]);
+    }
+    passives.forEach(([n, c]) => out.push(mk('Compétence auto ' + n, 'Auto ' + n, c, null, '', { noLevels: true, kind: 'auto', key: 'auto' + n })));
     if (co['effet']) out.push(mk('Ultime coopérative', 'Coop.', { effet: co['effet'] }, null, '', { noLevels: true, kind: 'coop' }));
     if (co['effet_renforcé']) out.push(mk('Ultime coopérative renforcée', 'Coop.+', { effet: co['effet_renforcé'] }, null, '', { noLevels: true, kind: 'coop' }));
     return out;
   }
   const hasVer = (sk, v) => !!(sk.text[v] && (sk.text[v][1] || sk.text[v][10]));
+  const kitVersions = skills => Object.keys(KIT_VERSIONS).filter(v => skills.some(sk => hasVer(sk, v)));
 
   function parseLines(txt) {
     const out = []; let gap = false;
@@ -579,11 +592,10 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
     return (+m[1] === 1 ? '1er' : String(+m[1])) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[3];
   }
 
-  function kitHTML(r, skills, lvl, ver, labels) {
-    const versions = ['v1', 'v2'].filter(v => skills.some(sk => hasVer(sk, v)));
+  function kitHTML(r, skills, lvl, ver, labels, versions) {
     const phrase = v => labels[v].phrase || (labels[v].generic ? 'en version ' + labels[v].text.toLowerCase() : 'sous « ' + labels[v].text + ' »');
     let nEN = 0;
-    const sections = skills.map((sk, i) => {
+    const sections = skills.map(sk => {
       const useVer = ver !== 'base' && hasVer(sk, ver);
       const tv = sk.text[useVer ? ver : 'base'];
       const text = sk.noLevels ? tv[1] || tv[10] : lvl === 10 ? tv[10] || tv[1] : tv[1];
@@ -591,6 +603,7 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
       const lines = parseLines(text);
       nEN += lines.filter(l => l.en).length;
       const name = useVer ? sk.names[ver] || sk.name : sk.name;
+      const unlock = useVer && ver === 'sp' && sk.unlock ? `<p class="sort-hint">Déblocage : ${esc(sk.unlock)}</p>` : '';
       const cost = useVer ? sk.costs[ver] : sk.cost;
       const own = versions.filter(v => hasVer(sk, v));
       let mod = '';
@@ -608,9 +621,9 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
       const title = `<div>${typeLabel}<${heading}>${esc(name || sk.type)}</${heading}>${details}</div>`;
       sk.tocCost = cost != null ? nf(cost) + ' ' + sk.unit : '';
       sk.tocName = name || sk.type;
-      return `<section class="skill" id="sk-${i}" data-kind="${sk.kind}" aria-label="${esc(sk.type)}${name ? ' : ' + esc(name) : ''}">
+      return `<section class="skill" id="${sk.id}" data-kind="${sk.kind}" aria-label="${esc(sk.type)}${name ? ' : ' + esc(name) : ''}">
 <div class="skill-meta">${typeLabel}${costBox}${mod}</div>
-<div class="skill-main"><div class="skill-top"><div class="skill-heading">${icon}${title}</div>${costBox}</div>${mod}
+<div class="skill-main"><div class="skill-top"><div class="skill-heading">${icon}${title}</div>${costBox}</div>${mod}${unlock}
 <div class="lines">${missing ? '<p class="missing">Donnée niv. 1 absente de la source ; aucune valeur inventée.</p>' : lines.length ? lines.map(lineHTML).join('') : '<p class="missing">Aucune description disponible.</p>'}</div></div></section>`;
     });
     const firstTandem = skills.findIndex(sk => sk.kind === 'tandem');
@@ -642,11 +655,14 @@ ${notes.length ? `<div class="kit-notes">${notes.join('')}</div>` : ''}</div>${n
   function ficheKit(r, qs) {
     const p = new URLSearchParams(qs);
     const lvl = p.get('niv') === '10' ? 10 : 1;
-    const skills = skillsOf(r.d);
-    const versions = ['v1', 'v2'].filter(v => skills.some(sk => hasVer(sk, v)));
-    const verParam = { modifiee: 'v1', modifiee2: 'v2' }[p.get('version')];
-    const ver = versions.includes(verParam) ? verParam : 'base';
-    const labels = {};
+    const allSkills = skillsOf(r.d);
+    const versions = kitVersions(allSkills);
+    const requestedVersion = p.get('version');
+    const legacySP = requestedVersion === 'sp' && r.d.libellé_version_modifiée === 'Éveil SP';
+    const ver = versions.find(v => KIT_VERSIONS[v] === requestedVersion || (legacySP && v === 'v1')) || 'base';
+    allSkills.forEach((sk, i) => { sk.id = `sk-${i}`; });
+    const skills = allSkills.filter(sk => ver === 'sp' || !sk.spOnly);
+    const labels = { sp: { text: 'Éveil SP', phrase: 'avec l’éveil SP' } };
     for (const [v, fallback] of [['v1', 'Modifiée'], ['v2', 'Modifiée 2']]) {
       const custom = v === 'v1' && r.d['libellé_version_modifiée'];
       const sk = skills.find(x => hasVer(x, v));
@@ -654,8 +670,8 @@ ${notes.length ? `<div class="kit-notes">${notes.join('')}</div>` : ''}</div>${n
       labels[v] = custom ? { text: custom, phrase: `avec « ${custom} »` }
         : nm ? { text: nm, generic: false } : { text: fallback, generic: true };
     }
-    const kit = kitHTML(r, skills, lvl, ver, labels);
-    const toc = `<h2>Sommaire du kit</h2>${skills.map((sk, i) => `<button type="button" data-goto="sk-${i}" data-kind="${sk.kind}"><span class="sh">${esc(sk.short)}</span><span>${esc(sk.tocName)}</span><span class="tc">${esc(sk.tocCost)}</span></button>`).join('')}`;
+    const kit = kitHTML(r, skills, lvl, ver, labels, versions);
+    const toc = `<h2>Sommaire du kit</h2>${skills.map(sk => `<button type="button" data-goto="${sk.id}" data-kind="${sk.kind}"><span class="sh">${esc(sk.short)}</span><span>${esc(sk.tocName)}</span><span class="tc">${esc(sk.tocCost)}</span></button>`).join('')}`;
     return { lvl, kit, toc };
   }
 
@@ -844,7 +860,7 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
     if (t.hasAttribute('data-back') && cameFromList) { e.preventDefault(); return history.back(); }
     if (t.hasAttribute('data-nav')) { e.preventDefault(); return location.replace(t.getAttribute('href')); }
     if (t.dataset.lvl) return setFicheParam('niv', t.dataset.lvl === '10' ? '10' : null, { name: 'data-lvl', value: t.dataset.lvl });
-    if (t.dataset.ver) return setFicheParam('version', { v1: 'modifiee', v2: 'modifiee2' }[t.dataset.ver] || null, { name: 'data-ver', value: t.dataset.ver });
+    if (t.dataset.ver) return setFicheParam('version', KIT_VERSIONS[t.dataset.ver] || null, { name: 'data-ver', value: t.dataset.ver });
     if (t.dataset.goto) {
       selectKitSkill(t)?.scrollIntoView({ behavior: REDUCED_MOTION.matches ? 'instant' : 'smooth', block: 'start' });
       return;
