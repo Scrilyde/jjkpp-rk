@@ -51,6 +51,11 @@
 :root[data-theme="dark"] [data-el="Bleu"]{--el-tx:#7aa3ff}:root[data-theme="dark"] [data-el="Rouge"]{--el-tx:#ff7a70}
 body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:-.006em;
   background:radial-gradient(1100px 520px at 12% -8%,var(--glow),transparent 70%),var(--bg);background-attachment:fixed}
+@media(min-width:960px){
+  body{background:var(--bg);isolation:isolate}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:364px;z-index:-1;pointer-events:none;
+    background:radial-gradient(1100px 520px at 12% -8vh,var(--glow),transparent 70%)}
+}
 .num,.stat .v,.card-foot .num,.tnum .v,.cost .num,.bonus-value,.sgrid .v,.toc .tc{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
 /* ---- En-tête : marque noire + pile d'éléments façon « avatars » ---- */
@@ -178,7 +183,7 @@ body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:
     box-shadow:0 2px 4px rgba(16,17,24,.06),0 34px 60px -20px rgba(0,0,0,.55);
   }
   .cards .card.illustrated:hover:active{translate:0 -1px;transform:perspective(800px) scale(.99);transition-duration:.15s}
-  .cards:has(.card:hover) .card:not(:hover){opacity:.62;transform:scale(.985)}
+  .cards:has(.card:hover) > .card:not(:hover):is([data-flow-near],.cards:not([data-flow-windowed]) > .card){opacity:.62;transform:scale(.985)}
 }
 @media(hover:none), (pointer:coarse){
   .cards .card.illustrated:hover{transform:none}
