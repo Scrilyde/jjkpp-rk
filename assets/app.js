@@ -15,6 +15,7 @@
   // Ligne restée en anglais (même repérage que l'ancienne page).
   const EN = /\b(the|to|of|and|when|with|enemy|enemies|applies|deals|increases|decreases|recovers|damage|turns?|while|after|self|state|status)\b/i;
   const DESKTOP = window.matchMedia('(min-width: 960px)');
+  const MEMORY_PAGE_SIZE = 24;
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
   const STILL_CARDS = window.matchMedia([
     '(prefers-reduced-motion: reduce)',
@@ -23,6 +24,7 @@
     '(min-width: 1280px) and (min-height: 700px) and (min-resolution: 2dppx)',
   ].join(', '));
   const LIST_TITLE = document.title;
+  const watchMedia = (query, handler) => query.addEventListener ? query.addEventListener('change', handler) : query.addListener(handler);
 
   const view = document.getElementById('view');
   const live = document.getElementById('live');
@@ -141,7 +143,7 @@
   }
 
   let DATA = [], BY_ID = new Map(), CATEGORIES = [], maxPV = 1, maxST = 1;
-  const state = { collection: 'personnages', q: '', 'élément': [], 'rareté': [], 'catégorie': [], 'spécialité': [], vue: 'cartes', tri: '', ordre: 'desc' };
+  const state = { collection: 'personnages', q: '', 'élément': [], 'rareté': [], 'catégorie': [], 'spécialité': [], vue: 'cartes', tri: '', ordre: 'desc', page: 1 };
   let current = null, listScroll = 0, cameFromList = false, lastListHash = '#/', sheetOpen = false, lastFocus = null;
 
   /* ---------------- Données ---------------- */
@@ -181,7 +183,7 @@
   function bonusHTML(v) {
     const text = String(v || '—').replace(/^(?:HP|PV|Taijutsu|Jujutsu)\s*:\s*/i, '').replace(/\s*\((?:Level|Lvl?\.?|Niv\.?)\s*(\d+)\)/gi, ' (Niv. $1)');
     const m = /\s*(\(Niv\. \d+\))/.exec(text);
-    return `<span class="bonus-value">${esc(text.replace(/\s*\(Niv\. \d+\)/, '').replaceAll('.', ','))}<small class="bonus-level">${m ? esc(m[1]) : '&nbsp;'}</small></span>`;
+    return `<span class="bonus-value">${esc(text.replace(/\s*\(Niv\. \d+\)/, '').replace(/\./g, ','))}<small class="bonus-level">${m ? esc(m[1]) : '&nbsp;'}</small></span>`;
   }
   const dateKey = r => { const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(r.d.date_de_sortie || ''); return m ? Number(m[3]+m[2]+m[1]) : 0; };
   const has = (r, g, v) => (g === 'élément' ? r.el === v : g === 'rareté' ? r.rar === v : g === 'spécialité' ? r.spe === v : r.cats.includes(v));
@@ -211,6 +213,14 @@
   const tableMode = () => state.vue === 'tableau';
   const visibleOrder = () => sorted(filtered());
 
+  function listPage(records) {
+    if (!isMemory() || DESKTOP.matches) return { records, page: 1, total: 1 };
+    const total = Math.max(1, Math.ceil(records.length / MEMORY_PAGE_SIZE));
+    const page = Math.min(state.page, total);
+    const start = (page - 1) * MEMORY_PAGE_SIZE;
+    return { records: records.slice(start, start + MEMORY_PAGE_SIZE), page, total };
+  }
+
   /* ---------------- URL ---------------- */
 
   function listHash() {
@@ -220,6 +230,7 @@
     for (const g of GROUPS) if (state[g].length) p.set(PARAM[g], state[g].join(','));
     if (state.vue === 'tableau') p.set('vue', 'tableau');
     if (state.tri) p.set('tri', state.tri + '-' + state.ordre);
+    if (isMemory() && state.page > 1) p.set('page', state.page);
     const s = p.toString();
     return '#/' + (s ? '?' + s : '');
   }
@@ -233,6 +244,8 @@
     const t = /^(personnage|rarete|pv|tai|juj)-(asc|desc)$/.exec(p.get('tri') || '');
     state.tri = t ? t[1] : '';
     state.ordre = t ? t[2] : 'desc';
+    const page = Number(p.get('page'));
+    state.page = isMemory() && Number.isSafeInteger(page) && page > 0 ? page : 1;
   }
   function parseRoute() {
     const h = location.hash || '#/';
@@ -252,7 +265,7 @@
   function transitionContent(update, valid = () => true, animate = true) {
     stopContentAnimation();
     if (!valid()) return;
-    const motion = animate && !STILL_CARDS.matches && !!view.animate;
+    const motion = animate && DESKTOP.matches && !STILL_CARDS.matches && !!view.animate;
     const before = motion ? view.querySelector('.results-body') : null;
     const previous = before ? [...before.childNodes] : [];
     update(); // L’état est appliqué sans attendre une animation.
@@ -291,7 +304,8 @@
       if (b.getAttribute('aria-pressed') !== pressed) b.setAttribute('aria-pressed', pressed);
     });
   }
-  function commitList(animate = false) {
+  function commitList(animate = false, page = 1) {
+    state.page = page;
     lastListHash = listHash();
     history.replaceState(null, '', lastListHash);
     syncListControls();
@@ -305,6 +319,9 @@
 
   /* ---------------- Liste ---------------- */
 
+  function paginationHTML(page, total) {
+    return `<nav class="memory-pages" aria-label="Pages des souvenirs"><button type="button" data-list-page="${page - 1}"${page === 1 ? ' disabled' : ''}>‹ Précédente</button><span tabindex="-1">Page ${page} sur ${total}</span><button type="button" data-list-page="${page + 1}"${page === total ? ' disabled' : ''}>Suivante ›</button></nav>`;
+  }
 
   function memorySortHTML() {
     return `<div class="fgroup" role="group" aria-label="Spécialité"><div class="fgroup-head"><span>Spécialité</span></div><div class="opt-grid">${[['pv','PV'],['tai','Taijutsu'],['juj','Jujutsu']].map(([k,v]) => `<button type="button" data-memory-sort="${k}" aria-pressed="${state.tri === k}">${v}</button>`).join('')}</div><span class="sort-hint">Du pourcentage le plus élevé au plus faible</span></div>`;
@@ -461,14 +478,20 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
     syncListControls();
     view.querySelectorAll('[data-memory-sort]').forEach(b => b.setAttribute('aria-pressed', String(state.tri === b.dataset.memorySort)));
     const body = view.querySelector('.results-body');
-    const panelKey = !state.q.trim() && !act.length && !state.tri ? state.collection + '/' + state.vue : null;
+    const paged = listPage(res);
+    const pager = paged.total > 1 ? paginationHTML(paged.page, paged.total) : '';
+    const panelKey = (DESKTOP.matches || !isMemory()) && !state.q.trim() && !act.length && !state.tri ? state.collection + '/' + state.vue : null;
     const cached = panelKey && resultPanels.get(panelKey);
     if (!cached || body.firstElementChild !== cached) stopCardPreview();
     if (cached) {
-      if (body.firstElementChild !== cached) body.replaceChildren(cached);
+      if (body.firstElementChild !== cached) {
+        body.textContent = '';
+        body.appendChild(cached);
+      }
     }
     else {
-      body.innerHTML = !n ? emptyHTML() : tableMode() ? tableHTML(res) : `<div class="cards">${res.map(cardHTML).join('')}</div>`;
+      const content = !n ? emptyHTML() : tableMode() ? tableHTML(paged.records) : `<div class="cards">${paged.records.map(cardHTML).join('')}</div>`;
+      body.innerHTML = pager + content + pager;
       if (panelKey && n) resultPanels.set(panelKey, body.firstElementChild);
     }
     live.textContent = fiches(n) + ' sur ' + collection().length;
@@ -763,6 +786,15 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
 
   /* ---------------- Routage ---------------- */
 
+  function showRouteStatus(route, target, failed = false) {
+    const results = current === 'list' && route.name === 'list' && view.querySelector('.results-body');
+    if (results) view.querySelectorAll('.count .n, .count .of, .chips').forEach(el => { el.textContent = ''; });
+    const title = target === 'souvenirs' ? 'souvenirs' : 'fiches';
+    (results || view).innerHTML = failed
+      ? `<p class="noscript" role="alert">Impossible de charger les ${title}. <button type="button" class="link-reset" data-retry>Réessayer</button></p>`
+      : `<p class="noscript" role="status">Chargement des ${title}…</p>`;
+  }
+
   async function onRoute() {
     stopCardPreview();
     clearTimeout(searchTimer);
@@ -772,13 +804,13 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
       ? (r.id.startsWith('souvenir-') ? 'souvenirs' : 'personnages')
       : (new URLSearchParams(r.qs).get('collection') === 'souvenirs' ? 'souvenirs' : 'personnages');
     view.setAttribute('aria-busy', 'true');
-    if (!collectionRequests.has(target) && !(current === 'list' && r.name === 'list')) view.innerHTML = '<p class="noscript" role="status">Chargement des fiches…</p>';
+    if (!collectionRequests.has(target)) showRouteStatus(r, target);
     try {
       await loadCollection(target);
     } catch (error) {
       if (version !== routeVersion) return;
       view.removeAttribute('aria-busy');
-      view.innerHTML = '<p class="noscript" role="alert">Impossible de charger les fiches. <button type="button" data-retry>Réessayer</button></p>';
+      showRouteStatus(r, target, true);
       return;
     }
     if (version !== routeVersion) return;
@@ -814,7 +846,7 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
   document.addEventListener('pointercancel', stopCardPreview);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopCardPreview(); });
   window.addEventListener('blur', stopCardPreview);
-  REDUCED_MOTION.addEventListener('change', stopCardPreview);
+  watchMedia(REDUCED_MOTION, stopCardPreview);
 
   document.addEventListener('error', e => {
     const img = e.target;
@@ -832,12 +864,19 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
 
   document.addEventListener('click', e => {
     if (e.target.closest('[data-retry]')) return onRoute();
-    const t = e.target.closest('button[data-collection],[data-memory-sort],[data-g],[data-remove],[data-reset],[data-open-filters],[data-close-filters],[data-view],[data-sort],[data-back],[data-nav],[data-lvl],[data-ver],[data-goto],tr[data-href]');
+    const t = e.target.closest('button[data-collection],[data-list-page],[data-memory-sort],[data-g],[data-remove],[data-reset],[data-open-filters],[data-close-filters],[data-view],[data-sort],[data-back],[data-nav],[data-lvl],[data-ver],[data-goto],tr[data-href]');
     if (!t) return;
     if (t.dataset.collection) {
       if (t.dataset.collection === state.collection) return;
       state.collection = t.dataset.collection; state.q = ''; state.tri = ''; state.ordre = 'desc'; GROUPS.forEach(g => { state[g] = []; });
       return commitList(true);
+    }
+    if (t.dataset.listPage) {
+      if (t.disabled) return;
+      commitList(false, Number(t.dataset.listPage));
+      view.querySelector('.memory-pages span')?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      return;
     }
     if (t.dataset.memorySort) { state.tri = t.dataset.memorySort; state.ordre = 'desc'; return commitList(); }
     if (t.dataset.g) {
@@ -917,11 +956,15 @@ ${r.rn ? '<span class="stamp-rn" role="img" aria-label="Rayon Noir" title="Rayon
   window.addEventListener('resize', placeAllSegs);
   if (document.fonts) document.fonts.ready.then(placeAllSegs);
 
-  DESKTOP.addEventListener('change', () => {
+  watchMedia(DESKTOP, () => {
     closeSheet();
+    if (!DESKTOP.matches) {
+      resultPanels.delete('souvenirs/cartes');
+      resultPanels.delete('souvenirs/tableau');
+    }
     if (current === 'list') updateList();
   });
-  STILL_CARDS.addEventListener('change', stopContentAnimation);
+  watchMedia(STILL_CARDS, stopContentAnimation);
   window.addEventListener('hashchange', onRoute);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   placeAllSegs();

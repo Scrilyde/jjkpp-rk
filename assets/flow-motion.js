@@ -31,5 +31,6 @@
   });
   view.addEventListener('pointercancel', resetTilt);
   window.addEventListener('blur', resetTilt);
-  motion.addEventListener('change', resetTilt);
+  if (motion.addEventListener) motion.addEventListener('change', resetTilt);
+  else motion.addListener(resetTilt);
 })();
