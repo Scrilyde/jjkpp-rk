@@ -7,12 +7,13 @@ const source = fs.readFileSync(new URL('../../assets/app.js', import.meta.url), 
 const characters = JSON.parse(fs.readFileSync(new URL('../../data/characters.json', import.meta.url)));
 const memories = JSON.parse(fs.readFileSync(new URL('../../data/souvenirs.json', import.meta.url)));
 
-function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout }) {
-  const view = { setAttribute() {}, removeAttribute() {}, innerHTML: '', dataset: { collection: 'personnages' }, querySelectorAll: () => [] };
+function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout }, desktop = false) {
+  const results = { innerHTML: '' };
+  const view = { setAttribute() {}, removeAttribute() {}, innerHTML: '', dataset: { collection: 'personnages' }, querySelectorAll: () => [], querySelector: selector => selector === '.results-body' ? results : null };
   const location = { hash: '#/' };
   const listeners = {};
   const context = vm.createContext({
-    listeners, HTMLImageElement: class {},
+    listeners, results, HTMLImageElement: class {},
     fetch, URLSearchParams, ...timers,
     location, history: { replaceState(_state, _title, hash) { location.hash = hash; } },
     document: {
@@ -20,7 +21,7 @@ function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout 
       getElementById: () => view, querySelectorAll: () => [], querySelector: () => null,
       documentElement: { getAttribute: () => 'dark' }, addEventListener(type, handler) { listeners[type] = handler; },
     },
-    window: { matchMedia: query => ({ matches: stillCards && query.includes('prefers-reduced-motion'), addEventListener() {} }), addEventListener() {}, scrollTo() {} },
+    window: { matchMedia: query => ({ matches: desktop && query === '(min-width: 960px)' || stillCards && query.includes('prefers-reduced-motion'), addEventListener() {} }), addEventListener() {}, scrollTo() {} },
     MutationObserver: class { observe() {} },
     requestAnimationFrame: fn => fn(),
   });
@@ -29,7 +30,7 @@ function browser(fetch, stillCards = false, timers = { setTimeout, clearTimeout 
     renderList = () => renders.push(state.collection);
     updateList = () => renders.push(state.collection);
     renderFiche = route => renders.push(route.id);
-    globalThis.api = { loadCollection, onRoute, records: () => DATA, visibleOrder, imageAttrs, cardHTML, tableHTML, renderMemory, ficheKit, ficheIconAttrs, transitionContent, state, commitList, bonusHTML };
+    globalThis.api = { loadCollection, onRoute, records: () => DATA, visibleOrder, listPage, imageAttrs, cardHTML, tableHTML, renderMemory, ficheKit, ficheIconAttrs, transitionContent, state, commitList, bonusHTML };
   })();`), context);
   return context;
 }
@@ -109,6 +110,34 @@ test('un lien direct vers un souvenir évite de télécharger les personnages', 
   assert.equal(b.renders[0], memories[0].id);
 });
 
+test('les souvenirs mobiles affichent au plus 24 résultats par page sans perdre de fiches', async () => {
+  const b = browser(response);
+  const base = '#/?collection=souvenirs';
+  b.location.hash = `${base}&page=2`;
+  await b.api.onRoute();
+  const ordered = b.api.visibleOrder();
+  const getPage = () => b.api.listPage(ordered);
+  assert.equal(getPage().page, 2);
+  assert.equal(getPage().records[0], ordered[24]);
+  const shown = [];
+  for (let page = 1; page <= getPage().total; page++) {
+    b.api.commitList(false, page);
+    const batch = getPage().records;
+    assert.ok(batch.length <= 24);
+    shown.push(...batch);
+  }
+  assert.deepEqual(shown, Array.from(ordered));
+  b.api.state.q = 'famille';
+  b.api.commitList();
+  assert.equal(b.api.state.page, 1);
+  assert.ok(!b.location.hash.includes('page='));
+
+  const desktop = browser(response, false, undefined, true);
+  desktop.location.hash = base;
+  await desktop.api.onRoute();
+  assert.equal(desktop.api.listPage(desktop.api.visibleOrder()).records.length, memories.length);
+});
+
 test('une requête échouée peut être relancée', async () => {
   let fail = true;
   const b = browser(url => fail && url.includes('characters') ? Promise.reject(new Error('offline')) : response(url));
@@ -116,6 +145,24 @@ test('une requête échouée peut être relancée', async () => {
   fail = false;
   await b.api.loadCollection('personnages');
   assert.equal(b.api.records().length, characters.length);
+});
+
+test('le chargement et la relance des souvenirs conservent les commandes de la liste', async () => {
+  let fail;
+  const b = browser(url => url.includes('souvenirs') && !fail
+    ? new Promise((resolve, reject) => { fail = reject; }) : response(url));
+  await b.api.onRoute();
+  const view = b.document.getElementById('view');
+  view.innerHTML = '<div>Commandes de la liste</div>';
+  b.api.state.collection = 'souvenirs';
+  const pending = b.api.commitList();
+  assert.match(b.results.innerHTML, /Chargement des souvenirs/);
+  fail(new Error('offline'));
+  await pending;
+  assert.match(b.results.innerHTML, /Impossible de charger les souvenirs.*data-retry/);
+  assert.equal(view.innerHTML, '<div>Commandes de la liste</div>');
+  await b.listeners.click({ target: { closest: selector => selector === '[data-retry]' } });
+  assert.deepEqual(Array.from(b.renders), ['personnages', 'souvenirs']);
 });
 
 test('une ancienne navigation ne remplace pas la collection demandée ensuite', async () => {

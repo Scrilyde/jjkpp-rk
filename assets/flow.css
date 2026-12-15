@@ -138,6 +138,13 @@ body{font-family:var(--sans);font-feature-settings:"cv11","ss03";letter-spacing:
 .card.illustrated .meta,.card.illustrated .name,.card.illustrated .epi{text-shadow:0 1px 10px rgba(5,7,12,.7)}
 /* panneau intérieur translucide pour les statistiques */
 .card .stats{background:rgba(8,10,16,.52);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:12px 14px;gap:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(max-width:959px){
+  .card.memory-card{content-visibility:visible}
+  .card.memory-card .stats{background:rgba(8,10,16,.82);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+.memory-pages{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 16px 12px;color:var(--mu);font-size:12px}
+.memory-pages button{min-height:44px;padding:0 8px;border:1px solid var(--ln2);border-radius:var(--pill);color:var(--ink);background:var(--sf)}
+.memory-pages button:disabled{opacity:.45}
 .card .stat .lab{font-weight:700}
 .card .stat .v{font-weight:650;color:#fff}
 .card .stat .v.weak{color:rgba(255,255,255,.62)}
