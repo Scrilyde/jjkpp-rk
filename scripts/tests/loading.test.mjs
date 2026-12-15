@@ -237,7 +237,10 @@ test('Dominion of Space ouvre la nouvelle fiche Gojo avec ses visuels et ses niv
   assert.match(awakened, /data-t="Éveil SP"/);
   assert.match(awakened, /RedSSRGojoUlt2SP\.png/);
   assert.match(awakened, /À partir de l’éveil 2.*220 points/);
-  assert.match(b.api.ficheKit(gojo, 'version=modifiee').kit, /Donnée niv\. 1 absente de la source/);
+  const { kit: defaultAwakened } = b.api.ficheKit(gojo, 'version=sp');
+  assert.match(defaultAwakened, /data-lvl="1" aria-pressed="true"/);
+  assert.match(defaultAwakened, /class="sort-hint">Niveau 10<\/p>/);
+  assert.match(defaultAwakened, /1 750\s%.*125\s%.*220 points/s);
 });
 
 test('la carte du Geto rouge anime son illustration au survol et sa fiche affiche son ultime SP', async () => {
@@ -260,8 +263,7 @@ test('la carte du Geto rouge anime son illustration au survol et sa fiche affich
     const { kit: renderedKit } = b.api.ficheKit(geto, query);
     const levelTen = query.includes('niv=10');
     const awakened = query.includes('version=modifiee');
-    const missing = awakened && !levelTen;
-    assert.equal((renderedKit.match(/à partir de 60 d’énergie occulte/g) || []).length, missing ? 2 : 3);
+    assert.equal((renderedKit.match(/à partir de 60 d’énergie occulte/g) || []).length, 3);
     assert.match(renderedKit, /à partir de 80 d’énergie occulte/);
     assert.match(renderedKit, /data-t="Éveil SP"/);
     assert.doesNotMatch(renderedKit, /data-t="[^"]*Tamamo-no-Mae/);
@@ -269,10 +271,13 @@ test('la carte du Geto rouge anime son illustration au survol et sa fiche affich
       assert.match(renderedKit, levelTen ? levelTenValue : levelOne, query);
       assert.doesNotMatch(renderedKit, levelTen ? levelOne : levelTenValue, query);
     }
-    if (missing) assert.match(renderedKit, /Donnée niv\. 1 absente de la source/);
-    else assert.match(renderedKit, levelTen ? /600\s%.*780\s%/s : /232,2\s%/, query);
-    if (awakened && levelTen) assert.match(renderedKit, /220 points/);
-    else assert.doesNotMatch(renderedKit, /220 points/);
+    assert.match(renderedKit, levelTen || awakened ? /600\s%.*780\s%/s : /232,2\s%/, query);
+    if (awakened) {
+      assert.match(renderedKit, /class="sort-hint">Niveau 10<\/p>/);
+      assert.match(renderedKit, /220 points/);
+    } else {
+      assert.doesNotMatch(renderedKit, /class="sort-hint">Niveau 10<\/p>|220 points/);
+    }
     assert.doesNotMatch(renderedKit, /en-badge|110 points/);
   }
   const { kit } = b.api.ficheKit(geto, 'niv=10&version=modifiee');
@@ -325,7 +330,9 @@ test('les compétences SP distinguent le niveau, le coût et les conditions de d
   const base = b.api.ficheKit(gojo, 'niv=10');
   assert.doesNotMatch(base.toc, /Cours extrascolaire/);
   const firstLevel = b.api.ficheKit(gojo, 'version=sp');
-  assert.match(firstLevel.kit, /Donnée niv\. 1 absente de la source/);
+  assert.match(firstLevel.kit, /data-lvl="1" aria-pressed="true"/);
+  assert.match(firstLevel.kit, /class="sort-hint">Niveau 10<\/p>/);
+  assert.match(firstLevel.kit, /Leur fait récupérer 5 d’énergie occulte/);
   const maxLevel = b.api.ficheKit(gojo, 'version=sp&niv=10');
   assert.match(maxLevel.kit, /Déblocage : Éveil 1/);
   assert.match(maxLevel.kit, /Déblocage : Éveil 3/);
@@ -337,6 +344,23 @@ test('les compétences SP distinguent le niveau, le coût et les conditions de d
   const miwa = b.api.ficheKit(byId('GreenSSRMiwaArt1'), 'version=sp&niv=10');
   assert.match(miwa.kit, /data-ver="v1" aria-pressed="false"/);
   assert.match(miwa.kit, /data-ver="sp" aria-pressed="true"/);
+});
+
+test('le niveau 1 documenté reste prioritaire pour une compétence SP', () => {
+  const b = browser(response);
+  const record = { d: {
+    attaque_normale: { effet_niv10: 'Attaque de base niveau dix' },
+    éveil_sp: {
+      ult: { effet: 'Ultime SP niveau un', effet_niv10: 'Ultime SP niveau dix' },
+      auto1: { effet_niv10: 'Passif SP sans niveau', exclusif: true },
+    },
+  } };
+  const { kit } = b.api.ficheKit(record, 'version=sp');
+  assert.match(kit, /Ultime SP niveau un/);
+  assert.match(kit, /Passif SP sans niveau/);
+  assert.match(kit, /Donnée niv\. 1 absente de la source/);
+  assert.doesNotMatch(kit, /Ultime SP niveau dix|Attaque de base niveau dix|class="sort-hint">Niveau 10<\/p>/);
+  assert.match(b.api.ficheKit(record, 'version=sp&niv=10').kit, /Ultime SP niveau dix/);
 });
 
 test('les variantes modifiées affichent leur propre icône', async () => {
