@@ -161,7 +161,7 @@
       while (used.has(id)) id += '-' + (i + 1);
       used.add(id);
       const epi = d['épithète'] || (/^\((.*)\)/.exec(d['titre'] || '') || [])[1] || '';
-      const name = d['nom'] || d['titre'] || '';
+      const name = (memory ? d['titre'] || d['nom'] : d['nom'] || d['titre']) || '';
       const cats = Array.isArray(d['catégories']) && d['catégories'].length ? d['catégories'] : (roleCats[d['rôle']] || []);
       return {
         d, id, i, memory, art: ART_OVERRIDES[d['clé_image']] || d.url_image || d.url_icône, el: d['élément'] || '', k: KANJI[d['élément']] || '', epi, name, rar: d['rareté'] || '', role: d['rôle'] || '', spe: d['spécialité'] || '', cats,

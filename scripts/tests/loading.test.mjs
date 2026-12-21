@@ -45,6 +45,27 @@ test('les personnages affichent leur épithète anglaise dans le catalogue', asy
   assert.equal(gakuganji.d.titre, '(Crafty Rock) Yoshinobu Gakuganji');
   assert.match(browserContext.api.cardHTML(gakuganji), /\(Crafty Rock\)/);
   assert.equal(records.find(record => record.id === 'GreenSSRMiwaArt1').epi, 'Sprinting');
+  const geto = records.find(record => record.id === 'RedSSRGetoArt1');
+  assert.equal(geto.epi, 'The Worst Curse User');
+  assert.equal(geto.d.titre, '(The Worst Curse User) Suguru Geto');
+  assert.match(browserContext.api.cardHTML(geto), /<div class="epi">\(The Worst Curse User\)<\/div>/);
+  assert.match(browserContext.api.tableHTML([geto]), /<div class="epi">\(The Worst Curse User\)<\/div>/);
+  const teenNanami = records.find(record => record.epi === 'Promising New Student');
+  assert.equal(teenNanami.d.titre, '(Promising New Student) Kento Nanami (Teen)');
+});
+
+test('les cartes et le tableau affichent les titres originaux des souvenirs', async () => {
+  const context = browser(url => url.includes('souvenirs')
+    ? Promise.resolve({ ok: true, json: async () => [{ ...memories[0], nom: 'Réunion de famille' }] })
+    : response(url));
+  context.location.hash = '#/?collection=souvenirs';
+  await context.api.onRoute();
+  const records = context.api.visibleOrder();
+  assert.equal(records[0].name, 'Family Gathering');
+  for (const html of [context.api.cardHTML(records[0]), context.api.tableHTML(records)]) {
+    assert.match(html, />Family Gathering</);
+    assert.doesNotMatch(html, /Réunion de famille/);
+  }
 });
 
 test('les portraits des fiches utilisent JJKPPDB sans remplacer les icônes d’origine', async () => {
@@ -333,7 +354,6 @@ test('la carte du Geto rouge anime son illustration au survol et sa fiche affich
   const geto = b.api.records().find(record => record.id === b.renders[0]);
   assert.equal(geto.name, 'Suguru Geto');
   assert.equal(geto.el, 'Rouge');
-  assert.match(b.api.cardHTML(geto, 0), /Le pire des utilisateurs de fléaux/);
   assert.match(geto.search, /the worst curse user/);
   assert.match(b.api.cardHTML(geto, 0), /data-card-animation="[^"]*RedSSRGetoArt1\.gif/);
   assert.ok(b.api.cardHTML(geto, 0).includes('src="assets/images/stills/RedSSRGetoArt1.webp"'));
@@ -523,7 +543,7 @@ test('les fiches des souvenirs réservent le GIF et le WebP animé au survol de 
   }
 });
 
-test('les sept souvenirs retraduits s’affichent intégralement en français', async () => {
+test('les fiches des sept souvenirs conservent le titre anglais et les effets en français', async () => {
   const b = browser(response);
   await b.api.loadCollection('souvenirs');
   const view = b.document.getElementById('view');
@@ -539,9 +559,12 @@ test('les sept souvenirs retraduits s’affichent intégralement en français', 
   };
   for (const [original, french] of Object.entries(names)) {
     const record = b.api.records().find(record => record.id === `souvenir-${original}`);
-    assert.equal(record.name, french);
+    assert.equal(record.d.nom, original);
+    assert.equal(record.name, original);
     b.api.renderMemory(record);
-    assert.ok(view.innerHTML.includes(`<h1 tabindex="-1">${french}</h1>`), original);
+    assert.ok(view.innerHTML.includes(`<h1 tabindex="-1">${original}</h1>`), original);
+    assert.ok(!view.innerHTML.includes(french), original);
+    assert.equal(b.document.title, `${original} · Souvenir · JJKPP [RK]`);
     assert.doesNotMatch(view.innerHTML, /en-badge|\b(?:LB[13]|Level 80)\b|\bCD:/, original);
     if (record.d.effets.some(effect => /Critical Hit/i.test(effect.effet_en))) assert.match(view.innerHTML, /\bCRIT\b/, original);
     const numbersPerLine = text => text.replaceAll('première année', '1re année').split('\n')
