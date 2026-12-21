@@ -25,35 +25,35 @@
     "attaque_normale": {
       "nom": "Assaut",
       "clé_image": "RedSSRGetoNormalAttack1",
-      "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 5 % du taijutsu et 5 % du jujutsu.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à partir de 60 d’énergie occulte.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 29,1 % du taijutsu et 29,1 % du jujutsu au total, répartis sur 3 coups.\nSi la cible est sous l’effet de « Manipulation de fléaux », prolonge de 1 tour l’augmentation des dégâts de taijutsu et de jujutsu de type rouge qu’elle subit. Recharge : 3 tours.",
-      "effet_niv10": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 10 % du taijutsu et 10 % du jujutsu.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à partir de 60 d’énergie occulte, soit 16 % du taijutsu et 16 % du jujutsu au maximum.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 60 % du taijutsu et 60 % du jujutsu au total, répartis sur 3 coups.\nSi la cible est sous l’effet de « Manipulation de fléaux », prolonge de 1 tour l’augmentation des dégâts de taijutsu et de jujutsu de type rouge qu’elle subit. Recharge : 3 tours."
+      "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 5 % du taijutsu et 5 % du jujutsu.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à 60 points d’énergie occulte.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 29,1 % du taijutsu et 29,1 % du jujutsu au total, répartis sur 3 coups.\nProlonge de 1 tour l’augmentation des dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis (« Manipulation de fléaux »). Recharge : 3 tours.",
+      "effet_niv10": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 10 % du taijutsu et 10 % du jujutsu.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à 60 points d’énergie occulte, soit 16 % du taijutsu et 16 % du jujutsu au maximum.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 60 % du taijutsu et 60 % du jujutsu au total, répartis sur 3 coups.\nProlonge de 1 tour l’augmentation des dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis (« Manipulation de fléaux »). Recharge : 3 tours."
     },
     "compétences": [
       {
         "indice": 1,
-        "nom": "Assaut frénétique",
+        "nom": "Attaque aléatoire",
         "clé_image": "RedSSRGetoS1",
         "coût_énergie": 30,
-        "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 31,2 % du taijutsu et 31,2 % du jujutsu au total, répartis sur 3 coups.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à partir de 60 d’énergie occulte.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 27,9 % du taijutsu et 27,9 % du jujutsu au total, répartis sur 3 coups.\nRenforce de 12,2 % la faiblesse de la cible au type rouge (A) pendant 3 tours (effet non cumulable, qui ne peut être ni renforcé ni affaibli).\nAvec « Manipulation de fléaux », la cible subit 14,3 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.",
-        "effet_niv10": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 75 % du taijutsu et 75 % du jujutsu au total, répartis sur 3 coups.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à partir de 60 d’énergie occulte, soit 120 % du taijutsu et 120 % du jujutsu au maximum.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 50 % du taijutsu et 50 % du jujutsu au total, répartis sur 3 coups.\nRenforce de 20 % la faiblesse de la cible au type rouge (A) pendant 3 tours (effet non cumulable, qui ne peut être ni renforcé ni affaibli).\nAvec « Manipulation de fléaux », la cible subit 30 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours."
+        "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 31,2 % du taijutsu et 31,2 % du jujutsu au total, répartis sur 3 coups.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à 60 points d’énergie occulte.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 27,9 % du taijutsu et 27,9 % du jujutsu au total, répartis sur 3 coups.\nRenforce de 12,2 % la faiblesse de la cible au type rouge (A) pendant 3 tours (effet non cumulable, qui ne peut être ni renforcé ni affaibli).\nAugmente de 14,3 % les dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis (« Manipulation de fléaux », 3 tours).",
+        "effet_niv10": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 75 % du taijutsu et 75 % du jujutsu au total, répartis sur 3 coups.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +60 % à 60 points d’énergie occulte, soit 120 % du taijutsu et 120 % du jujutsu au maximum.\nInflige ensuite à la même cible des dégâts mixtes au corps à corps équivalant à 50 % du taijutsu et 50 % du jujutsu au total, répartis sur 3 coups.\nRenforce de 20 % la faiblesse de la cible au type rouge (A) pendant 3 tours (effet non cumulable, qui ne peut être ni renforcé ni affaibli).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis (« Manipulation de fléaux », 3 tours)."
       },
       {
         "indice": 2,
         "nom": "Écrasement",
         "clé_image": "RedSSRGetoS2",
         "coût_énergie": 20,
-        "effet": "Inflige à chaque ennemi des dégâts mixtes au corps à corps équivalant à 47,6 % du taijutsu et 47,6 % du jujutsu au total, répartis sur 4 coups.\nInflige ensuite à chaque ennemi des dégâts mixtes au corps à corps équivalant à 11,9 % du taijutsu et 11,9 % du jujutsu.\nTous les ennemis subissent 12,2 % de dégâts de type rouge supplémentaires pendant 3 tours (effet non cumulable).\nAvec « Manipulation de fléaux », ils subissent aussi 14,3 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.",
-        "effet_niv10": "Inflige à chaque ennemi des dégâts mixtes au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu au total, répartis sur 4 coups.\nInflige ensuite à chaque ennemi des dégâts mixtes au corps à corps équivalant à 30 % du taijutsu et 30 % du jujutsu.\nTous les ennemis subissent 20 % de dégâts de type rouge supplémentaires pendant 3 tours (effet non cumulable).\nAvec « Manipulation de fléaux », ils subissent aussi 30 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours."
+        "effet": "Inflige à chaque ennemi des dégâts mixtes au corps à corps équivalant à 47,6 % du taijutsu et 120 % du jujutsu au total, répartis sur 4 coups.\nInflige ensuite à chaque ennemi des dégâts mixtes au corps à corps équivalant à 11,9 % du taijutsu et 11,9 % du jujutsu.\nTous les ennemis subissent 12,2 % de dégâts de type rouge supplémentaires pendant 3 tours (effet non cumulable).\nAugmente de 14,3 % les dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis par tous les ennemis (3 tours).",
+        "effet_niv10": "Inflige à chaque ennemi des dégâts mixtes au corps à corps équivalant à 120 % du taijutsu et 120 % du jujutsu au total, répartis sur 4 coups.\nInflige ensuite à chaque ennemi des dégâts mixtes au corps à corps équivalant à 30 % du taijutsu et 30 % du jujutsu.\nTous les ennemis subissent 20 % de dégâts de type rouge supplémentaires pendant 3 tours (effet non cumulable).\nAugmente de 30 % les dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis par tous les ennemis (« Manipulation de fléaux », 3 tours)."
       }
     ],
     "ultime": {
       "nom": "Fléau vengeur imaginaire de classe S : Tamamo-no-Mae incarnée",
       "clé_image": "RedSSRGetoUlt1",
       "modifié_clé_image": "RedSSRGetoUlt1SP",
-      "effet": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 232,2 % du taijutsu et 232,2 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à partir de 60 d’énergie occulte.\nAvec « Manipulation de fléaux », la cible subit 27,9 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.",
-      "effet_niv10": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 600 % du taijutsu et 600 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à partir de 60 d’énergie occulte, soit 780 % du taijutsu et 780 % du jujutsu au maximum.\nAvec « Manipulation de fléaux », la cible subit 50 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.",
+      "effet": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 232,2 % du taijutsu et 232,2 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à 60 points d’énergie occulte.\nAugmente de 27,9 % les dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis (« Manipulation de fléaux », 3 tours).",
+      "effet_niv10": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 600 % du taijutsu et 600 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à 60 points d’énergie occulte, soit 780 % du taijutsu et 780 % du jujutsu au maximum.\nAugmente de 50 % les dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis (« Manipulation de fléaux », 3 tours).",
       "modifié_effet": "",
-      "modifié_effet_niv10": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 600 % du taijutsu et 600 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à partir de 60 d’énergie occulte, soit 780 % du taijutsu et 780 % du jujutsu au maximum.\nAvec « Manipulation de fléaux », la cible subit 50 % de dégâts de taijutsu et de jujutsu de type rouge supplémentaires pendant 3 tours.\nAvec l’éveil SP, Geto remplit aussi sa jauge d’ultime de 220 points."
+      "modifié_effet_niv10": "Geto prend la forme de « Tamamo-no-Mae incarnée » pendant 4 tours (effet non cumulable).\nInflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 600 % du taijutsu et 600 % du jujutsu au total, répartis sur 6 coups.\nCette attaque ignore les contres au corps à corps.\nLes dégâts de cette attaque augmentent avec l’énergie occulte de Geto : jusqu’à +30 % à 60 points d’énergie occulte, soit 780 % du taijutsu et 780 % du jujutsu au maximum.\nAugmente de 50 % les dégâts de taijutsu et de jujutsu de type « 幻 » (Rouge) subis (« Manipulation de fléaux », 3 tours).\nAvec l’éveil SP, Geto remplit aussi sa jauge d’ultime de 220 points."
     },
     "compétences_auto": [
       {
@@ -66,19 +66,19 @@
         "indice": 2,
         "nom": "Tamamo-no-Mae incarnée",
         "clé_image": "TamamoNoMaeIncarnateIcon",
-        "effet": "Dès le début du combat, Geto est immunisé contre l’obscurité.\n\n▼ Sous la forme « Tamamo-no-Mae incarnée »\n· Assaut frénétique et Écrasement coûtent moins d’énergie occulte.\n· Les deux attaques de « Manipulation de fléaux » se déclenchent à coup sûr si leurs autres conditions sont remplies. Elles infligent 10 % de dégâts mixtes à distance supplémentaires (bonus additif).\n· Une fois par tour, Geto annule une attaque qui le vise seul."
+        "effet": "Dès le début du combat, Geto est immunisé contre l’obscurité.\n\n▼ Sous la forme « Tamamo-no-Mae incarnée »\n· Attaque aléatoire et Écrasement coûtent moins d’énergie occulte.\n· Les attaques « Manipulation de fléaux (attaque de suivi) » et « Manipulation de fléaux (poursuite) » se déclenchent à coup sûr. Elles infligent 10 % de dégâts mixtes à distance supplémentaires (bonus additif).\n· Une fois par tour, Geto annule une attaque qui le vise seul."
       },
       {
         "indice": 3,
-        "nom": "Renforcement critique",
+        "nom": "Renforcement du CRIT",
         "clé_image": "CritUp",
-        "effet": "Au début du tour, les chances de coup critique de Geto augmentent de 10 % pendant 1 tour. Le bonus croît avec son énergie occulte, jusqu’à 30 % à partir de 80 d’énergie occulte. Il ne peut être ni renforcé ni affaibli.\nLorsque Geto réussit un coup critique, il inflige 5 % de dégâts supplémentaires pendant 4 tours. Cet effet se déclenche au maximum deux fois par tour."
+        "effet": "Au début du tour, le taux de CRIT de Geto augmente de 10 % pendant 1 tour. Le bonus croît avec son énergie occulte, jusqu’à 30 % à 80 points d’énergie occulte. Il ne peut être ni renforcé ni affaibli.\nLorsque Geto réussit un CRIT, il inflige 5 % de dégâts supplémentaires pendant 4 tours. Cet effet se déclenche au maximum deux fois par tour."
       },
       {
         "indice": 4,
         "nom": "Manipulation de fléaux (poursuite)",
         "clé_image": "CurseManipulationPursuit",
-        "effet": "Lorsqu’un allié de type rouge attaque avec une compétence ou un ultime, Geto a 40 % de chances d’attaquer le même ennemi. Il lui inflige des dégâts mixtes à distance équivalant à 15 % du taijutsu et 15 % du jujutsu.\nPendant 2 tours, la cible subit 5 % de dégâts supplémentaires et sa résistance aux coups critiques baisse de 5 %.\nSi l’allié vise plusieurs ennemis, Geto en choisit un au hasard."
+        "effet": "Lorsqu’un allié de type rouge attaque avec une compétence ou un ultime, Geto a 40 % de chances d’attaquer le même ennemi. Il lui inflige des dégâts mixtes à distance équivalant à 15 % du taijutsu et 15 % du jujutsu.\nPendant 2 tours, la cible subit 5 % de dégâts supplémentaires et sa résistance aux CRIT baisse de 5 %.\nSi l’allié vise plusieurs ennemis, Geto en choisit un au hasard."
       },
       {
         "indice": 5,
@@ -88,14 +88,14 @@
       },
       {
         "indice": 6,
-        "nom": "Renforcement critique II (éveil SP)",
+        "nom": "Renforcement du CRIT II (éveil SP)",
         "clé_image": "CritUpEnhance(SP)",
-        "effet": "Lorsque Geto réussit un coup critique, son taijutsu et son jujutsu augmentent de 15 % pendant 4 tours. Cet effet se déclenche une fois par tour au maximum. Il n’est pas cumulable et ne peut être ni renforcé ni affaibli."
+        "effet": "Lorsque Geto réussit un CRIT, son taijutsu et son jujutsu augmentent de 15 % pendant 4 tours. Cet effet se déclenche une fois par tour au maximum. Il n’est pas cumulable et ne peut être ni renforcé ni affaibli."
       }
     ],
     "ultime_coopérative": {
-      "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 128 % du taijutsu et 128 % du jujutsu.\nLes chances de coup critique de Geto et de son partenaire augmentent de 30 % pendant 3 tours.",
-      "effet_renforcé": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 192 % du taijutsu et 192 % du jujutsu.\nLes chances de coup critique de Geto et de son partenaire augmentent de 40 % pendant 3 tours. Chacun récupère 10 points d’énergie occulte."
+      "effet": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 128 % du taijutsu et 128 % du jujutsu.\nLe taux de CRIT de Geto et de son partenaire augmente de 30 % pendant 3 tours.",
+      "effet_renforcé": "Inflige à l’ennemi ciblé des dégâts mixtes au corps à corps équivalant à 192 % du taijutsu et 192 % du jujutsu.\nLe taux de CRIT de Geto et de son partenaire augmente de 40 % pendant 3 tours. Chacun récupère 10 points d’énergie occulte."
     },
     "étiquettes": [],
     "clé_image": "RedSSRGetoArt1",
@@ -135,8 +135,8 @@
     "attaque_normale": {
       "nom": "Convergence et frappe",
       "clé_image": "RedSSRGojoNormalAttack2",
-      "effet": "Inflige 177,2 % du taijutsu en deux coups au corps à corps à un ennemi.\nRécupère 110 points de jauge d’ultime.",
-      "effet_niv10": "Inflige 300 % du taijutsu en deux coups au corps à corps à un ennemi.\nRécupère 110 points de jauge d’ultime."
+      "effet": "Inflige 177,2 % du taijutsu en deux coups au corps à corps à l’ennemi ciblé.\nRemplit sa jauge d’ultime de 110 points.",
+      "effet_niv10": "Inflige 300 % du taijutsu en deux coups au corps à corps à l’ennemi ciblé.\nRemplit sa jauge d’ultime de 110 points."
     },
     "compétences": [
       {
@@ -144,68 +144,68 @@
         "nom": "Enchaînement de l’Infini",
         "clé_image": "RedSSRGojoS12",
         "coût_énergie": 1,
-        "effet": "Inflige à un ennemi des dégâts hybrides au corps à corps : 78,9 % du taijutsu et 78,9 % du jujutsu. Enchaîne avec deux coups de taijutsu au corps à corps (241,4 % au total).\nAugmente le taijutsu de Gojo de 27,9 % (5 tours).",
-        "effet_niv10": "Inflige à un ennemi des dégâts hybrides au corps à corps : 135 % du taijutsu et 135 % du jujutsu. Enchaîne avec deux coups de taijutsu au corps à corps (400 % au total).\nAugmente le taijutsu de Gojo de 50 % (5 tours)."
+        "effet": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps : 78,9 % du taijutsu et 78,9 % du jujutsu.\nInflige à l’ennemi ciblé 241,4 % du taijutsu en dégâts supplémentaires au corps à corps (2 coups).\nAugmente le taijutsu de Gojo de 27,9 % (5 tours).",
+        "effet_niv10": "Inflige à l’ennemi ciblé des dégâts hybrides au corps à corps : 135 % du taijutsu et 135 % du jujutsu.\nInflige à l’ennemi ciblé 400 % du taijutsu en dégâts supplémentaires au corps à corps (2 coups).\nAugmente le taijutsu de Gojo de 50 % (5 tours)."
       },
       {
         "indice": 2,
-        "nom": "Assaut éclair",
+        "nom": "Assaut",
         "clé_image": "RedSSRGojoS22",
         "coût_énergie": 1,
-        "effet": "Inflige 443 % du taijutsu en deux coups au corps à corps à un ennemi.\nAugmente les dégâts de BREAK subis de 27,9 % (2 tours) et les dégâts de taijutsu Rouge subis de 23,7 % (4 tours, effet spécial : remplace le précédent et ne peut être renforcé ni affaibli).",
-        "effet_niv10": "Inflige 750 % du taijutsu en deux coups au corps à corps à un ennemi.\nAugmente les dégâts de BREAK subis de 50 % (2 tours) et les dégâts de taijutsu Rouge subis de 35 % (4 tours, effet spécial : remplace le précédent et ne peut être renforcé ni affaibli)."
+        "effet": "Inflige à l’ennemi ciblé 443 % du taijutsu en dégâts au corps à corps (2 coups).\nAugmente de 27,9 % les dégâts de BREAK subis par l’ennemi ciblé (2 tours).\nAugmente de 23,7 % les dégâts de taijutsu de type « 幻 » (Rouge) subis par l’ennemi ciblé (4 tours / non cumulable, ne peut être ni renforcé ni affaibli).",
+        "effet_niv10": "Inflige à l’ennemi ciblé 750 % du taijutsu en dégâts au corps à corps (2 coups).\nAugmente de 50 % les dégâts de BREAK subis par l’ennemi ciblé (2 tours).\nAugmente de 35 % les dégâts de taijutsu de type « 幻 » (Rouge) subis par l’ennemi ciblé (4 tours / non cumulable, ne peut être ni renforcé ni affaibli)."
       }
     ],
     "ultime": {
       "nom": "Tu me gênes",
       "clé_image": "RedSSRGojoUlt2",
-      "effet": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 192,1 % au total, répartis sur 7 coups.\nEnchaîne avec un coup au corps à corps infligeant des dégâts mixtes équivalant à 80,7 % du taijutsu et 80,7 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.",
-      "effet_niv10": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 750 % au total, répartis sur 7 coups.\nEnchaîne avec un coup au corps à corps infligeant des dégâts mixtes équivalant à 125 % du taijutsu et 125 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.",
+      "effet": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 192,1 % au total, répartis sur 7 coups.\nInflige à l’ennemi ciblé des dégâts hybrides supplémentaires au corps à corps équivalant à 80,7 % du taijutsu et 80,7 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.",
+      "effet_niv10": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 750 % au total, répartis sur 7 coups.\nInflige à l’ennemi ciblé des dégâts hybrides supplémentaires au corps à corps équivalant à 125 % du taijutsu et 125 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.",
       "modifié_clé_image": "RedSSRGojoUlt2SP",
       "modifié_effet": "",
-      "modifié_effet_niv10": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 750 % au total, répartis sur 7 coups.\nEnchaîne avec un coup au corps à corps infligeant des dégâts mixtes équivalant à 125 % du taijutsu et 125 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.\nÀ partir de l’éveil 2, Gojo remplit aussi sa jauge d’ultime de 220 points."
+      "modifié_effet_niv10": "Inflige à l’ennemi ciblé des dégâts de taijutsu au corps à corps : 1 750 % au total, répartis sur 7 coups.\nInflige à l’ennemi ciblé des dégâts hybrides supplémentaires au corps à corps équivalant à 125 % du taijutsu et 125 % du jujutsu.\nProlonge de 1 tour l’état « Retrait stratégique » de Gojo.\nÀ partir de l’éveil 2, Gojo remplit aussi sa jauge d’ultime de 220 points."
     },
     "compétences_auto": [
       {
         "indice": 1,
-        "nom": "Effet inné",
+        "nom": "Effet fixe",
         "effet": "Dès le début du combat, ignore la réduction des dégâts totaux hybrides."
       },
       {
         "indice": 2,
         "nom": "Technique de l’Infini",
-        "effet": "Au début du combat, Gojo annule les attaques qui le touchent. Si cet effet est dissipé, il se réactive au début du tour suivant."
+        "effet": "Au début du combat,\nConfère à Gojo l’immunité aux attaques."
       },
       {
         "indice": 3,
         "nom": "Retrait stratégique",
-        "effet": "Au début du combat, Gojo entre dans l’état « Retrait stratégique » pendant 10 tours et devient insensible à la provocation.\nAu début du tour suivant son départ, tous les alliés de type rouge, y compris celui en réserve, récupèrent 15 d’énergie occulte même au-delà de leur maximum. Leur taijutsu et leur jujutsu augmentent de 12,5 % pour le reste du combat. Ce bonus augmente selon le nombre de tours écoulés, jusqu’à 45 % après 14 tours."
+        "effet": "Au début du combat,\nApplique l’état « Retrait stratégique » (10 tours).\nGojo ne peut pas provoquer les ennemis.\n\nEn quittant le champ de bataille,\nApplique les effets suivants à tous les alliés de type « 幻 » (Rouge), y compris le personnage en réserve :\nAugmente leur taijutsu et leur jujutsu de 12,5 % pour le reste du combat.\nIls récupèrent 15 points d’énergie occulte (peut dépasser la limite).\nLe bonus de statistiques augmente avec le nombre de tours écoulés, jusqu’à 45 % à 14 tours."
       },
       {
         "indice": 4,
-        "nom": "Renforcement critique",
+        "nom": "Renforcement du CRIT",
         "effet": "Lorsque Gojo réussit un CRIT, augmente le taijutsu et le jujutsu de tous les alliés Rouge de 15 % (4 tours, une fois par tour)."
       },
       {
         "indice": 5,
-        "nom": "Désolé, je suis occupé",
-        "effet": "Au début du tour, augmente de 50 % les dégâts de taijutsu des compétences de Gojo (1 tour, bonus additif qui ne peut être renforcé ni affaibli). Le bonus augmente au fil du combat et atteint 200 % après 12 tours."
+        "nom": "Désolé, mais je suis occupé en ce moment",
+        "effet": "Au début du tour,\nAugmente de 50 % le multiplicateur de dégâts de taijutsu des compétences de Gojo (1 tour / bonus additif, ne peut être ni renforcé ni affaibli).\n\nL’effet augmente avec le nombre de tours écoulés, jusqu’à 200 % à 12 tours."
       },
       {
         "indice": 6,
         "nom": "Convergence et frappe (attaque de suivi)",
-        "effet": "Tous les deux tours, après les actions des alliés, Gojo attaque la cible de sa compétence (ou un autre ennemi si cette cible a quitté le combat).\nInflige 150 % du taijutsu au corps à corps et réduit la résistance aux CRIT de 15 % (2 tours)."
+        "effet": "Après que tous les alliés ont agi,\nInflige à l’ennemi ciblé 150 % du taijutsu en dégâts au corps à corps (2 coups).\nRéduit de 15 % la résistance aux CRIT de l’ennemi ciblé (2 tours).\nRecharge : 2 tours."
       },
       {
         "indice": 7,
         "nom": "Retrait stratégique (Éveil SP)",
         "clé_image": "GojoByeByeSP",
-        "effet": "À partir de l’éveil 1, au début du tour suivant le départ de Gojo, tous les ennemis subissent 10 % de dégâts de type rouge supplémentaires pendant 3 tours. Cet effet ne peut être ni renforcé ni affaibli."
+        "effet": "À partir de l’éveil 1, quand Gojo quitte le champ de bataille,\nAugmente de 10 % les dégâts de type « 幻 » (Rouge) subis par tous les ennemis (3 tours / ne peut être ni renforcé ni affaibli)."
       }
     ],
     "ultime_coopérative": {
-      "effet": "Inflige 200 % du taijutsu au corps à corps à un ennemi. Gojo et son partenaire récupèrent 10 d’énergie occulte. Les autres alliés récupèrent 110 points de jauge d’ultime.",
-      "effet_renforcé": "Après déblocage du potentiel, inflige 320 % du jujutsu à distance à tous les ennemis. Gojo et son partenaire récupèrent 10 d’énergie occulte et infligent 30 % de dégâts supplémentaires (3 tours). Les autres alliés récupèrent 110 points de jauge d’ultime."
+      "effet": "Inflige à l’ennemi ciblé 256 % du taijutsu en dégâts au corps à corps.\nGojo et son partenaire récupèrent chacun 20 points (ressource non précisée dans le texte source).",
+      "effet_renforcé": "Inflige à l’ennemi ciblé 384 % du taijutsu en dégâts au corps à corps.\nGojo et son partenaire récupèrent chacun 20 points (ressource non précisée dans le texte source).\nAugmente de 30 % les dégâts infligés par Gojo et son partenaire (3 tours)."
     },
     "page_wiki": "(Dominion of Space) Satoru Gojo",
     "sp": true,
@@ -241,8 +241,8 @@
     "attaque_normale": {
       "nom": "Double frappe",
       "clé_image": "YellowSSRYujiMegumiNormalAttack1",
-      "effet": "Inflige deux coups au corps à corps de 88,6 % du taijutsu chacun. Le premier peut déclencher un Rayon Noir.\nRéduit la résistance aux CRIT de la cible de 12,2 % (3 tours).\nRécupère 10 d'énergie occulte (sans limite).",
-      "effet_niv10": "Inflige deux coups au corps à corps de 150 % du taijutsu chacun. Le premier peut déclencher un Rayon Noir.\nRéduit la résistance aux CRIT de la cible de 20 % (3 tours).\nRécupère 10 d'énergie occulte (sans limite)."
+      "effet": "Inflige à l’ennemi ciblé 88,6 % du taijutsu en dégâts au corps à corps, puis inflige à nouveau 88,6 % du taijutsu au corps à corps à la même cible.\nRéduit de 12,2 % la résistance aux CRIT de l’ennemi ciblé (3 tours).\nRécupère 10 points d’énergie occulte (peut dépasser la limite).",
+      "effet_niv10": "Inflige à l’ennemi ciblé 150 % du taijutsu en dégâts au corps à corps, puis inflige à nouveau 150 % du taijutsu au corps à corps à la même cible.\nRéduit de 20 % la résistance aux CRIT de l’ennemi ciblé (3 tours).\nRécupère 10 points d’énergie occulte (peut dépasser la limite)."
     },
     "compétences": [
       {
@@ -250,23 +250,23 @@
         "nom": "Attaque combinée : Chien de jade, Totalité",
         "clé_image": "YellowSSRYujiMegumiS11",
         "coût_énergie": 20,
-        "effet": "Inflige deux coups au corps à corps de 88,6 % du taijutsu chacun (Rayon Noir possible).\nAugmente de 50 % les dégâts de BREAK du duo pour la suite de cette compétence.\nSur la même cible, inflige un coup au corps à corps de 88,6 % du taijutsu (Rayon Noir possible) et un coup à distance de 88,6 % du jujutsu (ignore les Ténèbres).\nAugmente de 12,2 % les dégâts de BREAK subis (2 tours) et augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) ».",
-        "effet_niv10": "Inflige deux coups au corps à corps de 150 % du taijutsu chacun (Rayon Noir possible).\nAugmente de 50 % les dégâts de BREAK du duo pour la suite de cette compétence.\nSur la même cible, inflige un coup au corps à corps de 150 % du taijutsu (Rayon Noir possible) et un coup à distance de 150 % du jujutsu (ignore les Ténèbres).\nAugmente de 20 % les dégâts de BREAK subis (2 tours) et augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) »."
+        "effet": "Inflige à l’ennemi ciblé 177,2 % du taijutsu en dégâts au corps à corps (2 coups).\nAugmente de 50 % les dégâts de BREAK du duo (retiré après l’activation de la compétence).\nSur la même cible, inflige un coup au corps à corps de 88,6 % du taijutsu et un coup à distance de 88,6 % du jujutsu (ignore les Ténèbres).\nAugmente de 12,2 % les dégâts de BREAK subis par la cible (2 tours) et augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) » (bonus additif).",
+        "effet_niv10": "Inflige à l’ennemi ciblé 300 % du taijutsu en dégâts au corps à corps (2 coups).\nAugmente de 50 % les dégâts de BREAK du duo (retiré après l’activation de la compétence).\nSur la même cible, inflige un coup au corps à corps de 150 % du taijutsu et un coup à distance de 150 % du jujutsu (ignore les Ténèbres).\nAugmente de 20 % les dégâts de BREAK subis par la cible (2 tours) et augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) » (bonus additif)."
       },
       {
         "indice": 2,
         "nom": "Attaque combinée : Nue",
         "clé_image": "YellowSSRYujiMegumiS21",
         "coût_énergie": 25,
-        "effet": "Inflige 151,7 % du taijutsu au corps à corps (Rayon Noir possible) et 122,7 % du jujutsu à distance (ignore les Ténèbres).\nAugmente de 21 % les dégâts de taijutsu Jaune et de 21 % les dégâts de jujutsu Jaune subis (effets spéciaux, 3 tours, remplacent les effets précédents).\n25 % de chances d'appliquer Arrêt (1 tour).\nAugmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) ».",
-        "effet_niv10": "Inflige 250 % du taijutsu au corps à corps (Rayon Noir possible) et 200 % du jujutsu à distance (ignore les Ténèbres).\nAugmente de 45 % les dégâts de taijutsu Jaune et de 45 % les dégâts de jujutsu Jaune subis (effets spéciaux, 3 tours, remplacent les effets précédents).\n25 % de chances d'appliquer Arrêt (1 tour).\nAugmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) »."
+        "effet": "Inflige à l’ennemi ciblé 151,7 % du taijutsu au corps à corps et 122,7 % du jujutsu à distance (ignore les Ténèbres).\nAugmente de 21 % les dégâts de taijutsu et de jujutsu de type « 行 » (Jaune) subis par l’ennemi ciblé (3 tours / non cumulable).\nInterrompt l’action de l’ennemi ciblé (1 tour / chance : 25 %).\nAugmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) ».",
+        "effet_niv10": "Inflige à l’ennemi ciblé 250 % du taijutsu au corps à corps et 200 % du jujutsu à distance (ignore les Ténèbres).\nAugmente de 45 % les dégâts de taijutsu et de jujutsu de type « 行 » (Jaune) subis par l’ennemi ciblé (3 tours / non cumulable).\nInterrompt l’action de l’ennemi ciblé (1 tour / chance : 25 %).\nAugmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis (Technique des dix ombres) »."
       }
     ],
     "ultime": {
       "nom": "Assaut parfaitement synchronisé",
       "clé_image": "YellowSSRYujiMegumiUlt1",
-      "effet": "Inflige 886 % du taijutsu en quatre coups au corps à corps et 177,2 % du jujutsu en deux coups à distance (ignore les Ténèbres).\nLes deux premiers coups de Yuji peuvent déclencher un Rayon Noir ; le troisième en déclenche un à coup sûr.\nLes dégâts augmentent avec la jauge du duo, jusqu'à 30 % de bonus à 6 charges.\nAugmente de 14,3 % les dégâts Jaune subis par la cible et de 14,3 % le taux de CRIT du duo (4 tours).",
-      "effet_niv10": "Inflige 1 500 % du taijutsu en quatre coups au corps à corps et 300 % du jujutsu en deux coups à distance (ignore les Ténèbres).\nLes deux premiers coups de Yuji peuvent déclencher un Rayon Noir ; le troisième en déclenche un à coup sûr.\nÀ 6 charges de jauge du duo, les dégâts atteignent 1 950 % du taijutsu et 390 % du jujutsu.\nAugmente de 30 % les dégâts Jaune subis par la cible et de 30 % le taux de CRIT du duo (4 tours)."
+      "effet": "Inflige à l’ennemi ciblé 886 % du taijutsu en dégâts au corps à corps (4 coups) et 177,2 % du jujutsu en dégâts à distance (2 coups). Ignore les Ténèbres et déclenche un Rayon Noir sur le dernier coup de taijutsu.\nLes dégâts augmentent avec la jauge du duo, jusqu’à +30 % lorsque la jauge est pleine.\nAugmente de 14,3 % les dégâts de type « 行 » (Jaune) subis par l’ennemi ciblé (4 tours).\nAugmente de 14,3 % le taux de CRIT du duo (4 tours).\nVide la jauge du duo.",
+      "effet_niv10": "Inflige à l’ennemi ciblé 1 500 % du taijutsu en dégâts au corps à corps (4 coups) et 300 % du jujutsu en dégâts à distance (2 coups). Ignore les Ténèbres et déclenche un Rayon Noir sur le dernier coup de taijutsu.\nLes dégâts augmentent avec la jauge du duo, jusqu’à +30 % lorsque la jauge est pleine. À ce niveau, ils atteignent alors 1 950 % du taijutsu et 390 % du jujutsu.\nAugmente de 30 % les dégâts de type « 行 » (Jaune) subis par l’ennemi ciblé (4 tours).\nAugmente de 30 % le taux de CRIT du duo (4 tours).\nVide la jauge du duo."
     },
     "compétences_tandem": [
       {
@@ -284,32 +284,31 @@
         "coût_énergie": 0,
         "recharge": 3,
         "gain_jauge_duo": 2,
-        "effet": "Inflige à tous les ennemis des dégâts de jujutsu à distance équivalant à 88,62 % du jujutsu.\n※ Plus le duo a d’énergie occulte, plus le bonus de dégâts augmente : jusqu’à 180 % de la valeur de base à 40 d’énergie occulte.\n※ Au niveau 10, avec 40 d’énergie occulte, les dégâts atteignent 420 % du jujutsu.\nAugmente de 12,17 % les dégâts d’attribut « 行 » (Jaune) subis par tous les ennemis (6 tours, non cumulable, ne peut être ni renforcée ni affaiblie).",
-        "effet_niv10": "Inflige à tous les ennemis des dégâts de jujutsu à distance équivalant à 150 % du jujutsu.\n※ Plus le duo a d’énergie occulte, plus le bonus de dégâts augmente : jusqu’à 180 % de la valeur de base à 40 d’énergie occulte, pour un total de 420 % du jujutsu.\nAugmente de 20 % les dégâts d’attribut « 行 » (Jaune) subis par tous les ennemis (6 tours, non cumulable, ne peut être ni renforcée ni affaiblie)."
+        "effet": "Inflige à tous les ennemis des dégâts de jujutsu à distance équivalant à 88,62 % du jujutsu.\n※ Plus le duo a d’énergie occulte, plus le bonus de dégâts augmente : jusqu’à +180 % à partir de 40 points d’énergie occulte.\nAugmente de 12,17 % les dégâts d’attribut « 行 » (Jaune) subis par tous les ennemis (6 tours, non cumulable, ne peut être ni renforcée ni affaiblie).",
+        "effet_niv10": "Inflige à tous les ennemis des dégâts de jujutsu à distance équivalant à 150 % du jujutsu.\n※ Plus le duo a d’énergie occulte, plus le bonus de dégâts augmente : jusqu’à +180 % à partir de 40 points d’énergie occulte, pour un total de 420 % du jujutsu.\nAugmente de 20 % les dégâts d’attribut « 行 » (Jaune) subis par tous les ennemis (6 tours, non cumulable, ne peut être ni renforcée ni affaiblie)."
       }
     ],
     "compétences_auto": [
       {
         "indice": 1,
-        "nom": "Résistance à la faiblesse Jaune",
-        "url_icône": "https://phantom-parade-database.vercel.app/assets/jp/skills/a-b28b82d80d6ccfb5ff62.webp",
-        "effet": "Au début du combat, confère au duo une résistance à la faiblesse d'attribut Jaune."
+        "nom": "Effet fixe",
+        "effet": "Au début du combat,\nIgnore la réduction des dégâts totaux de jujutsu."
       },
       {
         "indice": 2,
         "nom": "Résistance de Yuji",
         "url_icône": "https://phantom-parade-database.vercel.app/assets/jp/skills/a-55000edee1ca91f4d43d.webp",
-        "effet": "Au début du combat, confère au duo une résistance au Poison et aux effets d'Âme, ainsi qu'une résistance aux Engelures (30 % de chances). Annule la mort instantanée liée aux effets d'Âme. Les attaques de Yuji peuvent toucher l'Âme."
+        "effet": "Confère au duo une résistance aux dégâts de Poison et aux dégâts d’Âme, ainsi qu’une résistance aux Engelures (chance : 30 %).\nConfère une immunité aux effets de mort instantanée causés par les dégâts d’Âme.\nPermet au duo de porter des attaques d’Âme."
       },
       {
         "indice": 3,
         "nom": "En parfaite coordination",
         "url_icône": "https://phantom-parade-database.vercel.app/assets/jp/skills/a-0332a83690f0969743ee.webp",
-        "effet": "En début de tour, augmente le taijutsu et le jujutsu du duo pendant 6 tours. Le bonus augmente avec les tours passés en combat, atteint son maximum au bout de 6 tours et se réactive ensuite tous les 6 tours."
+        "effet": "Au début du tour, augmente de 20 % le taijutsu et le jujutsu du duo (6 tours).\nLe bonus augmente avec les tours écoulés, jusqu’à 50 % à 6 tours.\nRecharge : 6 tours."
       },
       {
         "indice": 4,
-        "nom": "Renforcement critique",
+        "nom": "Renforcement du CRIT",
         "url_icône": "https://phantom-parade-database.vercel.app/assets/jp/skills/a-decdec5da1a551c24159.webp",
         "effet": "Lorsque le duo réussit un CRIT ou un Rayon Noir, augmente son taijutsu de 20 % (4 tours, une fois par tour)."
       },
@@ -317,12 +316,12 @@
         "indice": 5,
         "nom": "Entrée dans la zone",
         "url_icône": "https://phantom-parade-database.vercel.app/assets/jp/skills/a-884fc05e2d3f0cab1781.webp",
-        "effet": "Lorsque le duo déclenche un Rayon Noir, augmente de 30 % ses chances d'en déclencher un et de 50 % les dégâts qu'il inflige avec un Rayon Noir (4 tours, une fois par tour). Le bonus de dégâts remplace le précédent. Récupère aussi 10 d'énergie occulte (sans limite)."
+        "effet": "Lorsque le duo déclenche un Rayon Noir (une fois par tour),\nAugmente de 30 % son taux de Rayon Noir (Zone, 4 tours).\nAugmente de 50 % ses dégâts de Rayon Noir (4 tours / non cumulable).\nRécupère 10 points d’énergie occulte (peut dépasser la limite)."
       }
     ],
     "ultime_coopérative": {
-      "effet": "Inflige des dégâts de taijutsu au corps à corps. Augmente le taux de CRIT du duo et de son partenaire (3 tours). Les autres alliés récupèrent 110 points de jauge d'ultime.",
-      "effet_renforcé": "Inflige des dégâts de taijutsu au corps à corps. Augmente le taux de CRIT et le taijutsu du duo et de son partenaire (3 tours). Les autres alliés récupèrent 110 points de jauge d'ultime."
+      "effet": "Inflige à l’ennemi ciblé 256 % du taijutsu en dégâts au corps à corps.\nAugmente de 30 % le taux de CRIT du duo et de son partenaire (3 tours).",
+      "effet_renforcé": "Inflige à l’ennemi ciblé 384 % du taijutsu en dégâts au corps à corps.\nAugmente de 40 % le taux de CRIT du duo et de son partenaire (3 tours).\nAugmente de 30 % leur taijutsu (3 tours)."
     },
     "page_wiki": "(Harmonization of Fierce Onslaught) Yuji Itadori & Megumi Fushiguro"
   },
@@ -349,8 +348,8 @@
     "attaque_normale": {
       "nom": "Combo instantané",
       "clé_image": "BlueSSRNaoyaNormalAttack1",
-      "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 85,4 % du taijutsu et 85,4 % du jujutsu (2 coups au total)\nÉtat « Sorcellerie de projection » +3 (jusqu'à 24)\nRécupère 5 d'énergie occulte pour soi-même",
-      "effet_niv10": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 100 % du taijutsu et 100 % du jujutsu (2 coups au total)\nÉtat « Sorcellerie de projection » +3 (jusqu'à 24)\nRécupère 5 d'énergie occulte pour soi-même"
+      "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 85,4 % du taijutsu et 85,4 % du jujutsu (2 coups au total)\nCharges de « Sorcellerie de projection » : +3 (jusqu'à 24)\nRécupère 5 d'énergie occulte pour soi-même",
+      "effet_niv10": "Inflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 100 % du taijutsu et 100 % du jujutsu (2 coups au total)\nCharges de « Sorcellerie de projection » : +3 (jusqu'à 24)\nRécupère 5 d'énergie occulte pour soi-même"
     },
     "compétences": [
       {
@@ -358,23 +357,23 @@
         "nom": "Sorcellerie de projection",
         "clé_image": "BlueSSRNaoyaS1",
         "coût_énergie": 15,
-        "effet": "Applique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre d'états « Sorcellerie de projection », jusqu'à 200 % avec 24 états)\nÉtat « Sorcellerie de projection » +2 (jusqu'à 24)\n\nInflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 173,5 % du taijutsu et 173,5 % du jujutsu\nApplique une augmentation de 14,3 % de l'efficacité de l'attribut de faiblesse « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 14,3 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 50 %)",
-        "effet_niv10": "Applique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre d'états « Sorcellerie de projection », jusqu'à 200 % avec 24 états)\nÉtat « Sorcellerie de projection » +2 (jusqu'à 24)\n\nInflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 275 % du taijutsu et 275 % du jujutsu\nApplique une augmentation de 30 % de l'efficacité de l'attribut de faiblesse « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 30 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 50 %)"
+        "effet": "Applique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre de charges de « Sorcellerie de projection », jusqu'à 200 % avec 24 charges)\nCharges de « Sorcellerie de projection » : +2 (jusqu'à 24)\n\nInflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 173,5 % du taijutsu et 173,5 % du jujutsu\nApplique une augmentation de 14,3 % de l'efficacité de l'attribut de faiblesse « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 14,3 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 50 %)",
+        "effet_niv10": "Applique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre de charges de « Sorcellerie de projection », jusqu'à 200 % avec 24 charges)\nCharges de « Sorcellerie de projection » : +2 (jusqu'à 24)\n\nInflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 275 % du taijutsu et 275 % du jujutsu\nApplique une augmentation de 30 % de l'efficacité de l'attribut de faiblesse « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 30 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 50 %)"
       },
       {
         "indice": 2,
         "nom": "Vitesse écrasante",
         "clé_image": "BlueSSRNaoyaS2",
         "coût_énergie": 25,
-        "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 34 % du taijutsu et 34 % du jujutsu (5 coups au total)\n\nApplique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre d'états « Sorcellerie de projection », jusqu'à 200 % avec 24 états)\n\nInflige en plus des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 151,7 % du taijutsu et 151,7 % du jujutsu\nApplique une augmentation de 14,3 % des dégâts subis de type « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 14,3 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique une baisse de 6,1 % de la résistance aux CRIT (2 tours)",
-        "effet_niv10": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 75 % du taijutsu et 75 % du jujutsu (5 coups au total)\n\nApplique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre d'états « Sorcellerie de projection », jusqu'à 200 % avec 24 états)\n\nInflige en plus des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 250 % du taijutsu et 250 % du jujutsu\nApplique une augmentation de 30 % des dégâts subis de type « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 30 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique une baisse de 10 % de la résistance aux CRIT (2 tours)"
+        "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 34 % du taijutsu et 34 % du jujutsu (5 coups au total)\n\nApplique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre de charges de « Sorcellerie de projection », jusqu'à 200 % avec 24 charges)\n\nInflige en plus des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 151,7 % du taijutsu et 151,7 % du jujutsu\nApplique une augmentation de 14,3 % des dégâts subis de type « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 14,3 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique une baisse de 6,1 % de la résistance aux CRIT (2 tours)",
+        "effet_niv10": "Inflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 75 % du taijutsu et 75 % du jujutsu (5 coups au total)\n\nApplique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre de charges de « Sorcellerie de projection », jusqu'à 200 % avec 24 charges)\n\nInflige en plus des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 250 % du taijutsu et 250 % du jujutsu\nApplique une augmentation de 30 % des dégâts subis de type « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 30 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique une baisse de 10 % de la résistance aux CRIT (2 tours)"
       }
     ],
     "ultime": {
       "nom": "Je vais te transpercer à pleine vitesse",
       "clé_image": "BlueSSRNaoyaUlt1",
-      "effet": "Applique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre d'états « Sorcellerie de projection », jusqu'à 200 % avec 24 états)\nÉtat « Sorcellerie de projection » +5 (jusqu'à 24)\n\nInflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 241,4 % du taijutsu et 241,4 % du jujutsu\nApplique une augmentation de 14,3 % de l'efficacité de l'attribut de faiblesse « 影 » (Bleu) (3 tours / non cumulable / ne peut être ni renforcée ni affaiblie)\nApplique une augmentation de 14,3 % des dégâts subis de type « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 14,3 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique une baisse de 6,1 % de la résistance aux CRIT (2 tours)\n\nInflige en plus des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 265,8 % du taijutsu et 265,8 % du jujutsu\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 90 %)",
-      "effet_niv10": "Applique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre d'états « Sorcellerie de projection », jusqu'à 200 % avec 24 états)\nÉtat « Sorcellerie de projection » +5 (jusqu'à 24)\n\nInflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 400 % du taijutsu et 400 % du jujutsu\nApplique une augmentation de 30 % de l'efficacité de l'attribut de faiblesse « 影 » (Bleu) (3 tours / non cumulable / ne peut être ni renforcée ni affaiblie)\nApplique une augmentation de 30 % des dégâts subis de type « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 30 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique une baisse de 10 % de la résistance aux CRIT (2 tours)\n\nInflige en plus des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 450 % du taijutsu et 450 % du jujutsu\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 90 %)"
+      "effet": "Applique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre de charges de « Sorcellerie de projection », jusqu'à 200 % avec 24 charges)\nCharges de « Sorcellerie de projection » : +5 (jusqu'à 24)\n\nInflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 241,4 % du taijutsu et 241,4 % du jujutsu\nApplique une augmentation de 14,3 % de l'efficacité de l'attribut de faiblesse « 影 » (Bleu) (3 tours / non cumulable / ne peut être ni renforcée ni affaiblie)\nApplique une augmentation de 14,3 % des dégâts subis de type « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 14,3 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique une baisse de 6,1 % de la résistance aux CRIT (2 tours)\n\nInflige en plus des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 265,8 % du taijutsu et 265,8 % du jujutsu\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 90 %)",
+      "effet_niv10": "Applique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre de charges de « Sorcellerie de projection », jusqu'à 200 % avec 24 charges)\nCharges de « Sorcellerie de projection » : +5 (jusqu'à 24)\n\nInflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 400 % du taijutsu et 400 % du jujutsu\nApplique une augmentation de 30 % de l'efficacité de l'attribut de faiblesse « 影 » (Bleu) (3 tours / non cumulable / ne peut être ni renforcée ni affaiblie)\nApplique une augmentation de 30 % des dégâts subis de type « 影 » (Bleu) (3 tours / non cumulable)\nApplique une augmentation de 30 % des dégâts de jujutsu subis de type « 影 » (Bleu) (3 tours)\nApplique une baisse de 10 % de la résistance aux CRIT (2 tours)\n\nInflige en plus des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 450 % du taijutsu et 450 % du jujutsu\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 90 %)"
     },
     "compétences_auto": [
       {
@@ -382,24 +381,24 @@
         "nom": "Combo instantané (suivi)",
         "clé_image": "InstantComboFollowUp",
         "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/2/29/InstantComboFollowUp.png/revision/latest",
-        "effet": "Si « Sorcellerie de projection » ou « Combo instantané » inflige des dégâts : (chance : 40 % / évolue avec le niveau de la compétence 1)\nInflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 150 % du taijutsu et 150 % du jujutsu (2 coups au total)\nApplique une augmentation de 15 % des dégâts de jujutsu subis de type « 影 » (Bleu) (2 tours / ne peut pas être renforcée)\nApplique une augmentation de 10 % des dégâts subis de type « 影 » (Bleu) (2 tours / ne peut pas être renforcée)\nÉtat « Sorcellerie de projection » +2 (jusqu'à 24)"
+        "effet": "Si Naoya utilise « Sorcellerie de projection » ou « Combo instantané » et inflige des dégâts : (chance : 40 % / évolue avec le niveau de la compétence 1)\nInflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 150 % du taijutsu et 150 % du jujutsu (2 coups au total)\nApplique une augmentation de 15 % des dégâts de jujutsu subis de type « 影 » (Bleu) (2 tours / ne peut pas être renforcée)\nApplique une augmentation de 10 % des dégâts subis de type « 影 » (Bleu) (2 tours / ne peut pas être renforcée)\nCharges de « Sorcellerie de projection » : +2 (jusqu'à 24)"
       },
       {
         "indice": 2,
         "nom": "Sorcellerie de projection (contre)",
         "clé_image": "ProjectionSorcery(Counter)",
-        "effet": "Au début du combat, confère l'état de Contre à soi-même\n\nLorsque soi-même subit une attaque au corps à corps (une fois par tour) : (évolue avec le niveau de la compétence 2),\nApplique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre d'états « Sorcellerie de projection », jusqu'à 200 % avec 24 états)\nInflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 75 % du taijutsu et 75 % du jujutsu\nApplique une baisse de 5 % de la résistance aux CRIT (2 tours)\nApplique une augmentation de 10 % des dégâts de jujutsu subis de type « 影 » (Bleu) (2 tours)\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 50 %)"
+        "effet": "Au début du combat, confère l'état de Contre à soi-même\n\nLorsque soi-même subit une attaque au corps à corps (une fois par tour) : (évolue avec le niveau de la compétence 2),\nApplique une augmentation de 50 % des dégâts de BREAK à soi-même (retiré après l'activation de la compétence)\n(Augmente encore selon le nombre de charges de « Sorcellerie de projection », jusqu'à 200 % avec 24 charges)\nInflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 75 % du taijutsu et 75 % du jujutsu\nApplique une baisse de 5 % de la résistance aux CRIT (2 tours)\nApplique une augmentation de 10 % des dégâts de jujutsu subis de type « 影 » (Bleu) (2 tours)\nApplique Perturbation (spéciale) (2 tours / 2 fois / chance : 50 %)"
       },
       {
         "indice": 3,
         "nom": "Sorcellerie de projection (passif)",
         "clé_image": "YouAreTooSlow",
-        "effet": "Ignore l'état de contre-attaque de l'ennemi lors de ses attaques au corps à corps\n\nAu début du tour : (aucun effet n'est cumulable)\nApplique une augmentation de 6 % du taijutsu et du jujutsu à soi-même (Sorcellerie de projection) (jusqu'à 30 % avec 16 états)\nChance d'esquive de 5 % et applique une augmentation de 5 % de la vitesse de charge de la jauge d'ultime à soi-même (jusqu'à 20 % avec 24 états)\nImmunité aux Ténèbres et chance de déclencher « Combo instantané (suivi) » portée à 60 % (à partir de 8 états)\nConfère Touche garantie à soi-même (à partir de 16 états)\nDéclenchement garanti de « Combo instantané (suivi) » (à 24 états)\n\nLorsque soi-même esquive avec succès :\nRécupère 5 d'énergie occulte pour soi-même (sans limite)\nÉtat « Sorcellerie de projection » +1 (jusqu'à 24)"
+        "effet": "Ignore l'état de contre-attaque de l'ennemi lors de ses attaques au corps à corps\n\nAu début du tour : (aucun effet n'est cumulable)\nApplique une augmentation de 6 % du taijutsu et du jujutsu à soi-même (Sorcellerie de projection) (jusqu'à 30 % avec 16 charges)\nChance d'esquive de 5 % et applique une augmentation de 5 % de la vitesse de charge de la jauge d'ultime à soi-même (jusqu'à 20 % avec 24 charges)\nImmunité aux Ténèbres et chance de déclencher « Combo instantané (suivi) » portée à 60 % (à partir de 8 charges)\nConfère Touche garantie à soi-même (à partir de 16 charges)\nDéclenchement garanti de « Combo instantané (suivi) » (à 24 charges)\n\nLorsque soi-même esquive avec succès :\nRécupère 5 d'énergie occulte pour soi-même (peut dépasser la limite)\nCharges de « Sorcellerie de projection » : +1 (jusqu'à 24)"
       }
     ],
     "ultime_coopérative": {
-      "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 96 % du taijutsu et 96 % du jujutsu\nApplique une augmentation de 30 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (3 tours)",
-      "effet_renforcé": "Inflige des dégâts d'attaque hybrides au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 160 % du taijutsu et 160 % du jujutsu\nApplique une augmentation de 40 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (3 tours)\nApplique une augmentation de 30 % du taux de CRIT à soi-même et au partenaire de l'ultime coopérative (3 tours)"
+      "effet": "Inflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 96 % du taijutsu et 96 % du jujutsu\nApplique une augmentation de 30 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (3 tours)",
+      "effet_renforcé": "Inflige des dégâts d'attaque hybrides au corps à corps à l’ennemi ciblé équivalant à 160 % du taijutsu et 160 % du jujutsu\nApplique une augmentation de 40 % des dégâts infligés à soi-même et au partenaire de l'ultime coopérative (3 tours)\nApplique une augmentation de 30 % du taux de CRIT à soi-même et au partenaire de l'ultime coopérative (3 tours)"
     },
     "étiquettes": [],
     "clé_image": "BlueSSRNaoyaArt1",
@@ -544,8 +543,8 @@
     "attaque_normale": {
       "nom": "Entaille dévastatrice",
       "clé_image": "RedSSRKusakabeNormalAttack1",
-      "effet": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 88,62 % du taijutsu (2 coups au total)\n\nProlonge de 1 tour les effets suivants appliqués à la même cible :\n· Augmentation des dégâts subis de type « 幻 » (Rouge) (Kusakabe)\n※ Ne s'active pas pendant 3 tours après avoir pris effet\n\nRécupère 10 d'énergie occulte pour soi-même (sans limite)",
-      "effet_niv10": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 150,00 % du taijutsu (2 coups au total)\n\nProlonge de 1 tour les effets suivants appliqués à la même cible :\n· Augmentation des dégâts subis de type « 幻 » (Rouge) (Kusakabe)\n※ Ne s'active pas pendant 3 tours après avoir pris effet\n\nRécupère 10 d'énergie occulte pour soi-même (sans limite)"
+      "effet": "Inflige des dégâts d'attaque au corps à corps à l’ennemi ciblé équivalant à 88,62 % du taijutsu (2 coups au total)\n\nProlonge de 1 tour les effets suivants appliqués à la même cible :\n· Augmentation des dégâts subis de type « 幻 » (Rouge) (Kusakabe)\n※ Ne s'active pas pendant 3 tours après avoir pris effet\n\nRécupère 10 d'énergie occulte pour soi-même (peut dépasser la limite)",
+      "effet_niv10": "Inflige des dégâts d'attaque au corps à corps à l’ennemi ciblé équivalant à 150,00 % du taijutsu (2 coups au total)\n\nProlonge de 1 tour les effets suivants appliqués à la même cible :\n· Augmentation des dégâts subis de type « 幻 » (Rouge) (Kusakabe)\n※ Ne s'active pas pendant 3 tours après avoir pris effet\n\nRécupère 10 d'énergie occulte pour soi-même (peut dépasser la limite)"
     },
     "compétences": [
       {
@@ -561,15 +560,15 @@
         "nom": "Entailles continues",
         "clé_image": "RedSSRKusakabeS2",
         "coût_énergie": 25,
-        "effet": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 265,77 % du taijutsu (3 coups au total)\nApplique une augmentation de 8,52 % des dégâts subis de type « 幻 » (Rouge) (Kusakabe) à ces ennemis pendant 4 tours",
-        "effet_niv10": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à 450,00 % du taijutsu (3 coups au total)\nApplique une augmentation de 15,00 % des dégâts subis de type « 幻 » (Rouge) (Kusakabe) à ces ennemis pendant 4 tours"
+        "effet": "Inflige des dégâts d'attaque au corps à corps à l’ennemi ciblé équivalant à 265,77 % du taijutsu (3 coups au total)\nApplique une augmentation de 8,52 % des dégâts subis de type « 幻 » (Rouge) (Kusakabe) à l’ennemi ciblé pendant 4 tours",
+        "effet_niv10": "Inflige des dégâts d'attaque au corps à corps à l’ennemi ciblé équivalant à 450,00 % du taijutsu (3 coups au total)\nApplique une augmentation de 15,00 % des dégâts subis de type « 幻 » (Rouge) (Kusakabe) à l’ennemi ciblé pendant 4 tours"
       }
     ],
     "ultime": {
-      "nom": "Frappe frénétique : Éclair unique",
+      "nom": "Frappe frénétique",
       "clé_image": "RedSSRKusakabeUlt1",
-      "effet": "Inflige des dégâts d'attaque au corps à corps à tous les ennemis équivalant à 886,02 % du taijutsu\nApplique une augmentation de 8,52 % des dégâts subis de type « 幻 » (Rouge) (Kusakabe) à ces ennemis pendant 4 tours\nApplique une baisse de 12,17 % de la résistance aux CRIT (Kusakabe) à ces ennemis pendant 4 tours (écrasement)\n\nApplique une augmentation de l'efficacité de consommation d'énergie occulte à soi-même pendant 4 tours\nApplique Attraction à soi-même pendant 1 tour\n\n▼ Lorsque soi-même n'est pas dans l'état « Territoire simple »\nApplique l'état « Territoire simple » à soi-même pendant 4 tours à la fin de la compétence",
-      "effet_niv10": "Inflige des dégâts d'attaque au corps à corps à tous les ennemis équivalant à 1500,00 % du taijutsu\nApplique une augmentation de 15,00 % des dégâts subis de type « 幻 » (Rouge) (Kusakabe) à ces ennemis pendant 4 tours\nApplique une baisse de 20,00 % de la résistance aux CRIT (Kusakabe) à ces ennemis pendant 4 tours (écrasement)\n\nApplique une augmentation de l'efficacité de consommation d'énergie occulte à soi-même pendant 4 tours\nApplique Attraction à soi-même pendant 1 tour\n\n▼ Lorsque soi-même n'est pas dans l'état « Territoire simple »\nApplique l'état « Territoire simple » à soi-même pendant 4 tours à la fin de la compétence"
+      "effet": "Inflige des dégâts d'attaque au corps à corps à tous les ennemis équivalant à 886,02 % du taijutsu\nApplique une augmentation de 8,52 % des dégâts subis de type « 幻 » (Rouge) (Kusakabe) à ces ennemis pendant 4 tours\nApplique une baisse de 12,17 % de la résistance aux CRIT (Kusakabe) à ces ennemis pendant 4 tours (non cumulable)\n\nRéduit le coût en énergie occulte des compétences de Kusakabe pendant 4 tours\nProvoque tous les ennemis pendant 1 tour\n\n▼ Lorsque soi-même n'est pas dans l'état « Territoire simple »\nApplique l'état « Territoire simple » à soi-même pendant 4 tours à la fin de la compétence",
+      "effet_niv10": "Inflige des dégâts d'attaque au corps à corps à tous les ennemis équivalant à 1500,00 % du taijutsu\nApplique une augmentation de 15,00 % des dégâts subis de type « 幻 » (Rouge) (Kusakabe) à ces ennemis pendant 4 tours\nApplique une baisse de 20,00 % de la résistance aux CRIT (Kusakabe) à ces ennemis pendant 4 tours (non cumulable)\n\nRéduit le coût en énergie occulte des compétences de Kusakabe pendant 4 tours\nProvoque tous les ennemis pendant 1 tour\n\n▼ Lorsque soi-même n'est pas dans l'état « Territoire simple »\nApplique l'état « Territoire simple » à soi-même pendant 4 tours à la fin de la compétence"
     },
     "compétences_auto": [
       {
@@ -582,24 +581,24 @@
         "indice": 2,
         "nom": "Territoire simple",
         "clé_image": "SimpleDomainAutoSkill1",
-        "effet": "▼ Au début du combat\nApplique l'état « Territoire simple » à soi-même pendant 4 tours\n\n▼ Dans l'état « Territoire simple », confère les effets suivants\n· Réduction de 40,00 % des dégâts de jujutsu subis\n· Augmentation de 30,00 % du taijutsu\n· Augmentation de 25,00 % du taux de CRIT\n· État de contre-attaque (4 tours / 2 fois)\n· Augmentation de l'efficacité de consommation d'énergie occulte de la compétence 2 « Style de l'Ombre nouvelle : « Dégainer la lame » »\n· Annule les effets continus de l'Extension du Territoire des ennemis sur soi-même\n· Annule les effets d'invalidation de l'annulation d'attaque causés par l'Extension du Territoire / l'Amplification de territoire des ennemis\n※ Le montant des effets augmente avec le niveau de la compétence 2 « Style de l'Ombre nouvelle : « Dégainer la lame » »\n\n▼ Lorsqu'un ennemi active une Extension du Territoire, ou tant qu'un ennemi est dans une Extension du Territoire\nSi soi-même n'est pas dans l'état « Territoire simple »\nApplique l'état « Territoire simple » à soi-même pendant 4 tours\n\n▼ Lorsque soi-même est dans l'état « Territoire simple » / lorsque l'énergie occulte est d'au moins 5 / lorsque les PV sont d'au moins 20 % / lorsque soi-même subit une attaque à distance\nActive « Parade » avec les effets suivants\nApplique une réduction de 50,00 % des dégâts d'attaque à distance subis à soi-même\nConsomme 5 d'énergie occulte de soi-même\n※ En cas de dégâts qui réduiraient les PV à 0, les PV restent à 1"
+        "effet": "▼ Au début du combat\nApplique l'état « Territoire simple » à soi-même pendant 4 tours\n\n▼ Dans l'état « Territoire simple », confère les effets suivants\n· Réduction de 40,00 % des dégâts de jujutsu subis\n· Augmentation de 30,00 % du taijutsu\n· Augmentation de 25,00 % du taux de CRIT\n· État de contre-attaque (2 fois)\n· Réduction du coût en énergie occulte de la compétence « Style de l'Ombre nouvelle : « Dégainer la lame » »\n· Annule les effets continus de l'Extension du Territoire des ennemis sur soi-même\n· Annule les effets d'invalidation de l'annulation d'attaque causés par l'Extension du Territoire / l'Amplification de territoire des ennemis\n※ Le montant des effets augmente avec le niveau de la compétence 2 « Style de l'Ombre nouvelle : « Dégainer la lame » »\n\n▼ Lorsqu’un ennemi active une Extension du Territoire\nSi soi-même n'est pas dans l'état « Territoire simple »\nApplique l'état « Territoire simple » à soi-même pendant 4 tours\n\n▼ Lorsque soi-même est dans l'état « Territoire simple » / lorsque l'énergie occulte est d'au moins 5 / lorsque les PV sont d'au moins 20 % / lorsque soi-même subit une attaque à distance\nApplique une réduction de 50,00 % des dégâts d'attaque à distance subis à soi-même\nConsomme 5 d'énergie occulte de soi-même\n※ En cas de dégâts qui réduiraient les PV à 0, les PV restent à 1"
       },
       {
         "indice": 3,
         "nom": "Couverture",
         "clé_image": "CoverAutoSkillIcon1",
-        "effet": "▼ Lorsque soi-même est dans l'état « Territoire simple » / lorsque l'énergie occulte est d'au moins 10 / lorsque les PV sont d'au moins 20 %\nSi un allié (autre que soi-même) devait être mis hors combat par une attaque à cible unique, annule cette attaque\n※ Ne s'active pas pendant 3 tours après avoir pris effet\n\nApplique les effets suivants à soi-même :\n· Consomme 10 d'énergie occulte\n· Subit des dégâts équivalant à 20,00 % des PV (ne se retire pas du combat en subissant ces dégâts)"
+        "effet": "▼ Lorsque soi-même est dans l'état « Territoire simple » / lorsque l'énergie occulte est d'au moins 10 / lorsque les PV sont d'au moins 20 %\nSi un allié (autre que soi-même) devait être mis hors combat par une attaque, annule cette attaque\n※ Ne s'active pas pendant 3 tours après avoir pris effet\n\nApplique les effets suivants à soi-même :\n· Consomme 10 d'énergie occulte\n· Subit des dégâts équivalant à 20,00 % des PV (ne se retire pas du combat en subissant ces dégâts)"
       },
       {
         "indice": 4,
         "nom": "Amélioration des CRIT",
         "clé_image": "CritUp",
-        "effet": "▼ Lorsque soi-même réussit un CRIT (2 fois seulement pendant le tour)\nApplique une augmentation de 45,00 % du taijutsu à tous les alliés de type « 幻 » (Rouge) pendant 4 tours\nApplique une augmentation de 10,00 % du taux de CRIT à tous les alliés de type « 幻 » (Rouge) pendant 4 tours\n\nApplique une augmentation de 10,00 % du taux de CRIT à soi-même pendant 4 tours\n※ Plusieurs CRIT au sein d'une même compétence ne comptent que pour 1 fois"
+        "effet": "▼ Lorsque soi-même réussit un CRIT (2 fois seulement pendant le tour)\nApplique une augmentation de 45,00 % du taijutsu à tous les alliés de type « 幻 » (Rouge) pendant 4 tours\nApplique une augmentation de 10,00 % du taux de CRIT à tous les alliés de type « 幻 » (Rouge) pendant 4 tours\n\nApplique une augmentation de 10,00 % du taux de CRIT à soi-même pendant 4 tours"
       }
     ],
     "ultime_coopérative": {
-      "effet": "Inflige des dégâts d'attaque au corps à corps à tous les ennemis équivalant à 320 % du taijutsu\nApplique une augmentation de 40 % du taijutsu à soi-même et au partenaire de l'ultime coopérative (3 tours)\nRécupère 10 d'énergie occulte pour soi-même et le partenaire de l'ultime coopérative",
-      "effet_renforcé": ""
+      "effet": "Inflige à tous les ennemis 192 % du taijutsu en dégâts au corps à corps.\nAugmente de 30 % le taijutsu de Kusakabe et du partenaire de l’ultime coopérative (3 tours).",
+      "effet_renforcé": "Inflige à tous les ennemis 320 % du taijutsu en dégâts au corps à corps.\nAugmente de 40 % le taijutsu de Kusakabe et du partenaire de l’ultime coopérative (3 tours).\nKusakabe et son partenaire récupèrent chacun 10 points d’énergie occulte."
     },
     "analyse": [],
     "histoire": "Un exorciste de grade 1 qui enseigne au lycée préfectoral de jujutsu de Tokyo.",

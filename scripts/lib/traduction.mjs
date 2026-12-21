@@ -112,7 +112,7 @@ export function uniqueWordIndex(text, part) {
 
 const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 
-export function createTranslator(glossaire, { deepl = {}, deeplNames = {} } = {}) {
+export function createTranslator(glossaire, { deepl = {}, deeplNames = {}, composeFragments = true } = {}) {
   const manual = new Map(Object.entries(glossaire['lignes_manuelles'] || {}).map(([k, v]) => [lookupKey(k), v]));
   const lines = new Map(Object.entries(glossaire['lignes'] || {}).map(([k, v]) => [lookupKey(k), v]));
   const deeplLines = new Map(Object.entries(deepl).map(([k, v]) => [lookupKey(k), v]));
@@ -158,7 +158,7 @@ export function createTranslator(glossaire, { deepl = {}, deeplNames = {} } = {}
     const lk = lookupKey(key);
     if (manual.has(lk)) return manual.get(lk) == null ? { fr: en, source: 'anglais' } : { fr: fillNumbers(manual.get(lk), nums), source: 'manuel' };
     if (lines.has(lk)) return { fr: fillNumbers(lines.get(lk), nums), source: 'glossaire' };
-    const c = compose(key);
+    const c = composeFragments ? compose(key) : null;
     if (c) return { fr: fillNumbers(c.fr, nums), source: 'composée', cadre: c.frame };
     if (deeplLines.has(lk)) return { fr: fillNumbers(deeplLines.get(lk), nums), source: 'deepl' };
     pending.set(lk, key);
