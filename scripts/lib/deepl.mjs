@@ -36,7 +36,7 @@ const xmlUnescape = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Contexte transmis à DeepL (non traduit) : lève les ambiguïtés du vocabulaire de jeu.
-export const CONTEXT = 'Skill effect descriptions from the turn-based mobile RPG "Jujutsu Kaisen Phantom Parade". Each text is a single line of a skill description. Taijutsu and Jujutsu are stats, Break is a gauge, Counts are stacks of a state.';
+export const CONTEXT = 'Effect descriptions from the turn-based mobile RPG "Jujutsu Kaisen Phantom Parade". Each text is one line of the description. Conditions, targets, timings, durations, hit counts and restrictions define the game rules; keep them explicit without adding explanations or implied effects. Taijutsu and Jujutsu are stats, BREAK is a gauge, and Counts are stacks of a state.';
 
 // Termes connus (noms de compétences, vocabulaire du jeu) remplacés par leur équivalent FR dans une balise ignorée :
 // DeepL ne les retraduit pas, la traduction reste cohérente avec le reste du site.

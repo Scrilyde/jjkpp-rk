@@ -97,11 +97,11 @@
     "Consumes {0} Cursed Energy": "Consomme {0} d'énergie occulte",
     "Counter Status:": "État de Contre :",
     "Cursed Energy Cost: {0}": "Coût en énergie occulte : {0}",
-    "Deals {0}% Jujutsu Damage to all enemies": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à {0} % du jujutsu",
-    "Deals {0}% Jujutsu Damage to the selected enemy": "Inflige des dégâts à l'ennemi ou aux ennemis ciblés équivalant à {0} % du jujutsu",
+    "Deals {0}% Jujutsu Damage to all enemies": "Inflige à tous les ennemis des dégâts équivalant à {0} % du jujutsu",
+    "Deals {0}% Jujutsu Damage to the selected enemy": "Inflige à l'ennemi ciblé des dégâts équivalant à {0} % du jujutsu",
     "Deals {0}% Melee Jujutsu Damage to the selected enemy": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé équivalant à {0} % du jujutsu",
     "Deals {0}% melee Taijutsu Damage to all enemies": "Inflige des dégâts d'attaque au corps à corps à tous les ennemis équivalant à {0} % du taijutsu",
-    "Deals {0}% Melee Taijutsu Damage to the Combo Ally's selected enemy": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé par la compétence du partenaire de l'ultime coopérative (ou à tous les ennemis si le partenaire n'a pas de cible) équivalant à {0} % du taijutsu",
+    "Deals {0}% Melee Taijutsu Damage to the Combo Ally's selected enemy": "Inflige à l'ennemi ciblé par le partenaire de l'ultime coopérative des dégâts de taijutsu au corps à corps équivalant à {0} % du taijutsu",
     "Deals {0}% Melee Taijutsu Damage to the selected enemy": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé équivalant à {0} % du taijutsu",
     "Deals {0}% melee Taijutsu Damage to the selected enemy ({1} Hits)": "Inflige des dégâts d'attaque au corps à corps à l'ennemi ciblé (ou aux ennemis ciblés) équivalant à {0} % du taijutsu ({1} coups au total)",
     "Deals {0}% ranged Jujutsu Damage to all enemies": "Inflige des dégâts d'attaque à distance à tous les ennemis équivalant à {0} % du jujutsu",
@@ -143,7 +143,7 @@
     "Increases own Damage Dealt by {0}% ({1} Turns),": "Applique une augmentation de {0} % des dégâts infligés à soi-même ({1} tours)",
     "Increases own Jujutsu Stat by {0}%": "Applique une augmentation de {0} % du jujutsu à soi-même",
     "Increases own Taijutsu Stat by {0}% ({1} Turns)": "Applique une augmentation de {0} % du taijutsu à soi-même pendant {1} tours",
-    "Increases the selected enemy's Break Damage Received by {0}% ({1} Turns)": "Applique une augmentation de {0} % des dégâts de BREAK subis ({1} tours)",
+    "Increases the selected enemy's Break Damage Received by {0}% ({1} Turns)": "Augmente de {0} % les dégâts de BREAK subis par l'ennemi ciblé ({1} tours)",
     "Increases the selected enemy's Jujutsu damage received by {0}% ({1} Turns)": "Applique une augmentation de {0} % des dégâts de jujutsu subis à ces ennemis pendant {1} tours",
     "Increases the selected enemy's Taijutsu Damage Received by {0}% ({1} Turns)": "Applique une augmentation de {0} % des dégâts de taijutsu subis à ces ennemis pendant {1} tours",
     "Recovers own and Combo Ally's Cursed Energy by {0}": "Récupère {0} d'énergie occulte pour soi-même et le partenaire de l'ultime coopérative",
@@ -1723,16 +1723,24 @@
       "dégâts de BREAK"
     ],
     [
-      "résistance aux coups critiques",
+      "jauge de rupture",
+      "jauge de BREAK"
+    ],
+    [
+      "résistance (?:aux coups critiques|aux critiques)",
       "résistance aux CRIT"
     ],
     [
-      "taux de coups? critiques?",
+      "(?:taux|chances?) de (?:coups? )?critiques?",
       "taux de CRIT"
     ],
     [
       "dégâts (?:de coups? )?critiques",
       "dégâts CRIT"
+    ],
+    [
+      "\\bcoups? critiques?\\b",
+      "CRIT"
     ],
     [
       "énergie (?:maudite|occulte maudite)",

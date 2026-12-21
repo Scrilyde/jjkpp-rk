@@ -71,7 +71,7 @@ async function main() {
   for (const key of missing) warnings.push(`Illustration introuvable : ${key} (ancienne URL conservée si disponible).`);
   let cache = readCache(CACHE), translations = 0;
   const build = () => {
-    const tr = createTranslator(glossaire, { deepl: cache.lignes, deeplNames: cache.noms });
+    const tr = createTranslator(glossaire, { deepl: cache.lignes, deeplNames: cache.noms, composeFragments: false });
     const memories = [...targets.values()].map(e => buildMemory({ ...e, content: pages[e.title].content, images, previous: byTitle.get(e.title) }, tr));
     return { tr, memories };
   };

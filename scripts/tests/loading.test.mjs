@@ -260,6 +260,39 @@ test('les deux compétences du duo augmentent l’intensité de l’effet des di
   }
 });
 
+test('le kit du duo affiche ses bonus, son ultime et sa consommation de jauge', async () => {
+  const b = browser(response);
+  await b.api.loadCollection('personnages');
+  const duo = b.api.records().find(record => record.id === 'YellowSSRYujiMegumiArt1');
+  for (const query of ['', 'niv=10']) {
+    const kit = b.api.ficheKit(duo, query).kit.replace(/<[^>]+>/g, '');
+    assert.match(kit, /50\s% les dégâts de BREAK du duo/);
+    assert.match(kit, /dernier coup de taijutsu/);
+    assert.match(kit, /Vide la jauge du duo/);
+    assert.match(kit, /20\s% le taijutsu et le jujutsu du duo.*jusqu’à 50\s% à 6 tours/s);
+    assert.match(kit, /256\s%.*30\s% le taux de CRIT.*384\s%.*40\s% le taux de CRIT/s);
+    assert.doesNotMatch(kit, /110 points de jauge d['’]ultime/);
+  }
+});
+
+test('les fiches de Naoya et Kusakabe conservent leurs cibles et effets distincts', async () => {
+  const b = browser(response);
+  await b.api.loadCollection('personnages');
+  const naoya = b.api.records().find(record => record.id === 'BlueSSRNaoyaArt1');
+  const kusakabe = b.api.records().find(record => record.id === 'RedSSRKusakabeArt1');
+  for (const query of ['', 'niv=10']) {
+    const naoyaKit = b.api.ficheKit(naoya, query).kit.replace(/<[^>]+>/g, '');
+    assert.match(naoyaKit, /dégâts de BREAK/);
+    assert.match(naoyaKit, /Charges de « Sorcellerie de projection » : \+3 \(jusqu&#39;à 24\)/);
+    assert.doesNotMatch(naoyaKit, /ou aux ennemis ciblés/);
+    const kusakabeKit = b.api.ficheKit(kusakabe, query).kit.replace(/<[^>]+>/g, '');
+    assert.match(kusakabeKit, /Provoque tous les ennemis pendant 1 tour/);
+    assert.match(kusakabeKit, /résistance aux CRIT \(Kusakabe\).*\(non cumulable\)/);
+    assert.match(kusakabeKit, /192\s%.*30\s% le taijutsu.*320\s%.*40\s% le taijutsu/s);
+    assert.doesNotMatch(kusakabeKit, /ou aux ennemis ciblés/);
+  }
+});
+
 test('Dominion of Space ouvre la nouvelle fiche Gojo avec ses visuels et ses niveaux', async () => {
   const b = browser(response);
   b.location.hash = '#/fiche/RedSSRGojoArt2';
@@ -273,12 +306,15 @@ test('Dominion of Space ouvre la nouvelle fiche Gojo avec ses visuels et ses niv
   assert.ok(card.includes(`data-card-animation="${gojo.art}"`));
   assert.ok(card.includes('src="assets/images/stills/RedSSRGojoArt2.webp"'));
   assert.match(b.api.ficheIconAttrs(gojo), /^src="https:\/\/cdn\.jjkppdb\.com\/character_icons\/RedSSRGojoIcon2\.png"/);
-  assert.match(b.api.ficheKit(gojo, '').kit, /443 %/);
+  assert.match(b.api.ficheKit(gojo, '').kit, /443\s%/);
   const { kit: base } = b.api.ficheKit(gojo, 'niv=10');
-  assert.match(base, /750 %/);
+  assert.match(base, /750\s%/);
+  assert.match(base, /dégâts de BREAK subis par l’ennemi ciblé/);
+  assert.match(base, /ne peut être ni renforcé ni affaibli/);
+  assert.match(base, /ressource non précisée dans le texte source/);
   assert.match(base, /1 750\s%.*125\s%/s);
   assert.match(base, /Retrait stratégique \(Éveil SP\)/);
-  assert.match(base, /À partir de l’éveil 1, au début du tour suivant le départ de Gojo/);
+  assert.match(base, /À partir de l’éveil 1, quand Gojo quitte le champ de bataille/);
   assert.doesNotMatch(base, /220 points/);
   const { kit: awakened } = b.api.ficheKit(gojo, 'niv=10&version=modifiee');
   assert.match(awakened, /data-t="Éveil SP"/);
@@ -310,13 +346,15 @@ test('la carte du Geto rouge anime son illustration au survol et sa fiche affich
     const { kit: renderedKit } = b.api.ficheKit(geto, query);
     const levelTen = query.includes('niv=10');
     const awakened = query.includes('version=modifiee');
-    assert.equal((renderedKit.match(/à partir de 60 d’énergie occulte/g) || []).length, 3);
-    assert.match(renderedKit, /à partir de 80 d’énergie occulte/);
+    assert.equal((renderedKit.match(/à 60 points d’énergie occulte/g) || []).length, 3);
+    assert.match(renderedKit, /à 80 points d’énergie occulte/);
+    assert.match(renderedKit, /résistance aux CRIT/);
     assert.match(renderedKit, /data-t="Éveil SP"/);
     assert.doesNotMatch(renderedKit, /data-t="[^"]*Tamamo-no-Mae/);
-    for (const [levelOne, levelTenValue] of [[/29,1\s%/, /16\s%/], [/31,2\s%/, /75\s%/], [/47,6\s%/, /120\s%/]]) {
-      assert.match(renderedKit, levelTen ? levelTenValue : levelOne, query);
-      assert.doesNotMatch(renderedKit, levelTen ? levelOne : levelTenValue, query);
+    const kitText = renderedKit.replace(/<[^>]+>/g, '');
+    for (const [levelOne, levelTenValue] of [[/29,1\s%/, /16\s%/], [/31,2\s%/, /75\s%/], [/47,6\s% du taijutsu et 120\s% du jujutsu/, /120\s% du taijutsu et 120\s% du jujutsu/]]) {
+      assert.match(kitText, levelTen ? levelTenValue : levelOne, query);
+      assert.doesNotMatch(kitText, levelTen ? levelOne : levelTenValue, query);
     }
     assert.match(renderedKit, levelTen || awakened ? /600\s%.*780\s%/s : /232,2\s%/, query);
     if (awakened) {
@@ -492,11 +530,11 @@ test('les sept souvenirs retraduits s’affichent intégralement en français', 
   view.querySelector = () => ({ focus() {} });
   const names = {
     'Family Gathering': 'Réunion de famille',
-    'Cooling Down While Gazing Up at the Sky': 'Un moment au frais, les yeux vers le ciel',
-    'Illusory Alliance Battle - Shibuya Incident': 'Combat d’alliances illusoires – Le drame de Shibuya',
+    'Cooling Down While Gazing Up at the Sky': 'Se rafraîchir en levant les yeux vers le ciel',
+    'Illusory Alliance Battle - Shibuya Incident': 'Bataille d’alliances illusoires – Incident de Shibuya',
     'Intertwining Illusions': 'Illusions entremêlées',
     'Hungry Trio': 'Le trio affamé',
-    'Twilight Sprint': 'Course au crépuscule',
+    'Twilight Sprint': 'Sprint au crépuscule',
     'Those Who Swim Through the Vortex of Chaos': 'Ceux qui nagent dans le tourbillon du chaos',
   };
   for (const [original, french] of Object.entries(names)) {
@@ -505,6 +543,12 @@ test('les sept souvenirs retraduits s’affichent intégralement en français', 
     b.api.renderMemory(record);
     assert.ok(view.innerHTML.includes(`<h1 tabindex="-1">${french}</h1>`), original);
     assert.doesNotMatch(view.innerHTML, /en-badge|\b(?:LB[13]|Level 80)\b|\bCD:/, original);
+    if (record.d.effets.some(effect => /Critical Hit/i.test(effect.effet_en))) assert.match(view.innerHTML, /\bCRIT\b/, original);
+    const numbersPerLine = text => text.replaceAll('première année', '1re année').split('\n')
+      .map(line => (line.match(/\d+(?:[.,]\d+)?/g) || []).map(value => Number(value.replace(',', '.'))));
+    for (const effect of record.d.effets) {
+      assert.deepEqual(numbersPerLine(effect.effet), numbersPerLine(effect.effet_en), `${original} : ${effect.nom}`);
+    }
   }
 });
 
