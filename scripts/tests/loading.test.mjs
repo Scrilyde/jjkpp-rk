@@ -45,6 +45,13 @@ test('les personnages affichent leur épithète anglaise dans le catalogue', asy
   assert.equal(gakuganji.d.titre, '(Crafty Rock) Yoshinobu Gakuganji');
   assert.match(browserContext.api.cardHTML(gakuganji), /\(Crafty Rock\)/);
   assert.equal(records.find(record => record.id === 'GreenSSRMiwaArt1').epi, 'Sprinting');
+  const geto = records.find(record => record.id === 'RedSSRGetoArt1');
+  assert.equal(geto.epi, 'The Worst Curse User');
+  assert.equal(geto.d.titre, '(The Worst Curse User) Suguru Geto');
+  assert.match(browserContext.api.cardHTML(geto), /<div class="epi">\(The Worst Curse User\)<\/div>/);
+  assert.match(browserContext.api.tableHTML([geto]), /<div class="epi">\(The Worst Curse User\)<\/div>/);
+  const teenNanami = records.find(record => record.epi === 'Promising New Student');
+  assert.equal(teenNanami.d.titre, '(Promising New Student) Kento Nanami (Teen)');
 });
 
 test('les cartes et le tableau affichent les titres originaux des souvenirs', async () => {
@@ -347,7 +354,6 @@ test('la carte du Geto rouge anime son illustration au survol et sa fiche affich
   const geto = b.api.records().find(record => record.id === b.renders[0]);
   assert.equal(geto.name, 'Suguru Geto');
   assert.equal(geto.el, 'Rouge');
-  assert.match(b.api.cardHTML(geto, 0), /Le pire des utilisateurs de fléaux/);
   assert.match(geto.search, /the worst curse user/);
   assert.match(b.api.cardHTML(geto, 0), /data-card-animation="[^"]*RedSSRGetoArt1\.gif/);
   assert.ok(b.api.cardHTML(geto, 0).includes('src="assets/images/stills/RedSSRGetoArt1.webp"'));
