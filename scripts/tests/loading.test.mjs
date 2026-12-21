@@ -47,6 +47,20 @@ test('les personnages affichent leur épithète anglaise dans le catalogue', asy
   assert.equal(records.find(record => record.id === 'GreenSSRMiwaArt1').epi, 'Sprinting');
 });
 
+test('les cartes et le tableau affichent les titres originaux des souvenirs', async () => {
+  const context = browser(url => url.includes('souvenirs')
+    ? Promise.resolve({ ok: true, json: async () => [{ ...memories[0], nom: 'Réunion de famille' }] })
+    : response(url));
+  context.location.hash = '#/?collection=souvenirs';
+  await context.api.onRoute();
+  const records = context.api.visibleOrder();
+  assert.equal(records[0].name, 'Family Gathering');
+  for (const html of [context.api.cardHTML(records[0]), context.api.tableHTML(records)]) {
+    assert.match(html, />Family Gathering</);
+    assert.doesNotMatch(html, /Réunion de famille/);
+  }
+});
+
 test('les portraits des fiches utilisent JJKPPDB sans remplacer les icônes d’origine', async () => {
   const b = browser(response);
   await b.api.loadCollection('personnages');
@@ -523,7 +537,7 @@ test('les fiches des souvenirs réservent le GIF et le WebP animé au survol de 
   }
 });
 
-test('les sept souvenirs retraduits s’affichent intégralement en français', async () => {
+test('les fiches des sept souvenirs conservent le titre anglais et les effets en français', async () => {
   const b = browser(response);
   await b.api.loadCollection('souvenirs');
   const view = b.document.getElementById('view');
@@ -539,9 +553,12 @@ test('les sept souvenirs retraduits s’affichent intégralement en français', 
   };
   for (const [original, french] of Object.entries(names)) {
     const record = b.api.records().find(record => record.id === `souvenir-${original}`);
-    assert.equal(record.name, french);
+    assert.equal(record.d.nom, original);
+    assert.equal(record.name, original);
     b.api.renderMemory(record);
-    assert.ok(view.innerHTML.includes(`<h1 tabindex="-1">${french}</h1>`), original);
+    assert.ok(view.innerHTML.includes(`<h1 tabindex="-1">${original}</h1>`), original);
+    assert.ok(!view.innerHTML.includes(french), original);
+    assert.equal(b.document.title, `${original} · Souvenir · JJKPP [RK]`);
     assert.doesNotMatch(view.innerHTML, /en-badge|\b(?:LB[13]|Level 80)\b|\bCD:/, original);
     if (record.d.effets.some(effect => /Critical Hit/i.test(effect.effet_en))) assert.match(view.innerHTML, /\bCRIT\b/, original);
     const numbersPerLine = text => text.replaceAll('première année', '1re année').split('\n')

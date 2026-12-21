@@ -26,19 +26,27 @@ test('bonus, effets ajustés, recharge et déblocages suivent le schéma du site
   assert.equal(m.url_image, 'art.gif');
 });
 
-test('une traduction manuelle inchangée et les URL de secours sont conservées', () => {
+test('le titre original remplace le nom traduit sans affecter les effets ni les URL', () => {
   const previous = { id: 'stable-id', nom: 'Fierté', url_image: 'old.gif', url_icône: 'old.png', effets: [
     { nom: 'Effet actif', effet_en: 'Old effect', effet: 'Traduction manuelle' },
     { nom: 'Effet actif renforcé', déblocage: 'Débloqué après 3 dépassements de limite' },
   ] };
   const m = buildMemory({ title: 'Renamed Pride', content, previous }, translator);
   assert.equal(m.id, 'stable-id');
-  assert.equal(m.nom, 'Fierté');
+  assert.equal(m.titre, 'Pride');
+  assert.equal(m.nom, 'Pride');
   assert.equal(m.effets[0].effet, 'Traduction manuelle');
   assert.equal(m.effets[1].effet, 'FR: Stronger');
   assert.equal(m.effets[1].déblocage, 'Débloqué après 3 dépassements de limite');
   assert.equal(m.url_image, 'old.gif');
   assert.equal(m.url_icône, 'old.png');
+});
+
+test('le titre anglais du catalogue prime sur le nom de la page wiki', () => {
+  const memory = buildMemory({ title: 'Renamed Pride', content, previous: { titre: 'Proud Heart', nom: 'Fierté' } }, translator);
+  assert.equal(memory.titre, 'Proud Heart');
+  assert.equal(memory.nom, 'Proud Heart');
+  assert.equal(memory.page_wiki, 'Renamed Pride');
 });
 
 test('les fiches incomplètes ou hors SSR interrompent la synchronisation', () => {

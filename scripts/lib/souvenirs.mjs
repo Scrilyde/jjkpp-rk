@@ -29,6 +29,7 @@ export function buildMemory({ title, content, icon, images = {}, previous }, tr)
       [1, 2, 3].some(i => !(`Stat ${i}` in w) || (!isBlank(w[`Stat ${i}`]) && !/\d+(?:[.,]\d+)?\s*[%％]/.test(w[`Stat ${i}`])))) {
     throw new Error(`Fiche souvenir SSR incomplète : ${title}`);
   }
+  const originalTitle = previous?.titre || cleanWikitext(w['Memory Name']) || title;
   const art = cleanWikitext(w['Card Art']) || previous?.['clé_image'] || null;
   const effects = EFFECTS.flatMap(([nom, déblocage, key, cd]) => {
     const en = cleanWikitext(w[key]);
@@ -40,8 +41,8 @@ export function buildMemory({ title, content, icon, images = {}, previous }, tr)
   return {
     ...previous,
     id: previous?.id || `souvenir-${title}`,
-    titre: previous?.titre || title,
-    nom: previous?.nom || cleanWikitext(w['Memory Name']) || title,
+    titre: originalTitle,
+    nom: originalTitle,
     rareté: 'SSR',
     date_de_sortie: normalizeDate(w['Release Date']) || previous?.date_de_sortie || cleanWikitext(w['Release Date']),
     bonus: Object.fromEntries(['pv', 'tai', 'juj'].map((k, i) => [k, cleanWikitext(w[`Stat ${i + 1}`]).replaceAll('％', '%')])),
