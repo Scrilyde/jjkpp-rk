@@ -1,5 +1,87 @@
 [
   {
+    "id": "souvenir-Theme Park Infiltration Operation",
+    "titre": "Theme Park Infiltration Operation",
+    "nom": "Theme Park Infiltration Operation",
+    "rareté": "SSR",
+    "date_de_sortie": "28-12-2026",
+    "bonus": {
+      "pv": "36.60%\n(Level 80)",
+      "tai": "36.60%\n(Level 80)",
+      "juj": "36.60%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "8",
+        "effet_en": "When Command Skill or Ultimate Skill are activated,\nIncreases all \"夜\" (Green) allies' Damage Dealt by 5% (2 Turns)",
+        "effet": "When Command Skill or Ultimate Skill are activated,\nIncreases all \"夜\" (Green) allies' Damage Dealt by 5% (2 Turns)"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "8",
+        "effet_en": "When Command Skill or Ultimate Skill are activated,\nIncreases all \"夜\" (Green) allies' Damage Dealt by 10% (2 Turns)",
+        "effet": "When Command Skill or Ultimate Skill are activated,\nIncreases all \"夜\" (Green) allies' Damage Dealt by 10% (2 Turns)"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "At the start of turn, if self is receiving a decrease of \"Taijutsu Stat\" or \"Jujutsu Stat\"\n(Twice per Battle)\n\nDecrease \"Taijutsu Stat\" State:\nIncreases own Taijutsu Stat by 15% (2 Turns)\n\nDecrease \"Jujutsu Stat\" State:\nIncreases own Jujutsu Stat by 15% (2 Turns)\n\nCooldown: 5 Turns",
+        "effet": "At the start of turn, if self is receiving a decrease of \"Taijutsu Stat\" or \"Jujutsu Stat\"\n(Twice per Battle)\n\nDecrease \"Taijutsu Stat\" State:\nApplique une augmentation de 15 % du taijutsu à soi-même pendant 2 tours\n\nDecrease \"Jujutsu Stat\" State:\nIncreases own Jujutsu Stat by 15% (2 Turns)\n\nCooldown: 5 Turns"
+      }
+    ],
+    "clé_image": "ThemeParkInfiltration",
+    "clé_icône": "ThemeParkInfiltrationIcon.png",
+    "page_wiki": "Theme Park Infiltration Operation",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Theme_Park_Infiltration_Operation",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/1/15/ThemeParkInfiltrationIcon.png/revision/latest?cb=20261228083142",
+    "url_image": null
+  },
+  {
+    "id": "souvenir-Letting Loose After School!",
+    "titre": "Letting Loose After School!",
+    "nom": "Letting Loose After School!",
+    "rareté": "SSR",
+    "date_de_sortie": "28-12-2026",
+    "bonus": {
+      "pv": "30.22%\n(Level 80)",
+      "tai": "41.20%\n(Level 80)",
+      "juj": "41.20%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "6",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu & Jujutsu Stat by 20% (3 Turns)\n\nIf the equipped character is a 'Tokyo Jujutsu High Year 1',\nIncreases own Taijutsu & Jujutsu Stat by 10% (3 Turns)",
+        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu & Jujutsu Stat by 20% (3 Turns)\n\nIf the equipped character is a 'Tokyo Jujutsu High Year 1',\nIncreases own Taijutsu & Jujutsu Stat by 10% (3 Turns)"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "6",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu & Jujutsu Stat by 25% (3 Turns)\n\nIf the equipped character is a 'Tokyo Jujutsu High Year 1',\nIncreases own Taijutsu & Jujutsu Stat by 10% (3 Turns)",
+        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu & Jujutsu Stat by 25% (3 Turns)\n\nIf the equipped character is a 'Tokyo Jujutsu High Year 1',\nIncreases own Taijutsu & Jujutsu Stat by 10% (3 Turns)"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "At the start of turn, if self is in Double Action Status\nIncreases own Damage Dealt by 20% (1 Turn)\nRecovers own Cursed Energy by 10",
+        "effet": "At the start of turn, if self is in Double Action Status\nIncreases own Damage Dealt by 20% (1 Turn)\nRécupère 10 d'énergie occulte pour soi-même"
+      }
+    ],
+    "clé_image": "LettingLooseAfterSchool",
+    "clé_icône": "LettingLooseAfterSchoolIcon.png",
+    "page_wiki": "Letting Loose After School!",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Letting_Loose_After_School!",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/6/65/LettingLooseAfterSchoolIcon.png/revision/latest?cb=20261228081445",
+    "url_image": null
+  },
+  {
     "id": "souvenir-Family Gathering",
     "titre": "Family Gathering",
     "nom": "Family Gathering",
