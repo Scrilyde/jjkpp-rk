@@ -1,5 +1,5 @@
 // Traduction EN → FR ligne par ligne à partir de data/glossaire.json.
-// Ordre : surcharge manuelle > motif de ligne dérivé > composition par fragments > cache DeepL > anglais.
+// Ordre : surcharge manuelle > règles (option) > motif de ligne dérivé > composition par fragments > cache DeepL > anglais.
 
 const EN_NUMBER = /\d+(?:\.\d+)?/g;
 const FR_NUMBER = /\d+(?:,\d+)?/g;
@@ -112,7 +112,7 @@ export function uniqueWordIndex(text, part) {
 
 const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 
-export function createTranslator(glossaire, { deepl = {}, deeplNames = {}, composeFragments = true } = {}) {
+export function createTranslator(glossaire, { deepl = {}, deeplNames = {}, composeFragments = true, phrases = null } = {}) {
   const manual = new Map(Object.entries(glossaire['lignes_manuelles'] || {}).map(([k, v]) => [lookupKey(k), v]));
   const lines = new Map(Object.entries(glossaire['lignes'] || {}).map(([k, v]) => [lookupKey(k), v]));
   const deeplLines = new Map(Object.entries(deepl).map(([k, v]) => [lookupKey(k), v]));
@@ -157,6 +157,8 @@ export function createTranslator(glossaire, { deepl = {}, deeplNames = {}, compo
     const { key, nums } = abstractLine(en);
     const lk = lookupKey(key);
     if (manual.has(lk)) return manual.get(lk) == null ? { fr: en, source: 'anglais' } : { fr: fillNumbers(manual.get(lk), nums), source: 'manuel' };
+    const parRegles = phrases?.(en);   // grammaire EN → FR (lib/phrases-fr.mjs), seulement si l'appelant la fournit
+    if (parRegles) return { fr: parRegles, source: 'règles' };
     if (lines.has(lk)) return { fr: fillNumbers(lines.get(lk), nums), source: 'glossaire' };
     const c = composeFragments ? compose(key) : null;
     if (c) return { fr: fillNumbers(c.fr, nums), source: 'composée', cadre: c.frame };
