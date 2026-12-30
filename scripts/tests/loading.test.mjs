@@ -261,9 +261,9 @@ test('les deux compétences tandem ont leur section, leurs niveaux et leur entr�
   assert.match(toc, /data-goto="sk-4" data-kind="tandem".*data-goto="sk-5" data-kind="tandem"/);
   for (const recharge of [4, 3]) assert.ok(kit.includes(`Recharge : ${recharge} tours`));
   assert.equal((kit.match(/Jauge du duo : \+2/g) || []).length, 2);
-  for (const value of ['22,09 %', '12,17 %', '88,62 %']) assert.ok(kit.includes(value));
-  for (const value of ['40 %', '20 %', '150 %', '420 %']) assert.ok(maxKit.includes(value));
-  assert.doesNotMatch(maxKit, /22,09 %|88,62 %/);
+  for (const value of ['22,09 %', '12,17 %', '88,62 %']) assert.ok(kit.includes(value));
+  for (const value of ['40 %', '20 %', '150 %', '420 %']) assert.ok(maxKit.includes(value));
+  assert.doesNotMatch(maxKit, /22,09 %|88,62 %/);
   for (const number of [1, 2]) {
     assert.ok(kit.includes(`src="https://cdn.jjkppdb.com/skill_icons/YellowSSRYujiMegumiTandem${number}.png"`));
   }
@@ -275,7 +275,7 @@ test('les deux compétences du duo augmentent l’intensité de l’effet des di
   assert.equal(duo.compétences.length, 2);
   for (const skill of duo.compétences) {
     for (const effect of [skill.effet, skill.effet_niv10]) {
-      assert.match(effect, /augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis \(Technique des dix ombres\) »/i);
+      assert.match(effect, /augmente de 10 % l’intensité de l’effet « Augmentation des dégâts Jaune subis \(Technique des dix ombres\) »/i);
       assert.doesNotMatch(effect, /ajoute 10 points/i);
     }
   }
@@ -304,7 +304,7 @@ test('les fiches de Naoya et Kusakabe conservent leurs cibles et effets distinct
   for (const query of ['', 'niv=10']) {
     const naoyaKit = b.api.ficheKit(naoya, query).kit.replace(/<[^>]+>/g, '');
     assert.match(naoyaKit, /dégâts de BREAK/);
-    assert.match(naoyaKit, /Charges de « Sorcellerie de projection » : \+3 \(jusqu&#39;à 24\)/);
+    assert.match(naoyaKit, /Charges de « Sorcellerie de projection » : \+3 \(jusqu’à 24\)/);
     assert.doesNotMatch(naoyaKit, /ou aux ennemis ciblés/);
     const kusakabeKit = b.api.ficheKit(kusakabe, query).kit.replace(/<[^>]+>/g, '');
     assert.match(kusakabeKit, /Provoque tous les ennemis pendant 1 tour/);
@@ -330,7 +330,7 @@ test('Dominion of Space ouvre la nouvelle fiche Gojo avec ses visuels et ses niv
   assert.match(b.api.ficheKit(gojo, '').kit, /443\s%/);
   const { kit: base } = b.api.ficheKit(gojo, 'niv=10');
   assert.match(base, /750\s%/);
-  assert.match(base, /dégâts de BREAK subis par l’ennemi ciblé/);
+  assert.match(base, /L’ennemi ciblé subit .*dégâts de BREAK supplémentaires/);
   assert.match(base, /ne peut être ni renforcé ni affaibli/);
   assert.match(base, /ressource non précisée dans le texte source/);
   assert.match(base, /1 750\s%.*125\s%/s);
@@ -445,7 +445,7 @@ test('les compétences SP distinguent le niveau, le coût et les conditions de d
   assert.match(maxLevel.toc, /Cours extrascolaire/);
   const hanami = b.api.ficheKit(byId('RedHanamiSSRArt1'), 'version=sp&niv=10');
   assert.match(hanami.toc, /Racines perforantes<\/span><span class="tc">20 EO/);
-  assert.match(hanami.kit, /3,75 %<\/b> les dégâts de type rouge/);
+  assert.match(hanami.kit, /3,75 %<\/b> les dégâts de type rouge/);
   const miwa = b.api.ficheKit(byId('GreenSSRMiwaArt1'), 'version=sp&niv=10');
   assert.match(miwa.kit, /data-ver="v1" aria-pressed="false"/);
   assert.match(miwa.kit, /data-ver="sp" aria-pressed="true"/);
@@ -745,4 +745,26 @@ test('les niveaux des bonus de souvenirs restent séparés des pourcentages', ()
   for (const value of Object.values(sky.bonus)) {
     assert.match(b.api.bonusHTML(value), /%<small class="bonus-level">\(Niv\. 55\)<\/small>/);
   }
+});
+
+test('Guardian of Smiles affiche la fiche de Yuta et son portrait dans le catalogue', async () => {
+  const b = browser(response);
+  b.location.hash = '#/fiche/GreenYutaSSRArt1';
+  await b.api.onRoute();
+  const yuta = b.api.records().find(record => record.id === b.renders[0]);
+  assert.equal(yuta.epi, 'Guardian of Smiles');
+  assert.equal(yuta.el, 'Vert');
+  const card = b.api.cardHTML(yuta, 0);
+  assert.ok(card.includes(b.location.hash));
+  assert.ok(card.includes('src="assets/images/stills/GreenYutaSSRArt1.webp"'));
+  assert.ok(card.includes('data-card-animation="assets/images/GreenSSRYutaArt1.webp"'));
+  assert.ok(fs.existsSync(new URL('../../assets/images/stills/GreenYutaSSRArt1.webp', import.meta.url)));
+  const { kit } = b.api.ficheKit(yuta, '');
+  for (const suffix of ['NormalAttack1', 'S11', 'S21', 'Ult1']) {
+    const path = `assets/images/skills/GreenSSRYuta${suffix}.png`;
+    assert.ok(kit.includes(`src="${path}"`));
+    assert.ok(fs.existsSync(new URL(`../../${path}`, import.meta.url)));
+  }
+  assert.match(kit, /462,1\s%/);
+  assert.match(b.api.ficheKit(yuta, 'niv=10').kit, /800\s%/);
 });

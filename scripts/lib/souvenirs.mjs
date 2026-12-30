@@ -23,6 +23,14 @@ const EFFECTS = [
   ['Effet passif ajusté', 'Débloqué à LB1', 'Post-Adjust Effect 2', 'Post-CD 2'],
 ];
 
+function translateEffect(en, old, tr) {
+  if (old?.effet_en !== en || !old.effet) return tr.translate(en).text;
+  const source = en.split('\n');
+  const existing = old.effet.split('\n');
+  const untranslated = new Set(source.map(line => line.trim()).filter(Boolean));
+  return existing.map(line => untranslated.has(line.trim()) ? tr.translate(line).text : line).join('\n');
+}
+
 export function buildMemory({ title, content, icon, images = {}, previous }, tr) {
   const w = templateParams(content, MEMORY_TEMPLATES);
   if (!w || cleanWikitext(w.Rarity) !== 'SSR' || isBlank(w['Effect 1']) ||
@@ -36,7 +44,7 @@ export function buildMemory({ title, content, icon, images = {}, previous }, tr)
     if (isBlank(en) || /^unchanged\.?$/i.test(en)) return [];
     const old = previous?.effets?.find(e => e.nom === nom);
     return [{ nom, déblocage: old?.déblocage || déblocage, recharge: isBlank(w[cd]) ? null : cleanWikitext(w[cd]),
-      effet_en: en, effet: old?.effet_en === en && old.effet ? old.effet : tr.translate(en).text }];
+      effet_en: en, effet: translateEffect(en, old, tr) }];
   });
   return {
     ...previous,

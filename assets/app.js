@@ -530,8 +530,8 @@ ${num(r.pv, maxPV, true, 'pv')}${num(r.tai, maxST, td, 'tai')}${num(r.juj, maxST
   /* ---------------- Fiche ---------------- */
 
   const costIn = t => { const m = String(t || '').match(/coût en énergie occulte\s*:\s*(\d+)/); return m ? +m[1] : null; };
-  const skillIconUrl = (skill, prefix = '') => skill[prefix + 'clé_image']
-    ? 'https://cdn.jjkppdb.com/skill_icons/' + encodeURIComponent(skill[prefix + 'clé_image']) + '.png' : '';
+  const skillIconUrl = (skill, prefix = '') => skill[prefix + 'url_image'] || (skill[prefix + 'clé_image']
+    ? 'https://cdn.jjkppdb.com/skill_icons/' + encodeURIComponent(skill[prefix + 'clé_image']) + '.png' : '');
 
   function skillIconHTML(src) {
     const image = src ? `<img data-skill-icon src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="48" height="48">` : '';

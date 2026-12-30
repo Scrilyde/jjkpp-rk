@@ -16,21 +16,21 @@
         "déblocage": "",
         "recharge": "8",
         "effet_en": "When Command Skill or Ultimate Skill are activated,\nIncreases all \"夜\" (Green) allies' Damage Dealt by 5% (2 Turns)",
-        "effet": "When Command Skill or Ultimate Skill are activated,\nIncreases all \"夜\" (Green) allies' Damage Dealt by 5% (2 Turns)"
+        "effet": "À l’activation d’une compétence de commande ou d’une compétence ultime,\nAugmente de 5 % les dégâts infligés par tous les alliés de type « 夜 » (Vert) (2 tours)."
       },
       {
         "nom": "Effet actif renforcé",
         "déblocage": "Débloqué à LB3",
         "recharge": "8",
         "effet_en": "When Command Skill or Ultimate Skill are activated,\nIncreases all \"夜\" (Green) allies' Damage Dealt by 10% (2 Turns)",
-        "effet": "When Command Skill or Ultimate Skill are activated,\nIncreases all \"夜\" (Green) allies' Damage Dealt by 10% (2 Turns)"
+        "effet": "À l’activation d’une compétence de commande ou d’une compétence ultime,\nAugmente de 10 % les dégâts infligés par tous les alliés de type « 夜 » (Vert) (2 tours)."
       },
       {
         "nom": "Effet passif",
         "déblocage": "Débloqué à LB1",
         "recharge": null,
         "effet_en": "At the start of turn, if self is receiving a decrease of \"Taijutsu Stat\" or \"Jujutsu Stat\"\n(Twice per Battle)\n\nDecrease \"Taijutsu Stat\" State:\nIncreases own Taijutsu Stat by 15% (2 Turns)\n\nDecrease \"Jujutsu Stat\" State:\nIncreases own Jujutsu Stat by 15% (2 Turns)\n\nCooldown: 5 Turns",
-        "effet": "At the start of turn, if self is receiving a decrease of \"Taijutsu Stat\" or \"Jujutsu Stat\"\n(Twice per Battle)\n\nDecrease \"Taijutsu Stat\" State:\nApplique une augmentation de 15 % du taijutsu à soi-même pendant 2 tours\n\nDecrease \"Jujutsu Stat\" State:\nIncreases own Jujutsu Stat by 15% (2 Turns)\n\nCooldown: 5 Turns"
+        "effet": "Au début du tour, si le porteur subit une réduction de taijutsu ou de jujutsu\n(Deux fois par combat)\n\nSi le taijutsu est réduit :\nAugmente de 15 % le taijutsu du porteur (2 tours).\n\nSi le jujutsu est réduit :\nAugmente de 15 % le jujutsu du porteur (2 tours).\n\nRecharge : 5 tours."
       }
     ],
     "clé_image": "ThemeParkInfiltration",
@@ -57,21 +57,21 @@
         "déblocage": "",
         "recharge": "6",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu & Jujutsu Stat by 20% (3 Turns)\n\nIf the equipped character is a 'Tokyo Jujutsu High Year 1',\nIncreases own Taijutsu & Jujutsu Stat by 10% (3 Turns)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu & Jujutsu Stat by 20% (3 Turns)\n\nIf the equipped character is a 'Tokyo Jujutsu High Year 1',\nIncreases own Taijutsu & Jujutsu Stat by 10% (3 Turns)"
+        "effet": "À l’activation d’une compétence de commande ou d’une compétence ultime,\nAugmente de 20 % le taijutsu et le jujutsu du porteur (3 tours).\n\nSi le porteur est en 1re année à l’école d’exorcisme de Tokyo,\nAugmente de 10 % le taijutsu et le jujutsu du porteur (3 tours)."
       },
       {
         "nom": "Effet actif renforcé",
         "déblocage": "Débloqué à LB3",
         "recharge": "6",
         "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu & Jujutsu Stat by 25% (3 Turns)\n\nIf the equipped character is a 'Tokyo Jujutsu High Year 1',\nIncreases own Taijutsu & Jujutsu Stat by 10% (3 Turns)",
-        "effet": "When Command Skill or Ultimate Skill is activated,\nIncreases own Taijutsu & Jujutsu Stat by 25% (3 Turns)\n\nIf the equipped character is a 'Tokyo Jujutsu High Year 1',\nIncreases own Taijutsu & Jujutsu Stat by 10% (3 Turns)"
+        "effet": "À l’activation d’une compétence de commande ou d’une compétence ultime,\nAugmente de 25 % le taijutsu et le jujutsu du porteur (3 tours).\n\nSi le porteur est en 1re année à l’école d’exorcisme de Tokyo,\nAugmente de 10 % le taijutsu et le jujutsu du porteur (3 tours)."
       },
       {
         "nom": "Effet passif",
         "déblocage": "Débloqué à LB1",
         "recharge": null,
         "effet_en": "At the start of turn, if self is in Double Action Status\nIncreases own Damage Dealt by 20% (1 Turn)\nRecovers own Cursed Energy by 10",
-        "effet": "At the start of turn, if self is in Double Action Status\nIncreases own Damage Dealt by 20% (1 Turn)\nRécupère 10 d'énergie occulte pour soi-même"
+        "effet": "Au début du tour, si le porteur est sous l’effet « Double action »,\nAugmente de 20 % les dégâts infligés par le porteur (1 tour).\nLe porteur récupère 10 points d’énergie occulte."
       }
     ],
     "clé_image": "LettingLooseAfterSchool",
