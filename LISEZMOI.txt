@@ -1,0 +1,16 @@
+Import de fiches perso JJK Phantom Parade (wiki Fandom -> français)
+
+1. Installer Node.js (version LTS) : https://nodejs.org
+2. Ouvrir un terminal dans ce dossier.
+3. Voir une fiche traduite, sans rien modifier :
+   node scripts/import-perso.mjs --essai "https://jjk-phantom-parade.fandom.com/wiki/(The_Worst_Curse_User)_Suguru_Geto"
+4. Ajouter un perso à data/characters.json : même commande sans --essai.
+   Ajouter tous ceux qui manquent : node scripts/import-perso.mjs --nouveaux
+
+Un perso déjà présent n'est jamais modifié, sauf avec --remplacer.
+
+Si tu as déjà le projet jjkpp-rk : copie « scripts » et « data » dedans,
+SAUF data/characters.json, pour garder tes propres fiches.
+Attention : data/glossaire.json et data/english.json remplacent les tiens.
+
+Textes du jeu : JJK - Phantom Parade Wiki (Fandom), CC BY-SA 3.0.

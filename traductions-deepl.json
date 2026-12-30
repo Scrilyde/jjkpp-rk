@@ -1,0 +1,14 @@
+{
+  "_à_propos": "Cache des traductions DeepL (scripts/sync-wiki.mjs). « lignes » — clé : ligne anglaise dont les nombres sont remplacés par {0}, {1}… ; valeur : traduction FR avec les mêmes marqueurs. « noms » : noms de compétences et épithètes. Une entrée présente ici n'est jamais retraduite ; corriger une valeur à la main est sans risque (une ligne générique a plutôt sa place dans « lignes_manuelles » de data/glossaire.json).",
+  "lignes": {
+    "\"Projection Sorcery\" State Count +{0} (Up to {1})": "État « Sorcellerie de projection » +{0} (jusqu'à {1})",
+    "(Increases further based on \"Projection Sorcery\" Count, up to {0}% with {1} Counts)": "(Augmente encore selon le nombre d'états « Sorcellerie de projection », jusqu'à {0} % avec {1} états)",
+    "Darkness Immunity & Chance of performing Instant Combo (Follow-Up) increased to {0}% (Activated with {1}+ Counts)": "Immunité aux Ténèbres et chance de déclencher « Combo instantané (suivi) » portée à {0} % (à partir de {1} états)",
+    "Guaranteed to perform Instant Combo (Follow-Up) (Activated with {0} Counts)": "Déclenchement garanti de « Combo instantané (suivi) » (à {0} états)",
+    "Guaranteed-Hit Effect (Activated with {0}+ Counts)": "Confère Touche garantie à soi-même (à partir de {0} états)",
+    "If \"Projection Sorcery\" or \"Instant Combo\" was used and dealt damage: ({0}% Chance/Scaled with S{1} Level)": "Si « Sorcellerie de projection » ou « Combo instantané » inflige des dégâts : (chance : {0} % / évolue avec le niveau de la compétence {1})",
+    "Increases own Taijutsu & Jujutsu Stat by {0}% (Projection Sorcery) (Up to {1}% with {2} Counts)": "Applique une augmentation de {0} % du taijutsu et du jujutsu à soi-même (Sorcellerie de projection) (jusqu'à {1} % avec {2} états)",
+    "{0}% Chance to Evade & Increases own Ultimate Gauge Charging Rate by {1}% (Up to {2}% with {3} Counts)": "Chance d'esquive de {0} % et applique une augmentation de {1} % de la vitesse de charge de la jauge d'ultime à soi-même (jusqu'à {2} % avec {3} états)"
+  },
+  "noms": {}
+}
