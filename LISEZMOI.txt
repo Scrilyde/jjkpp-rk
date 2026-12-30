@@ -9,8 +9,4 @@ Import de fiches perso JJK Phantom Parade (wiki Fandom -> français)
 
 Un perso déjà présent n'est jamais modifié, sauf avec --remplacer.
 
-Si tu as déjà le projet jjkpp-rk : copie « scripts » et « data » dedans,
-SAUF data/characters.json, pour garder tes propres fiches.
-Attention : data/glossaire.json et data/english.json remplacent les tiens.
-
 Textes du jeu : JJK - Phantom Parade Wiki (Fandom), CC BY-SA 3.0.
