@@ -54,3 +54,77 @@ jobs:
           fi
           git commit -F "$RUNNER_TEMP/commit-message.txt"
           git push
+
+  # Nouveaux personnages : fiche récupérée et traduite, proposée dans une pull request à relire (jamais ajoutée directement au site).
+  nouveaux:
+    needs: sync
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # version à jour, y compris le commit que « sync » vient peut-être d'envoyer
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Récupérer et traduire les nouveaux personnages
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: |
+          set -o pipefail
+          node scripts/import-perso.mjs --nouveaux | tee "$RUNNER_TEMP/import.txt"
+
+      - name: Proposer les fiches dans une pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- data/characters.json; then
+            echo "Aucun nouveau personnage."
+            exit 0
+          fi
+          git show HEAD:data/characters.json > "$RUNNER_TEMP/avant.json"
+          node -e '
+            const fs = require("fs"), read = f => JSON.parse(fs.readFileSync(f, "utf8")).map(p => p["titre"]);
+            const before = new Set(read(process.argv[1]));
+            console.log(read("data/characters.json").filter(t => !before.has(t)).sort().join("\n"));
+          ' "$RUNNER_TEMP/avant.json" > "$RUNNER_TEMP/titres.txt"
+          # Une branche par lot de personnages : une proposition refusée n'est pas rouverte le lendemain.
+          branch="nouveaux-persos-$(sha256sum "$RUNNER_TEMP/titres.txt" | cut -c1-10)"
+          # Une proposition déjà ouverte n'est jamais écrasée : quelqu'un y a peut-être corrigé la traduction.
+          open=$(gh pr list --state open --limit 200 --json headRefName --jq '[.[] | select(.headRefName | startswith("nouveaux-persos-"))] | length')
+          known=$(gh pr list --state all --head "$branch" --json number --jq 'length')
+          if [ "$open" -gt 0 ] || [ "$known" -gt 0 ]; then
+            echo "Déjà proposé, ou une autre proposition attend une relecture : rien à faire."
+            exit 0
+          fi
+          {
+            echo "Fiches récupérées sur le wiki et traduites automatiquement. **À relire avant de fusionner.**"
+            echo
+            echo "- [ ] textes français"
+            echo "- [ ] lignes et noms restés en anglais (listés sous chaque fiche)"
+            echo "- [ ] illustration"
+            echo
+            echo '`````text'
+            head -c 50000 "$RUNNER_TEMP/import.txt" | iconv -c -f utf-8 -t utf-8
+            echo
+            echo '`````'
+          } > "$RUNNER_TEMP/pr.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data
+          { echo "Nouveaux personnages (traduction automatique)"; echo; cat "$RUNNER_TEMP/titres.txt"; } > "$RUNNER_TEMP/commit.txt"
+          git commit -F "$RUNNER_TEMP/commit.txt"
+          git push --force origin "$branch"
+          if ! gh pr create --base "$BASE" --head "$branch" --title "Nouveaux personnages : $(wc -l < "$RUNNER_TEMP/titres.txt") fiche(s) à relire" --body-file "$RUNNER_TEMP/pr.md"; then
+            echo "::error::Pull request refusée. Cocher « Allow GitHub Actions to create and approve pull requests » dans Settings > Actions > General."
+            exit 1
+          fi
