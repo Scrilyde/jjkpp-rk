@@ -88,3 +88,15 @@ test('le glossaire préserve les cibles et les conventions CRIT et BREAK', () =>
   assert.equal(correct('Si un coup critique est réalisé, augmente les chances de coup critique et les dégâts de rupture.'),
     'Si un CRIT est réalisé, augmente les taux de CRIT et les dégâts de BREAK.');
 });
+
+test('la synchronisation reprend les lignes anglaises sans écraser le français déjà relu', () => {
+  const en = 'Old effect\nStill in English';
+  const previous = { effets: [{ nom: 'Effet actif', effet_en: en, effet: 'Traduction relue\nStill in English' }] };
+  const tr = createTranslator({});
+  const input = { title: 'Pride', content: content.replace('Old effect', 'Old effect<br>Still in English'), previous };
+  assert.equal(buildMemory(input, tr).effets[0].effet, previous.effets[0].effet);
+  assert.ok(tr.pending.has('still in english'));
+  assert.ok(!tr.pending.has('old effect'));
+  const translated = createTranslator({ lignes_manuelles: { 'Still in English': 'Nouvelle traduction' } });
+  assert.equal(buildMemory(input, translated).effets[0].effet, 'Traduction relue\nNouvelle traduction');
+});

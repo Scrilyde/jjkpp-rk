@@ -1681,7 +1681,20 @@
     "Increases the effectiveness of \"行\" (Yellow) Weakness Attribute by {0}% ({1} Turns/Cannot be Stacked)": "Applique une augmentation de {0} % de l'efficacité de l'attribut de faiblesse « 行 » (Jaune) ({1} tours / non cumulable)",
     "Increases the effectiveness of \"行\" (Yellow) Weakness Attribute by {0}% ({1} Turns/Cannot be Stacked/Buffed/Nerfed)": "Applique une augmentation de {0} % de l'efficacité de l'attribut de faiblesse « 行 » (Jaune) ({1} tours / non cumulable / ne peut être ni renforcée ni affaiblie)",
     "Inflicts Disruption (Special) ({0} Turns/{1} Times/Chance: {2}%)": "Applique Perturbation (spéciale) ({0} tours / {1} fois / chance : {2} %)",
-    "Recovers own and Combo Ally's Critical Hit Rate by {0}% ({1} Turns)": "Applique une augmentation de {0} % du taux de CRIT à soi-même et au partenaire de l'ultime coopérative ({1} tours)"
+    "Recovers own and Combo Ally's Critical Hit Rate by {0}% ({1} Turns)": "Applique une augmentation de {0} % du taux de CRIT à soi-même et au partenaire de l'ultime coopérative ({1} tours)",
+    "When Command Skill or Ultimate Skill are activated,": "À l’activation d’une compétence de commande ou d’une compétence ultime,",
+    "When Command Skill or Ultimate Skill is activated,": "À l’activation d’une compétence de commande ou d’une compétence ultime,",
+    "Increases all \"夜\" (Green) allies' Damage Dealt by {0}% ({1} Turns)": "Augmente de {0} % les dégâts infligés par tous les alliés de type « 夜 » (Vert) ({1} tours).",
+    "At the start of turn, if self is receiving a decrease of \"Taijutsu Stat\" or \"Jujutsu Stat\"": "Au début du tour, si le porteur subit une réduction de taijutsu ou de jujutsu",
+    "(Twice per Battle)": "(Deux fois par combat)",
+    "Decrease \"Taijutsu Stat\" State:": "Si le taijutsu est réduit :",
+    "Decrease \"Jujutsu Stat\" State:": "Si le jujutsu est réduit :",
+    "Increases own Jujutsu Stat by {0}% ({1} Turns)": "Augmente de {0} % le jujutsu du porteur ({1} tours).",
+    "Cooldown: {0} Turns": "Recharge : {0} tours.",
+    "Increases own Taijutsu & Jujutsu Stat by {0}% ({1} Turns)": "Augmente de {0} % le taijutsu et le jujutsu du porteur ({1} tours).",
+    "If the equipped character is a 'Tokyo Jujutsu High Year {0}',": "Si le porteur est élève à l’école d’exorcisme de Tokyo (année {0}),",
+    "At the start of turn, if self is in Double Action Status": "Au début du tour, si le porteur est sous l’effet « Double action »,",
+    "Increases own Damage Dealt by {0}% ({1} Turn)": "Augmente de {0} % les dégâts infligés par le porteur ({1} tour)."
   },
   "noms_manuels": {
     "Instant Combo": "Combo instantané",
