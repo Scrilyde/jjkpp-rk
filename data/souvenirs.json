@@ -1,5 +1,46 @@
 [
   {
+    "id": "souvenir-Profile Bathed in the Light of Dawn",
+    "titre": "Profile Bathed in the Light of Dawn",
+    "nom": "Profile Bathed in the Light of Dawn",
+    "rareté": "SSR",
+    "date_de_sortie": "01-01-2027",
+    "bonus": {
+      "pv": "36.60%\n(Level 80)",
+      "tai": "36.60%\n(Level 80)",
+      "juj": "36.60%\n(Level 80)"
+    },
+    "effets": [
+      {
+        "nom": "Effet actif",
+        "déblocage": "",
+        "recharge": "9",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies Damage Dealt by 10% (3 Turns)\n\nWhen own HP is Maxed,\nRecovers own Cursed Energy by 5",
+        "effet": "À l’activation d’une compétence de commande ou d’une compétence ultime,\nIncreases all allies Damage Dealt by 10% (3 Turns)\n\nWhen own HP is Maxed,\nRécupère 5 d'énergie occulte pour soi-même"
+      },
+      {
+        "nom": "Effet actif renforcé",
+        "déblocage": "Débloqué à LB3",
+        "recharge": "9",
+        "effet_en": "When Command Skill or Ultimate Skill is activated,\nIncreases all allies Damage Dealt by 15% (3 Turns)\n\nWhen own HP is Maxed,\nRecovers own Cursed Energy by 10",
+        "effet": "À l’activation d’une compétence de commande ou d’une compétence ultime,\nIncreases all allies Damage Dealt by 15% (3 Turns)\n\nWhen own HP is Maxed,\nRécupère 10 d'énergie occulte pour soi-même"
+      },
+      {
+        "nom": "Effet passif",
+        "déblocage": "Débloqué à LB1",
+        "recharge": null,
+        "effet_en": "At the start of battle,\nFills own Ultimate Skill Gauge by 150",
+        "effet": "Au début du combat,\nRécupère 150 de jauge d'ultime"
+      }
+    ],
+    "clé_image": "ProfileBathedLightDawnArt",
+    "clé_icône": "ProfileBathedLightDawnIcon.png",
+    "page_wiki": "Profile Bathed in the Light of Dawn",
+    "url_wiki": "https://jjk-phantom-parade.fandom.com/wiki/Profile_Bathed_in_the_Light_of_Dawn",
+    "url_icône": "https://static.wikia.nocookie.net/jjk-phantom-parade/images/7/7f/ProfileBathedLightDawnIcon.png/revision/latest?cb=20270101063433",
+    "url_image": null
+  },
+  {
     "id": "souvenir-Theme Park Infiltration Operation",
     "titre": "Theme Park Infiltration Operation",
     "nom": "Theme Park Infiltration Operation",
